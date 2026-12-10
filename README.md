@@ -12,7 +12,14 @@ Personal Android app to log what you eat and your workouts.
 Food values are approximate typical figures (USDA FoodData Central; Indian Food Composition Tables 2017
 for Indian foods; recipe estimates for dishes). Edit `src/data/foods.json` to correct any value.
 
-## Run it on your Android phone (quickest: Expo Go)
+## Install the APK (easiest)
+
+Every push to `main` builds an APK with GitHub Actions and attaches it to the
+[latest release](https://github.com/Amaljith124/health-tracker/releases/tag/latest).
+On your phone open that link, tap `health-tracker.apk`, and allow "install unknown apps" for your browser
+when Android asks. A newer APK installs over the old one and keeps your data.
+
+## Run it on your Android phone with Expo Go (for development)
 
 1. Install **Expo Go** from the Play Store.
 2. On a computer with Node.js 20+:
@@ -26,7 +33,7 @@ for Indian foods; recipe estimates for dishes). Edit `src/data/foods.json` to co
 
 Everything except Google Drive backup works in Expo Go.
 
-## Build an installable APK (EAS, free account)
+## Or build the APK with EAS (needs an Expo account)
 
 ```bash
 npm install -g eas-cli
@@ -43,8 +50,9 @@ Needs a Google Cloud project you own:
 2. OAuth consent screen: External, add yourself as a test user, scope `.../auth/drive.appdata`.
 3. Create an OAuth client of type **Web application**. Copy its client id into
    `googleWebClientId` in `src/config/Config.ts`.
-4. Create an OAuth client of type **Android** with package `com.amaljith.healthtracker` and the SHA-1
-   from `eas credentials` (Android → Keystore).
-5. Rebuild the APK.
+4. Create an OAuth client of type **Android** with package `com.amaljith.healthtracker` and SHA-1
+   `5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25` (the keystore the GitHub build signs with;
+   use the one from `eas credentials` instead if you build with EAS).
+5. Push to `main`; the new APK has Google backup turned on.
 
 The backup is a single file in the hidden app folder of your Drive; the app never sees your other files.
