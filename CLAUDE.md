@@ -1,0 +1,72 @@
+# CLAUDE.md — Health Tracker (Expo / React Native)
+
+Personal Android app to log meals (calories by plain arithmetic from a bundled food file), workouts,
+profile and weight, with a dashboard, daily reminders and backup. No AI, no own server.
+
+This file adapts the owner's React-site CLAUDE.md to React Native + Expo. **The working principles
+(§0) and coding rules (§3) of that file apply unchanged**: think before coding, simplicity first,
+surgical changes, goal-driven execution, follow the existing structure. Read AGENTS.md for Expo
+commands (`npx expo install`, `npx tsc --noEmit`).
+
+## 1. Folder structure
+
+```
+src/
+├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
+│   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
+│   ├── (tabs)/          bottom tabs: index (Meals), workouts, dashboard, profile, settings
+│   ├── add-food.tsx  add-workout.tsx  +not-found.tsx
+├── config/Config.ts     Google client id, Drive URLs, database name
+├── datastore/           ⇐ replaces Webservice.js for local data
+│   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
+│   └── FoodData.ts      read-only search over data/foods.json
+├── webservices/Webservice.ts   the ONLY file that calls a server (Google Drive appDataFolder)
+├── session/User.ts      Google sign-in session (the stand-in for localStorage token/user)
+├── device/              phone features: Reminders.ts (local notifications), BackupFile.ts (export/import)
+├── contexts/            LoaderContext, NotificationContext (toasts: notify({ type, title, message }))
+├── pages/<area>/<Area>.tsx + <area>Styles.ts
+├── components/<name>/<Name>.tsx + <name>Styles.ts
+├── constants/           data.ts (fixed lists, defaults), Text.ts (all copy), Colors.ts (palette)
+├── styles/              theme.ts (spacing, font sizes, radius), pageStyles.ts (shared layout)
+├── utils/               Date.ts, Calories.ts — small pure helpers
+├── types/Models.ts      record shapes
+└── data/foods.json      the food database
+```
+
+Dependency direction: `app → pages → components`; `pages → datastore / webservices / session / device`;
+everything → `contexts, constants, utils, styles, types`.
+
+## 2. Departures from the React-site CLAUDE.md (and why)
+
+| Web rule | Here | Why |
+|---|---|---|
+| CRA, react-router, `App.js` route list | Expo Router, routes in `src/app/` | Expo's standard router; route files stay logic-free like App.js |
+| SCSS per component | `<name>Styles.ts` with `StyleSheet.create` | React Native has no CSS; values come from `Colors.ts` / `theme.ts` |
+| MUI components | own small components (`AppButton`, `TextField`, `ChipGroup`, `ConfirmDialog`…) | MUI is web-only |
+| `Webservice.js` + axios | `Datastore.ts` for SQLite, `Webservice.ts` (fetch) for Drive | data lives on the phone; Drive is the only remote call |
+| `localStorage` session | `session/User.ts` with Google Sign-In | no own login; Google only for backup |
+| JavaScript | TypeScript | Expo template default; `tsc` is the only check that runs without a phone |
+| No `async/await` style | one `async` callback in `importAllDataRequest` | `withTransactionAsync` requires an async function; errors still reach the outer `.catch` |
+| Config.js `selectedEnv` | not needed | there is no backend environment |
+
+## 3. Rules recap (mandatory)
+
+- No `try/catch`; errors only through Promise `.catch`. Every `if` has an `else` (comment when empty).
+- Every `.then` has its own `.catch`; dependent steps nested, never chained. Every `.catch` logs a unique
+  `[File.function] step failed` message with ids.
+- Pages show the loader and use `notify` for success and errors, in the §2.8 page pattern:
+  `notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle })`.
+- Destructive actions (delete, restore) go through `ConfirmDialog`, never `Alert`.
+- Copy in `constants/Text.ts`, lists in `constants/data.ts`, colours in `constants/Colors.ts`. Never hard-code.
+- One component per file; each page starts with a header comment saying what it shows and its rules.
+- Calories are only computed in `utils/Calories.ts`: `amount / per x calories`. The result is stored on the
+  entry, so editing `foods.json` never changes past days.
+- Never log tokens.
+
+## 4. Workflows
+
+- **Add a food:** add an object to `src/data/foods.json` (`id`, `name`, `category`, `unit` g|ml|piece|tbsp|cup,
+  `per`, `calories`, optional `unitNote`).
+- **Add a page:** page in `src/pages/<area>/`, route file in `src/app/`, copy in `Text.ts`, data access in `Datastore.ts`.
+- **Change the database:** bump `PRAGMA user_version` in `Datastore.ts` and add the migration step there.
+- **Check:** `npx tsc --noEmit`, then run on the phone (README).

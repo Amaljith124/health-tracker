@@ -1,0 +1,2890 @@
+{
+ "about": "Approximate calories. Values are typical figures for generic foods based on USDA FoodData Central (https://fdc.nal.usda.gov) and, for Indian foods and dishes, the Indian Food Composition Tables 2017 (NIN, ICMR) and common recipe estimates. They were compiled without row-by-row verification against those sources; home recipes vary, so edit any value you know better. Calories for an entry = amount / per x calories.",
+ "version": 1,
+ "foods": [
+  {
+   "id": "white-rice-cooked",
+   "name": "White rice, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "brown-rice-cooked",
+   "name": "Brown rice, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 112
+  },
+  {
+   "id": "basmati-rice-cooked",
+   "name": "Basmati rice, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 121
+  },
+  {
+   "id": "jeera-rice",
+   "name": "Jeera rice",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "veg-biryani",
+   "name": "Veg biryani",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "chicken-biryani",
+   "name": "Chicken biryani",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "mutton-biryani",
+   "name": "Mutton biryani",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 200
+  },
+  {
+   "id": "egg-biryani",
+   "name": "Egg biryani",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 175
+  },
+  {
+   "id": "veg-pulao",
+   "name": "Veg pulao",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "khichdi",
+   "name": "Khichdi",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "curd-rice",
+   "name": "Curd rice",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "lemon-rice",
+   "name": "Lemon rice",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 170
+  },
+  {
+   "id": "tamarind-rice-puliyogare",
+   "name": "Tamarind rice (puliyogare)",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "poha",
+   "name": "Poha",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 158
+  },
+  {
+   "id": "upma",
+   "name": "Upma",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "rava-kesari",
+   "name": "Rava kesari",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 290
+  },
+  {
+   "id": "oats-cooked-in-water",
+   "name": "Oats, cooked in water",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 71
+  },
+  {
+   "id": "oats-raw",
+   "name": "Oats, raw",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 389
+  },
+  {
+   "id": "corn-flakes",
+   "name": "Corn flakes",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 357
+  },
+  {
+   "id": "muesli",
+   "name": "Muesli",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 370
+  },
+  {
+   "id": "pasta-cooked",
+   "name": "Pasta, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 158
+  },
+  {
+   "id": "noodles-cooked",
+   "name": "Noodles, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 138
+  },
+  {
+   "id": "quinoa-cooked",
+   "name": "Quinoa, cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "wheat-flour-atta-raw",
+   "name": "Wheat flour (atta), raw",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 340
+  },
+  {
+   "id": "semolina-rava-raw",
+   "name": "Semolina (rava), raw",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 360
+  },
+  {
+   "id": "ragi-flour-raw",
+   "name": "Ragi flour, raw",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 328
+  },
+  {
+   "id": "ragi-mudde-ragi-ball",
+   "name": "Ragi mudde / ragi ball",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 115
+  },
+  {
+   "id": "vermicelli-semiya-cooked",
+   "name": "Vermicelli (semiya), cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "daliya-broken-wheat-cooked",
+   "name": "Daliya (broken wheat), cooked",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 110
+  },
+  {
+   "id": "sabudana-khichdi",
+   "name": "Sabudana khichdi",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 190
+  },
+  {
+   "id": "fried-rice",
+   "name": "Fried rice",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 170
+  },
+  {
+   "id": "hakka-noodles",
+   "name": "Hakka noodles",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "puttu",
+   "name": "Puttu",
+   "category": "Rice & grains",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "chapati-roti",
+   "name": "Chapati / roti",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 medium, about 40 g"
+  },
+  {
+   "id": "phulka",
+   "name": "Phulka",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 85,
+   "unitNote": "1 small, about 30 g"
+  },
+  {
+   "id": "plain-paratha",
+   "name": "Plain paratha",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 medium, about 60 g"
+  },
+  {
+   "id": "aloo-paratha",
+   "name": "Aloo paratha",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 290,
+   "unitNote": "1 medium, about 100 g"
+  },
+  {
+   "id": "paneer-paratha",
+   "name": "Paneer paratha",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 300,
+   "unitNote": "1 medium, about 100 g"
+  },
+  {
+   "id": "gobi-paratha",
+   "name": "Gobi paratha",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 260,
+   "unitNote": "1 medium, about 100 g"
+  },
+  {
+   "id": "puri",
+   "name": "Puri",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 100,
+   "unitNote": "1 small, about 25 g"
+  },
+  {
+   "id": "naan",
+   "name": "Naan",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 260,
+   "unitNote": "1 piece, about 90 g"
+  },
+  {
+   "id": "butter-naan",
+   "name": "Butter naan",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 310,
+   "unitNote": "1 piece, about 100 g"
+  },
+  {
+   "id": "garlic-naan",
+   "name": "Garlic naan",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 300,
+   "unitNote": "1 piece, about 100 g"
+  },
+  {
+   "id": "kulcha",
+   "name": "Kulcha",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 250,
+   "unitNote": "1 piece, about 90 g"
+  },
+  {
+   "id": "bhatura",
+   "name": "Bhatura",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 300,
+   "unitNote": "1 piece, about 80 g"
+  },
+  {
+   "id": "thepla",
+   "name": "Thepla",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece, about 40 g"
+  },
+  {
+   "id": "missi-roti",
+   "name": "Missi roti",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece, about 50 g"
+  },
+  {
+   "id": "makki-di-roti",
+   "name": "Makki di roti",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 piece, about 60 g"
+  },
+  {
+   "id": "bajra-roti",
+   "name": "Bajra roti",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece, about 50 g"
+  },
+  {
+   "id": "jowar-roti",
+   "name": "Jowar roti",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 110,
+   "unitNote": "1 piece, about 45 g"
+  },
+  {
+   "id": "kerala-parotta",
+   "name": "Kerala parotta",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 290,
+   "unitNote": "1 piece, about 90 g"
+  },
+  {
+   "id": "appam",
+   "name": "Appam",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece, about 50 g"
+  },
+  {
+   "id": "plain-dosa",
+   "name": "Plain dosa",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 170,
+   "unitNote": "1 medium, about 80 g"
+  },
+  {
+   "id": "masala-dosa",
+   "name": "Masala dosa",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 300,
+   "unitNote": "1 piece, about 150 g"
+  },
+  {
+   "id": "rava-dosa",
+   "name": "Rava dosa",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "set-dosa",
+   "name": "Set dosa",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "neer-dosa",
+   "name": "Neer dosa",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 70,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "onion-uttapam",
+   "name": "Onion uttapam",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 200,
+   "unitNote": "1 piece, about 100 g"
+  },
+  {
+   "id": "pesarattu",
+   "name": "Pesarattu",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 58,
+   "unitNote": "1 piece, about 40 g"
+  },
+  {
+   "id": "medu-vada",
+   "name": "Medu vada",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece, about 50 g"
+  },
+  {
+   "id": "idiyappam",
+   "name": "Idiyappam",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 90,
+   "unitNote": "1 piece, about 50 g"
+  },
+  {
+   "id": "white-bread-slice",
+   "name": "White bread slice",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 66,
+   "unitNote": "1 slice, about 25 g"
+  },
+  {
+   "id": "brown-bread-slice",
+   "name": "Brown bread slice",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 62,
+   "unitNote": "1 slice, about 25 g"
+  },
+  {
+   "id": "multigrain-bread-slice",
+   "name": "Multigrain bread slice",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 69,
+   "unitNote": "1 slice, about 26 g"
+  },
+  {
+   "id": "pav-bun",
+   "name": "Pav (bun)",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 140,
+   "unitNote": "1 pav, about 50 g"
+  },
+  {
+   "id": "burger-bun",
+   "name": "Burger bun",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 bun"
+  },
+  {
+   "id": "tortilla-wrap",
+   "name": "Tortilla / wrap",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 140,
+   "unitNote": "1 wrap, about 45 g"
+  },
+  {
+   "id": "instant-noodles-pack",
+   "name": "Instant noodles pack",
+   "category": "Breads",
+   "unit": "piece",
+   "per": 1,
+   "calories": 310,
+   "unitNote": "1 pack, about 70 g dry"
+  },
+  {
+   "id": "dal-tadka",
+   "name": "Dal tadka",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "dal-fry",
+   "name": "Dal fry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "dal-makhani",
+   "name": "Dal makhani",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "moong-dal-cooked",
+   "name": "Moong dal, cooked",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 105
+  },
+  {
+   "id": "toor-dal-cooked",
+   "name": "Toor dal, cooked",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 116
+  },
+  {
+   "id": "masoor-dal-cooked",
+   "name": "Masoor dal, cooked",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 116
+  },
+  {
+   "id": "chana-masala",
+   "name": "Chana masala",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "chole",
+   "name": "Chole",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "rajma-masala",
+   "name": "Rajma masala",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "sambar",
+   "name": "Sambar",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 65
+  },
+  {
+   "id": "rasam",
+   "name": "Rasam",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 30
+  },
+  {
+   "id": "kadhi",
+   "name": "Kadhi",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 90
+  },
+  {
+   "id": "palak-paneer",
+   "name": "Palak paneer",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 170
+  },
+  {
+   "id": "paneer-butter-masala",
+   "name": "Paneer butter masala",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 230
+  },
+  {
+   "id": "matar-paneer",
+   "name": "Matar paneer",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "shahi-paneer",
+   "name": "Shahi paneer",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 240
+  },
+  {
+   "id": "kadai-paneer",
+   "name": "Kadai paneer",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 200
+  },
+  {
+   "id": "paneer-bhurji",
+   "name": "Paneer bhurji",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 250
+  },
+  {
+   "id": "aloo-gobi",
+   "name": "Aloo gobi",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 110
+  },
+  {
+   "id": "aloo-matar",
+   "name": "Aloo matar",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "jeera-aloo",
+   "name": "Jeera aloo",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "bhindi-masala",
+   "name": "Bhindi masala",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "baingan-bharta",
+   "name": "Baingan bharta",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 100
+  },
+  {
+   "id": "mixed-veg-curry",
+   "name": "Mixed veg curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 100
+  },
+  {
+   "id": "veg-kurma",
+   "name": "Veg kurma",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "avial",
+   "name": "Avial",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 110
+  },
+  {
+   "id": "thoran",
+   "name": "Thoran",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "poriyal",
+   "name": "Poriyal",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 100
+  },
+  {
+   "id": "undhiyu",
+   "name": "Undhiyu",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "malai-kofta",
+   "name": "Malai kofta",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 220
+  },
+  {
+   "id": "butter-chicken",
+   "name": "Butter chicken",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 220
+  },
+  {
+   "id": "chicken-curry",
+   "name": "Chicken curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "chicken-tikka-masala",
+   "name": "Chicken tikka masala",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 190
+  },
+  {
+   "id": "kadai-chicken",
+   "name": "Kadai chicken",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "chicken-chettinad",
+   "name": "Chicken chettinad",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 190
+  },
+  {
+   "id": "mutton-curry",
+   "name": "Mutton curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 200
+  },
+  {
+   "id": "mutton-rogan-josh",
+   "name": "Mutton rogan josh",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 210
+  },
+  {
+   "id": "keema",
+   "name": "Keema",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 220
+  },
+  {
+   "id": "fish-curry",
+   "name": "Fish curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "egg-curry",
+   "name": "Egg curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "prawn-curry",
+   "name": "Prawn curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "kerala-beef-fry",
+   "name": "Kerala beef fry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 250
+  },
+  {
+   "id": "soya-chunk-curry",
+   "name": "Soya chunk curry",
+   "category": "Dals & curries",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "chicken-breast-cooked",
+   "name": "Chicken breast, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 165
+  },
+  {
+   "id": "chicken-thigh-cooked",
+   "name": "Chicken thigh, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 209
+  },
+  {
+   "id": "chicken-breast-raw",
+   "name": "Chicken breast, raw",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 120
+  },
+  {
+   "id": "tandoori-chicken",
+   "name": "Tandoori chicken",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "chicken-tikka",
+   "name": "Chicken tikka",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "chicken-65",
+   "name": "Chicken 65",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 270
+  },
+  {
+   "id": "chilli-chicken",
+   "name": "Chilli chicken",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 230
+  },
+  {
+   "id": "grilled-chicken",
+   "name": "Grilled chicken",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 165
+  },
+  {
+   "id": "mutton-cooked",
+   "name": "Mutton, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 294
+  },
+  {
+   "id": "fish-cooked-rohu-general",
+   "name": "Fish, cooked (rohu/general)",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "fish-fry",
+   "name": "Fish fry",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 220
+  },
+  {
+   "id": "salmon-cooked",
+   "name": "Salmon, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 206
+  },
+  {
+   "id": "tuna-canned-in-water",
+   "name": "Tuna, canned in water",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 116
+  },
+  {
+   "id": "prawns-cooked",
+   "name": "Prawns, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 99
+  },
+  {
+   "id": "beef-cooked",
+   "name": "Beef, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 250
+  },
+  {
+   "id": "pork-cooked",
+   "name": "Pork, cooked",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 242
+  },
+  {
+   "id": "chicken-sausage",
+   "name": "Chicken sausage",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 230
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "category": "Meat, fish & eggs",
+   "unit": "g",
+   "per": 100,
+   "calories": 145
+  },
+  {
+   "id": "egg-boiled",
+   "name": "Egg, boiled",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 78,
+   "unitNote": "1 large egg"
+  },
+  {
+   "id": "egg-white",
+   "name": "Egg white",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 17,
+   "unitNote": "1 large egg white"
+  },
+  {
+   "id": "egg-fried",
+   "name": "Egg, fried",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 90,
+   "unitNote": "1 egg"
+  },
+  {
+   "id": "omelette-1-egg",
+   "name": "Omelette (1 egg)",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 95,
+   "unitNote": "1 egg with a little oil"
+  },
+  {
+   "id": "masala-omelette-2-eggs",
+   "name": "Masala omelette (2 eggs)",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 200,
+   "unitNote": "2 eggs"
+  },
+  {
+   "id": "egg-bhurji-2-eggs",
+   "name": "Egg bhurji (2 eggs)",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 210,
+   "unitNote": "2 eggs"
+  },
+  {
+   "id": "chicken-nugget",
+   "name": "Chicken nugget",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 48,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "fried-chicken-piece",
+   "name": "Fried chicken piece",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 250,
+   "unitNote": "1 drumstick or thigh"
+  },
+  {
+   "id": "seekh-kebab",
+   "name": "Seekh kebab",
+   "category": "Meat, fish & eggs",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "chickpeas-boiled",
+   "name": "Chickpeas, boiled",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 164
+  },
+  {
+   "id": "kidney-beans-rajma-boiled",
+   "name": "Kidney beans (rajma), boiled",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 127
+  },
+  {
+   "id": "black-chana-boiled",
+   "name": "Black chana, boiled",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "moong-sprouts",
+   "name": "Moong sprouts",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 30
+  },
+  {
+   "id": "soya-chunks-dry",
+   "name": "Soya chunks, dry",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 345
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 76
+  },
+  {
+   "id": "roasted-chana",
+   "name": "Roasted chana",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 364
+  },
+  {
+   "id": "green-peas-boiled",
+   "name": "Green peas, boiled",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 81
+  },
+  {
+   "id": "lobia-black-eyed-peas-boiled",
+   "name": "Lobia (black-eyed peas), boiled",
+   "category": "Pulses, soy & legumes",
+   "unit": "g",
+   "per": 100,
+   "calories": 116
+  },
+  {
+   "id": "potato-boiled",
+   "name": "Potato, boiled",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 87
+  },
+  {
+   "id": "sweet-potato-boiled",
+   "name": "Sweet potato, boiled",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 86
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 40
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 18
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 15
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 41
+  },
+  {
+   "id": "spinach-palak",
+   "name": "Spinach (palak)",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 23
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 25
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 25
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 34
+  },
+  {
+   "id": "french-beans",
+   "name": "French beans",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 31
+  },
+  {
+   "id": "capsicum",
+   "name": "Capsicum",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 20
+  },
+  {
+   "id": "brinjal",
+   "name": "Brinjal",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 25
+  },
+  {
+   "id": "okra-bhindi",
+   "name": "Okra (bhindi)",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 33
+  },
+  {
+   "id": "bottle-gourd-lauki",
+   "name": "Bottle gourd (lauki)",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 15
+  },
+  {
+   "id": "bitter-gourd-karela",
+   "name": "Bitter gourd (karela)",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 17
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 26
+  },
+  {
+   "id": "beetroot",
+   "name": "Beetroot",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 43
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 22
+  },
+  {
+   "id": "sweet-corn",
+   "name": "Sweet corn",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 86
+  },
+  {
+   "id": "lettuce",
+   "name": "Lettuce",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 15
+  },
+  {
+   "id": "radish",
+   "name": "Radish",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 16
+  },
+  {
+   "id": "drumstick",
+   "name": "Drumstick",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 37
+  },
+  {
+   "id": "coconut-fresh",
+   "name": "Coconut, fresh",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 354
+  },
+  {
+   "id": "green-salad-mixed",
+   "name": "Green salad (mixed)",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 20
+  },
+  {
+   "id": "raw-papaya",
+   "name": "Raw papaya",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 39
+  },
+  {
+   "id": "ash-gourd",
+   "name": "Ash gourd",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 13
+  },
+  {
+   "id": "ridge-gourd",
+   "name": "Ridge gourd",
+   "category": "Vegetables",
+   "unit": "g",
+   "per": 100,
+   "calories": 20
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 105,
+   "unitNote": "1 medium, about 118 g"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 95,
+   "unitNote": "1 medium, about 182 g"
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 62,
+   "unitNote": "1 medium, about 130 g"
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 100,
+   "unitNote": "1 medium"
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 42,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 68,
+   "unitNote": "1 medium, about 100 g"
+  },
+  {
+   "id": "chikoo-sapota",
+   "name": "Chikoo (sapota)",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 83,
+   "unitNote": "1 medium, about 100 g"
+  },
+  {
+   "id": "date-khajur",
+   "name": "Date (khajur)",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 23,
+   "unitNote": "1 date, about 8 g"
+  },
+  {
+   "id": "sweet-lime-mosambi",
+   "name": "Sweet lime (mosambi)",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 45,
+   "unitNote": "1 medium"
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "category": "Fruits",
+   "unit": "piece",
+   "per": 1,
+   "calories": 59,
+   "unitNote": "1 medium"
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 60
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 43
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 30
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 69
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 50
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 83
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 32
+  },
+  {
+   "id": "jackfruit",
+   "name": "Jackfruit",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 95
+  },
+  {
+   "id": "litchi",
+   "name": "Litchi",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 66
+  },
+  {
+   "id": "muskmelon",
+   "name": "Muskmelon",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 34
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "custard-apple",
+   "name": "Custard apple",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 94
+  },
+  {
+   "id": "raisins",
+   "name": "Raisins",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 299
+  },
+  {
+   "id": "dried-figs",
+   "name": "Dried figs",
+   "category": "Fruits",
+   "unit": "g",
+   "per": 100,
+   "calories": 249
+  },
+  {
+   "id": "milk-whole",
+   "name": "Milk, whole",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 61
+  },
+  {
+   "id": "milk-toned",
+   "name": "Milk, toned",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 58
+  },
+  {
+   "id": "milk-double-toned",
+   "name": "Milk, double toned",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 46
+  },
+  {
+   "id": "milk-skimmed",
+   "name": "Milk, skimmed",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 35
+  },
+  {
+   "id": "buttermilk-chaas",
+   "name": "Buttermilk (chaas)",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 25
+  },
+  {
+   "id": "sweet-lassi",
+   "name": "Sweet lassi",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 90
+  },
+  {
+   "id": "salted-lassi",
+   "name": "Salted lassi",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 45
+  },
+  {
+   "id": "badam-milk",
+   "name": "Badam milk",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 110
+  },
+  {
+   "id": "fresh-cream",
+   "name": "Fresh cream",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 340
+  },
+  {
+   "id": "soy-milk-unsweetened",
+   "name": "Soy milk, unsweetened",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 33
+  },
+  {
+   "id": "almond-milk-unsweetened",
+   "name": "Almond milk, unsweetened",
+   "category": "Dairy",
+   "unit": "ml",
+   "per": 100,
+   "calories": 15
+  },
+  {
+   "id": "curd-yogurt",
+   "name": "Curd / yogurt",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 60
+  },
+  {
+   "id": "greek-yogurt-plain",
+   "name": "Greek yogurt, plain",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 97
+  },
+  {
+   "id": "paneer",
+   "name": "Paneer",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 265
+  },
+  {
+   "id": "cheddar-cheese",
+   "name": "Cheddar cheese",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 403
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 280
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 60
+  },
+  {
+   "id": "shrikhand",
+   "name": "Shrikhand",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 260
+  },
+  {
+   "id": "khoa",
+   "name": "Khoa",
+   "category": "Dairy",
+   "unit": "g",
+   "per": 100,
+   "calories": 420
+  },
+  {
+   "id": "cheese-slice",
+   "name": "Cheese slice",
+   "category": "Dairy",
+   "unit": "piece",
+   "per": 1,
+   "calories": 60,
+   "unitNote": "1 slice, about 20 g"
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 115,
+   "unitNote": "1 tbsp, about 13 g"
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 102,
+   "unitNote": "1 tbsp, about 14 g"
+  },
+  {
+   "id": "cooking-oil",
+   "name": "Cooking oil",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 tbsp, about 14 g"
+  },
+  {
+   "id": "coconut-oil",
+   "name": "Coconut oil",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 94,
+   "unitNote": "1 tbsp, about 16 g"
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "category": "Fats & oils",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 94,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 579
+  },
+  {
+   "id": "cashews",
+   "name": "Cashews",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 553
+  },
+  {
+   "id": "walnuts",
+   "name": "Walnuts",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 654
+  },
+  {
+   "id": "pistachios",
+   "name": "Pistachios",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 560
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 567
+  },
+  {
+   "id": "flax-seeds",
+   "name": "Flax seeds",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 534
+  },
+  {
+   "id": "chia-seeds",
+   "name": "Chia seeds",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 486
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": "Sunflower seeds",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 584
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 559
+  },
+  {
+   "id": "dry-coconut",
+   "name": "Dry coconut",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 660
+  },
+  {
+   "id": "makhana-fox-nuts",
+   "name": "Makhana (fox nuts)",
+   "category": "Nuts & seeds",
+   "unit": "g",
+   "per": 100,
+   "calories": 350
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 200,
+   "unitNote": "1 medium"
+  },
+  {
+   "id": "vada-pav",
+   "name": "Vada pav",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 290,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "pani-puri",
+   "name": "Pani puri",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 36,
+   "unitNote": "1 puri"
+  },
+  {
+   "id": "kachori",
+   "name": "Kachori",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 190,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "aloo-tikki",
+   "name": "Aloo tikki",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "khakhra",
+   "name": "Khakhra",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 35,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "mathri",
+   "name": "Mathri",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 80,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "marie-biscuit",
+   "name": "Marie biscuit",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 23,
+   "unitNote": "1 biscuit"
+  },
+  {
+   "id": "glucose-biscuit",
+   "name": "Glucose biscuit",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 20,
+   "unitNote": "1 biscuit"
+  },
+  {
+   "id": "cream-biscuit",
+   "name": "Cream biscuit",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 50,
+   "unitNote": "1 biscuit"
+  },
+  {
+   "id": "digestive-biscuit",
+   "name": "Digestive biscuit",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 70,
+   "unitNote": "1 biscuit"
+  },
+  {
+   "id": "rusk",
+   "name": "Rusk",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 40,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "veg-momo",
+   "name": "Veg momo",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 35,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "chicken-momo",
+   "name": "Chicken momo",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 45,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "spring-roll",
+   "name": "Spring roll",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 100,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "papad-roasted",
+   "name": "Papad, roasted",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 35,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "papad-fried",
+   "name": "Papad, fried",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 60,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "unniyappam",
+   "name": "Unniyappam",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 80,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "banana-fritter-pazham-pori",
+   "name": "Banana fritter (pazham pori)",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "parippu-vada",
+   "name": "Parippu vada",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 110,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "bonda",
+   "name": "Bonda",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 140,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "cutlet-veg",
+   "name": "Cutlet (veg)",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "puff-veg",
+   "name": "Puff (veg)",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 250,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "puff-egg",
+   "name": "Puff (egg)",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 290,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "energy-protein-bar",
+   "name": "Energy / protein bar",
+   "category": "Snacks",
+   "unit": "piece",
+   "per": 1,
+   "calories": 200,
+   "unitNote": "1 bar, about 50 g"
+  },
+  {
+   "id": "pakora-bhaji",
+   "name": "Pakora / bhaji",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 300
+  },
+  {
+   "id": "bhel-puri",
+   "name": "Bhel puri",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "dhokla",
+   "name": "Dhokla",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 160
+  },
+  {
+   "id": "khandvi",
+   "name": "Khandvi",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 190
+  },
+  {
+   "id": "sev",
+   "name": "Sev",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 550
+  },
+  {
+   "id": "namkeen-mixture",
+   "name": "Namkeen mixture",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 550
+  },
+  {
+   "id": "banana-chips",
+   "name": "Banana chips",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 520
+  },
+  {
+   "id": "murukku",
+   "name": "Murukku",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 520
+  },
+  {
+   "id": "popcorn-plain",
+   "name": "Popcorn, plain",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 387
+  },
+  {
+   "id": "potato-chips",
+   "name": "Potato chips",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 536
+  },
+  {
+   "id": "pav-bhaji-bhaji-only",
+   "name": "Pav bhaji (bhaji only)",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "misal",
+   "name": "Misal",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "sundal",
+   "name": "Sundal",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 130
+  },
+  {
+   "id": "cake",
+   "name": "Cake",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 360
+  },
+  {
+   "id": "sprouts-chaat",
+   "name": "Sprouts chaat",
+   "category": "Snacks",
+   "unit": "g",
+   "per": 100,
+   "calories": 90
+  },
+  {
+   "id": "gulab-jamun",
+   "name": "Gulab jamun",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 150,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "rasgulla",
+   "name": "Rasgulla",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "besan-ladoo",
+   "name": "Besan ladoo",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "motichoor-ladoo",
+   "name": "Motichoor ladoo",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 170,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "kaju-katli",
+   "name": "Kaju katli",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 60,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "barfi",
+   "name": "Barfi",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 140,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "rasmalai",
+   "name": "Rasmalai",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "mysore-pak",
+   "name": "Mysore pak",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 200,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "peda",
+   "name": "Peda",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 100,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "sandesh",
+   "name": "Sandesh",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 90,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "modak",
+   "name": "Modak",
+   "category": "Sweets",
+   "unit": "piece",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 450
+  },
+  {
+   "id": "gajar-halwa",
+   "name": "Gajar halwa",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 200
+  },
+  {
+   "id": "suji-halwa",
+   "name": "Suji halwa",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 290
+  },
+  {
+   "id": "kheer",
+   "name": "Kheer",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 140
+  },
+  {
+   "id": "payasam",
+   "name": "Payasam",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "ice-cream",
+   "name": "Ice cream",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 207
+  },
+  {
+   "id": "milk-chocolate",
+   "name": "Milk chocolate",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 535
+  },
+  {
+   "id": "dark-chocolate",
+   "name": "Dark chocolate",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 600
+  },
+  {
+   "id": "jaggery",
+   "name": "Jaggery",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 383
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "category": "Sweets",
+   "unit": "g",
+   "per": 100,
+   "calories": 387
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "category": "Sweets",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 64,
+   "unitNote": "1 tbsp, about 21 g"
+  },
+  {
+   "id": "sugar-tbsp",
+   "name": "Sugar (tbsp)",
+   "category": "Sweets",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 48,
+   "unitNote": "1 tbsp, about 12 g"
+  },
+  {
+   "id": "tea-with-milk-and-sugar",
+   "name": "Tea with milk and sugar",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 80,
+   "unitNote": "1 cup, about 150 ml"
+  },
+  {
+   "id": "tea-without-sugar-with-milk",
+   "name": "Tea without sugar (with milk)",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 40,
+   "unitNote": "1 cup, about 150 ml"
+  },
+  {
+   "id": "black-tea-green-tea",
+   "name": "Black tea / green tea",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 2,
+   "unitNote": "1 cup"
+  },
+  {
+   "id": "black-coffee",
+   "name": "Black coffee",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 2,
+   "unitNote": "1 cup"
+  },
+  {
+   "id": "coffee-with-milk-and-sugar",
+   "name": "Coffee with milk and sugar",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 80,
+   "unitNote": "1 cup, about 150 ml"
+  },
+  {
+   "id": "filter-coffee",
+   "name": "Filter coffee",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 90,
+   "unitNote": "1 tumbler, about 150 ml"
+  },
+  {
+   "id": "cold-coffee",
+   "name": "Cold coffee",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 180,
+   "unitNote": "1 glass, about 250 ml"
+  },
+  {
+   "id": "hot-chocolate",
+   "name": "Hot chocolate",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 190,
+   "unitNote": "1 cup, about 250 ml"
+  },
+  {
+   "id": "whey-protein-shake-water",
+   "name": "Whey protein shake (water)",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 120,
+   "unitNote": "1 scoop, about 30 g"
+  },
+  {
+   "id": "whey-protein-shake-milk",
+   "name": "Whey protein shake (milk)",
+   "category": "Beverages",
+   "unit": "cup",
+   "per": 1,
+   "calories": 270,
+   "unitNote": "1 scoop with 250 ml toned milk"
+  },
+  {
+   "id": "cola-soft-drink",
+   "name": "Cola / soft drink",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 42
+  },
+  {
+   "id": "orange-juice",
+   "name": "Orange juice",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 45
+  },
+  {
+   "id": "apple-juice",
+   "name": "Apple juice",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 46
+  },
+  {
+   "id": "sugarcane-juice",
+   "name": "Sugarcane juice",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 73
+  },
+  {
+   "id": "coconut-water",
+   "name": "Coconut water",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 19
+  },
+  {
+   "id": "nimbu-pani-with-sugar",
+   "name": "Nimbu pani (with sugar)",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 40
+  },
+  {
+   "id": "mango-shake",
+   "name": "Mango shake",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 110
+  },
+  {
+   "id": "banana-shake",
+   "name": "Banana shake",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 100
+  },
+  {
+   "id": "beer",
+   "name": "Beer",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 43
+  },
+  {
+   "id": "wine",
+   "name": "Wine",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 83
+  },
+  {
+   "id": "whisky-rum-vodka",
+   "name": "Whisky / rum / vodka",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 231
+  },
+  {
+   "id": "energy-drink",
+   "name": "Energy drink",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 45
+  },
+  {
+   "id": "sports-drink",
+   "name": "Sports drink",
+   "category": "Beverages",
+   "unit": "ml",
+   "per": 100,
+   "calories": 26
+  },
+  {
+   "id": "pizza-slice",
+   "name": "Pizza slice",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 285,
+   "unitNote": "1 slice of a medium pizza"
+  },
+  {
+   "id": "veg-burger",
+   "name": "Veg burger",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 300,
+   "unitNote": "1 burger"
+  },
+  {
+   "id": "chicken-burger",
+   "name": "Chicken burger",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 400,
+   "unitNote": "1 burger"
+  },
+  {
+   "id": "veg-sandwich",
+   "name": "Veg sandwich",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 250,
+   "unitNote": "1 sandwich"
+  },
+  {
+   "id": "grilled-cheese-sandwich",
+   "name": "Grilled cheese sandwich",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 350,
+   "unitNote": "1 sandwich"
+  },
+  {
+   "id": "chicken-shawarma-roll",
+   "name": "Chicken shawarma roll",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 450,
+   "unitNote": "1 roll"
+  },
+  {
+   "id": "kathi-roll-frankie",
+   "name": "Kathi roll / frankie",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 350,
+   "unitNote": "1 roll"
+  },
+  {
+   "id": "hot-dog",
+   "name": "Hot dog",
+   "category": "Fast food",
+   "unit": "piece",
+   "per": 1,
+   "calories": 290,
+   "unitNote": "1 piece"
+  },
+  {
+   "id": "french-fries",
+   "name": "French fries",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 312
+  },
+  {
+   "id": "veg-manchurian",
+   "name": "Veg manchurian",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "gobi-manchurian",
+   "name": "Gobi manchurian",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 200
+  },
+  {
+   "id": "white-sauce-pasta",
+   "name": "White sauce pasta",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "red-sauce-pasta",
+   "name": "Red sauce pasta",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 150
+  },
+  {
+   "id": "chicken-fried-rice",
+   "name": "Chicken fried rice",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "schezwan-noodles",
+   "name": "Schezwan noodles",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 180
+  },
+  {
+   "id": "paneer-chilli",
+   "name": "Paneer chilli",
+   "category": "Fast food",
+   "unit": "g",
+   "per": 100,
+   "calories": 250
+  },
+  {
+   "id": "tomato-ketchup",
+   "name": "Tomato ketchup",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 20,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "pickle-achar",
+   "name": "Pickle (achar)",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 30,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "coconut-chutney",
+   "name": "Coconut chutney",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 40,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "green-chutney",
+   "name": "Green chutney",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 10,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "tamarind-chutney",
+   "name": "Tamarind chutney",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 35,
+   "unitNote": "1 tbsp"
+  },
+  {
+   "id": "salad-dressing",
+   "name": "Salad dressing",
+   "category": "Condiments",
+   "unit": "tbsp",
+   "per": 1,
+   "calories": 70,
+   "unitNote": "1 tbsp"
+  }
+ ]
+}
