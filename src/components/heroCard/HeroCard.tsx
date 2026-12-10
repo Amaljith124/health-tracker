@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
+import { motion } from '../../styles/theme';
 import makeStyles from './heroCardStyles';
 
 type Stat = { label: string; value: string };
@@ -13,7 +14,7 @@ export default function HeroCard({ label, value, unit, stats }: { label: string;
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
-    <Animated.View entering={FadeIn.duration(400)}>
+    <Animated.View entering={FadeIn.duration(motion.enter)}>
       <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
         <Text style={styles.label}>{label}</Text>
         <Text style={styles.value}>

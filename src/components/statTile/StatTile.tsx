@@ -2,7 +2,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
 import { motion } from '../../styles/theme';
@@ -10,11 +10,11 @@ import makeStyles from './statTileStyles';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
-export default function StatTile({ label, value, icon, index = 0 }: { label: string; value: string; icon: IconName; index?: number }) {
+export default function StatTile({ label, value, icon }: { label: string; value: string; icon: IconName; index?: number }) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
-    <Animated.View entering={FadeInDown.duration(motion.enter).delay(index * motion.stagger)} style={styles.tile}>
+    <Animated.View entering={FadeIn.duration(motion.enter)} style={styles.tile}>
       <View style={styles.iconWrap}>
         <Ionicons name={icon} size={18} color={colors.primary} />
       </View>

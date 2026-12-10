@@ -100,12 +100,12 @@ export default function Meals() {
           ]}
         />
         {meals.length === 0 ? (
-          <Card index={1}>
+          <Card>
             <EmptyState icon="restaurant-outline" message={TextCopy.meals.empty} />
           </Card>
         ) : null}
         {meals.map((meal, index) => (
-          <Card key={meal.id} index={index + 1}>
+          <Card key={meal.id}>
             <PressableScale style={styles.mealHeader} onPress={() => router.push({ pathname: '/edit-meal', params: { date: date, mealId: String(meal.id) } })}>
               <View style={styles.timePill}>
                 <Ionicons name="time-outline" size={14} color={colors.primaryDark} />

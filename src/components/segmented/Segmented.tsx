@@ -1,7 +1,8 @@
 // Segmented control (e.g. System / Light / Dark). The highlight slides to the chosen option.
 import React, { useState } from 'react';
 import { LayoutChangeEvent, Pressable, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makeStyles from './segmentedStyles';
 
@@ -14,7 +15,7 @@ export default function Segmented({ options, value, onChange }: { options: Optio
   const segmentWidth = width / options.length;
   const thumbStyle = useAnimatedStyle(() => ({
     width: segmentWidth,
-    transform: [{ translateX: withSpring(index * segmentWidth, { damping: 18, stiffness: 220 }) }],
+    transform: [{ translateX: withTiming(index * segmentWidth, { duration: motion.enter }) }],
   }));
   return (
     <View style={styles.track} onLayout={(event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width - 8)}>

@@ -210,7 +210,7 @@ export default function Settings() {
         <Card title={TextCopy.settings.appearanceTitle}>
           <Segmented options={themeOptions} value={mode} onChange={(value) => setMode(value as ThemeMode)} />
         </Card>
-        <Card title={TextCopy.settings.accountTitle} subtitle={TextCopy.settings.accountHint} index={1}>
+        <Card title={TextCopy.settings.accountTitle} subtitle={TextCopy.settings.accountHint}>
           {googleBlocked ? (
             <View style={styles.notice}>
               <Ionicons name="information-circle-outline" size={20} color={colors.info} />
@@ -236,14 +236,14 @@ export default function Settings() {
           ) : null}
           {!googleBlocked && !googleUser ? <AppButton title={TextCopy.settings.googleSignIn} icon="logo-google" onPress={googleSignIn} /> : null}
         </Card>
-        <Card title={TextCopy.settings.foodsTitle} subtitle={TextCopy.settings.foodsHint} index={2}>
+        <Card title={TextCopy.settings.foodsTitle} subtitle={TextCopy.settings.foodsHint}>
           <PressableScale style={styles.linkRow} onPress={() => router.push('/foods')}>
             <Ionicons name="nutrition-outline" size={20} color={colors.primary} />
             <Text style={[pageStyles.body, pageStyles.flex]}>{TextCopy.settings.openFoods}</Text>
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </PressableScale>
         </Card>
-        <Card title={TextCopy.settings.fileTitle} index={3}>
+        <Card title={TextCopy.settings.fileTitle}>
           <View style={pageStyles.row}>
             <View style={pageStyles.flex}>
               <AppButton title={TextCopy.settings.exportFile} icon="share-outline" variant="secondary" onPress={exportFile} />
@@ -256,7 +256,7 @@ export default function Settings() {
         <Card
           title={TextCopy.settings.remindersTitle}
           subtitle={TextCopy.settings.remindersHint}
-          index={4}
+         
           right={<Switch value={remindersOn} onValueChange={applyReminders} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={colors.surface} />}
         >
           {reminders.map((reminder) => (

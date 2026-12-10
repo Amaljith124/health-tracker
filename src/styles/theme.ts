@@ -25,8 +25,9 @@ export const radius = {
 };
 
 // Animation timings (ms) so every screen moves the same way.
+// Kept short and without springs so screens feel instant, not bouncy.
 export const motion = {
-  enter: 320,
-  stagger: 45,
-  fast: 160,
+  enter: 180,
+  fast: 120,
+  press: 90,
 };

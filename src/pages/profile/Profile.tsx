@@ -24,6 +24,7 @@ import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
+import { motion } from '../../styles/theme';
 import makeStyles from './profileStyles';
 
 export default function Profile() {
@@ -128,7 +129,7 @@ export default function Profile() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeIn.duration(400)}>
+        <Animated.View entering={FadeIn.duration(motion.enter)}>
           <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>{name.trim() ? name.trim().charAt(0).toUpperCase() : '?'}</Text>
@@ -145,7 +146,7 @@ export default function Profile() {
             </View>
           </LinearGradient>
         </Animated.View>
-        <Card title={TextCopy.profile.title} index={1}>
+        <Card title={TextCopy.profile.title}>
           <TextField label={TextCopy.profile.name} value={name} onChangeText={setName} />
           <SectionTitle title={TextCopy.profile.sex} />
           <ChipGroup options={sexOptions} value={sex} onChange={setSex} />
@@ -159,7 +160,7 @@ export default function Profile() {
           </View>
           <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveProfile} />
         </Card>
-        <Card title={TextCopy.profile.weightTitle} index={2}>
+        <Card title={TextCopy.profile.weightTitle}>
           <TextField label={TextCopy.profile.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
           <AppButton title={TextCopy.profile.logWeight} icon="scale-outline" variant="secondary" onPress={logWeight} />
           {weights.length === 0 ? <EmptyState message={TextCopy.profile.noWeights} /> : null}

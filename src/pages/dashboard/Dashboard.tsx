@@ -82,19 +82,19 @@ export default function Dashboard() {
         <Text style={pageStyles.muted}>{TextCopy.dashboard.lastDays}</Text>
         <View style={styles.tiles}>
           <StatTile icon="flame-outline" label={TextCopy.dashboard.avgCalories} value={avgCalories > 0 ? String(avgCalories) : '-'} />
-          <StatTile icon="barbell-outline" label={TextCopy.dashboard.workoutDays} value={workoutDays + ' / ' + dashboardDays} index={1} />
+          <StatTile icon="barbell-outline" label={TextCopy.dashboard.workoutDays} value={workoutDays + ' / ' + dashboardDays} />
         </View>
-        <Card title={TextCopy.dashboard.weightTrend} subtitle={TextCopy.common.kg} index={2}>
+        <Card title={TextCopy.dashboard.weightTrend} subtitle={TextCopy.common.kg}>
           {weights.length >= 2 ? <WeightLineChart points={weights} /> : <EmptyState message={TextCopy.dashboard.noData} />}
         </Card>
-        <Card title={TextCopy.dashboard.calories} subtitle={TextCopy.common.kcal} index={3}>
+        <Card title={TextCopy.dashboard.calories} subtitle={TextCopy.common.kcal}>
           {loggedDays.length > 0 ? (
             <DayBarChart days={calories} color={colors.chartFood} unit={TextCopy.common.kcal} />
           ) : (
             <EmptyState message={TextCopy.dashboard.noData} />
           )}
         </Card>
-        <Card title={TextCopy.dashboard.topFoods} index={4}>
+        <Card title={TextCopy.dashboard.topFoods}>
           {topFoods.length === 0 ? <EmptyState message={TextCopy.dashboard.noData} /> : null}
           {topFoods.map((food) => (
             <View key={food.foodName} style={styles.foodRow}>
@@ -105,7 +105,7 @@ export default function Dashboard() {
             </View>
           ))}
         </Card>
-        <Card title={TextCopy.dashboard.workouts} subtitle={TextCopy.common.min} index={5}>
+        <Card title={TextCopy.dashboard.workouts} subtitle={TextCopy.common.min}>
           {workoutDays > 0 ? (
             <DayBarChart days={workouts} color={colors.chartWorkout} unit={TextCopy.common.min} />
           ) : (

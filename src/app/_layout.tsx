@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LoaderContextProvider } from '../contexts/LoaderContext';
 import { NotificationProvider } from '../contexts/NotificationContext';
 import { ThemeProvider, useTheme } from '../contexts/ThemeContext';
@@ -21,6 +21,8 @@ SplashScreen.preventAutoHideAsync()
 // The navigator, themed. Separate from RootLayout because it needs the theme from ThemeProvider.
 function ThemedStack() {
   const { colors, isDark } = useTheme();
+  // Pushed screens keep their content above Android's navigation buttons; the tabs handle it in their own bar.
+  const insets = useSafeAreaInsets();
   return (
     <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
@@ -30,17 +32,18 @@ function ThemedStack() {
           headerTintColor: colors.text,
           headerTitleStyle: { fontWeight: '700', fontSize: fontSize.title },
           headerShadowVisible: false,
-          contentStyle: { backgroundColor: colors.background },
-          animation: 'slide_from_right',
+          contentStyle: { backgroundColor: colors.background, paddingBottom: insets.bottom },
+          animation: 'fade_from_bottom',
+          animationDuration: 200,
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="add-food" options={{ title: TextCopy.addFood.title, animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="edit-meal" options={{ title: TextCopy.editMeal.newTitle, animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="add-workout" options={{ title: TextCopy.addWorkout.title, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+        <Stack.Screen name="add-food" options={{ title: TextCopy.addFood.title }} />
+        <Stack.Screen name="edit-meal" options={{ title: TextCopy.editMeal.newTitle }} />
+        <Stack.Screen name="add-workout" options={{ title: TextCopy.addWorkout.title }} />
         <Stack.Screen name="settings" options={{ title: TextCopy.tabs.settings }} />
         <Stack.Screen name="foods" options={{ title: TextCopy.foods.title }} />
-        <Stack.Screen name="edit-food" options={{ title: TextCopy.editFood.newTitle, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="edit-food" options={{ title: TextCopy.editFood.newTitle }} />
         <Stack.Screen name="+not-found" options={{ title: TextCopy.notFound.title }} />
       </Stack>
     </>

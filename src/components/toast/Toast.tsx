@@ -1,8 +1,9 @@
-// Stack of toasts rendered by NotificationContext. They slide down from the top; tap to close early.
+// Stack of toasts rendered by NotificationContext. They fade in at the top; tap to close early.
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeOutUp, LinearTransition, SlideInUp } from 'react-native-reanimated';
+import Animated, { FadeInUp, FadeOut } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -20,7 +21,7 @@ export default function Toast({ items, onClose }: { items: Item[]; onClose: (id:
   return (
     <View style={[styles.container, { top: insets.top + 8 }]} pointerEvents="box-none">
       {items.map((item) => (
-        <Animated.View key={item.id} entering={SlideInUp.springify().damping(16)} exiting={FadeOutUp.duration(200)} layout={LinearTransition}>
+        <Animated.View key={item.id} entering={FadeInUp.duration(motion.enter)} exiting={FadeOut.duration(motion.fast)}>
           <Pressable onPress={() => onClose(item.id)} style={styles.toast}>
             <Ionicons name={icons[item.type]} size={22} color={typeColors[item.type]} />
             <View style={styles.texts}>

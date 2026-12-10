@@ -5,7 +5,8 @@ import React, { useEffect, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
@@ -81,7 +82,7 @@ export default function AddFood() {
     const unit = unitLabels[food.unit] ? unitLabels[food.unit] : food.unit;
     return (
       <View style={[pageStyles.screen, pageStyles.content]}>
-        <Animated.View entering={FadeInDown.duration(260)}>
+        <Animated.View entering={FadeIn.duration(motion.enter)}>
           <Card>
             <Text style={styles.selectedName}>{food.name}</Text>
             <Text style={pageStyles.muted}>
@@ -92,9 +93,9 @@ export default function AddFood() {
             <TextField label={TextCopy.addFood.amount} value={amountText} onChangeText={setAmountText} keyboardType="decimal-pad" autoFocus suffix={unit} />
             <View style={styles.result}>
               <Text style={styles.resultLabel}>{TextCopy.addFood.calories}</Text>
-              <Animated.Text key={calories} entering={FadeIn.duration(150)} style={styles.resultValue}>
+              <Text style={styles.resultValue}>
                 {calories} {TextCopy.common.kcal}
-              </Animated.Text>
+              </Text>
               <Text style={pageStyles.muted}>
                 {amount > 0 ? amount : 0} ÷ {food.per} × {food.calories}
               </Text>
@@ -115,8 +116,8 @@ export default function AddFood() {
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={<EmptyState message={TextCopy.addFood.noResults} />}
-          renderItem={({ item, index }) => (
-            <Animated.View entering={FadeInDown.duration(220).delay(Math.min(index, 10) * 25)}>
+          renderItem={({ item }) => (
+            <View>
               <PressableScale style={styles.foodRow} onPress={() => pickFood(item)}>
                 <View style={pageStyles.flex}>
                   <Text style={styles.foodName}>{item.name}</Text>
@@ -127,7 +128,7 @@ export default function AddFood() {
                 </View>
                 <Ionicons name="add-circle" size={24} color={colors.primary} />
               </PressableScale>
-            </Animated.View>
+            </View>
           )}
         />
       </View>

@@ -1,7 +1,8 @@
-// In-app confirm dialog for destructive actions (never Alert / window.confirm). Fades and scales in.
+// In-app confirm dialog for destructive actions (never Alert / window.confirm). Fades in.
 import React from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
-import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import AppButton from '../appButton/AppButton';
 import TextCopy from '../../constants/Text';
 import useThemedStyles from '../../hooks/useThemedStyles';
@@ -20,9 +21,9 @@ export default function ConfirmDialog({ visible, title, message, confirmLabel = 
   const styles = useThemedStyles(makeStyles);
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onCancel} statusBarTranslucent>
-      <Animated.View entering={FadeIn.duration(180)} style={styles.backdrop}>
+      <Animated.View entering={FadeIn.duration(motion.fast)} style={styles.backdrop}>
         <Pressable style={styles.dismiss} onPress={onCancel} />
-        <Animated.View entering={ZoomIn.springify().damping(16)} style={styles.dialog}>
+        <Animated.View entering={FadeIn.duration(motion.enter)} style={styles.dialog}>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.message}>{message}</Text>
           <View style={styles.actions}>

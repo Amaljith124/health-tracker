@@ -85,7 +85,7 @@ export default function Workouts() {
           unit={TextCopy.common.min}
           stats={[{ label: TextCopy.workouts.sessions, value: String(workouts.length) }]}
         />
-        <Card index={1}>
+        <Card>
           {workouts.length === 0 ? <EmptyState icon="barbell-outline" message={TextCopy.workouts.empty} /> : null}
           {workouts.map((workout) => (
             <EntryRow

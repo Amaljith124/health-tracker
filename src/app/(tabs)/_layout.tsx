@@ -2,6 +2,7 @@
 import React from 'react';
 import { ColorValue, Pressable } from 'react-native';
 import { router, Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../contexts/ThemeContext';
 import TextCopy from '../../constants/Text';
@@ -16,19 +17,20 @@ const tabIcon = (active: IconName, inactive: IconName) => ({ color, size, focuse
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  // The bar sits above Android's navigation (3 buttons or gesture bar), whose height comes from the insets.
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 64, paddingTop: 6 },
-        tabBarLabelStyle: { fontSize: fontSize.tiny, fontWeight: '600', marginBottom: 6 },
+        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 60 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 6 },
+        tabBarLabelStyle: { fontSize: fontSize.tiny, fontWeight: '600' },
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
         headerTitleStyle: { fontWeight: '800', fontSize: fontSize.heading },
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.background },
-        animation: 'shift',
       }}
     >
       <Tabs.Screen name="index" options={{ title: TextCopy.tabs.meals, tabBarIcon: tabIcon('restaurant', 'restaurant-outline') }} />

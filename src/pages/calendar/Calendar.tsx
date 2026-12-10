@@ -4,7 +4,8 @@ import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import Card from '../../components/card/Card';
 import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
@@ -66,7 +67,7 @@ export default function Calendar() {
             <Pressable style={styles.arrow} onPress={() => changeMonth(-1)} hitSlop={10}>
               <Ionicons name="chevron-back" size={20} color={colors.text} />
             </Pressable>
-            <Animated.Text key={month} entering={FadeIn.duration(200)} style={styles.monthTitle}>
+            <Animated.Text key={month} entering={FadeIn.duration(motion.fast)} style={styles.monthTitle}>
               {monthTitle(month)}
             </Animated.Text>
             <Pressable style={[styles.arrow, isFutureMonth ? styles.arrowDisabled : null]} onPress={() => changeMonth(1)} hitSlop={10} disabled={isFutureMonth}>
@@ -78,7 +79,7 @@ export default function Calendar() {
               <Text key={index} style={styles.weekDay}>{letter}</Text>
             ))}
           </View>
-          <Animated.View key={month} entering={FadeInDown.duration(260)}>
+          <Animated.View key={month} entering={FadeIn.duration(motion.fast)}>
             {weeks.map((week, weekIndex) => (
               <View key={weekIndex} style={styles.week}>
                 {week.map((cell, cellIndex) => {
@@ -117,17 +118,17 @@ export default function Calendar() {
             <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: colors.chartWeight }]} /><Text style={pageStyles.muted}>{TextCopy.calendar.legendWeight}</Text></View>
           </View>
         </Card>
-        <Animated.View key={selected} entering={FadeInDown.duration(260)}>
+        <Animated.View key={selected} entering={FadeIn.duration(motion.fast)}>
           <Text style={styles.dayTitle}>{selected === today ? TextCopy.common.today : dateToShow(selected)}</Text>
           {day ? (
             <View>
               <View style={styles.tiles}>
                 <StatTile icon="flame-outline" label={TextCopy.calendar.calories} value={String(Math.round(day.calories))} />
-                <StatTile icon="restaurant-outline" label={TextCopy.calendar.meals} value={String(day.meals)} index={1} />
+                <StatTile icon="restaurant-outline" label={TextCopy.calendar.meals} value={String(day.meals)} />
               </View>
               <View style={styles.tiles}>
-                <StatTile icon="barbell-outline" label={TextCopy.calendar.workout} value={day.workoutMin + ' ' + TextCopy.common.min} index={2} />
-                <StatTile icon="scale-outline" label={TextCopy.calendar.weight} value={day.weightKg ? day.weightKg + ' ' + TextCopy.common.kg : '-'} index={3} />
+                <StatTile icon="barbell-outline" label={TextCopy.calendar.workout} value={day.workoutMin + ' ' + TextCopy.common.min} />
+                <StatTile icon="scale-outline" label={TextCopy.calendar.weight} value={day.weightKg ? day.weightKg + ' ' + TextCopy.common.kg : '-'} />
               </View>
             </View>
           ) : (

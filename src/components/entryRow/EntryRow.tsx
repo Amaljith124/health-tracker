@@ -1,9 +1,10 @@
 // One line in a list: title + detail on the left, value and a remove icon on the right.
-// Slides in when added and fades out when removed.
+// Fades in when added and out when removed.
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { FadeInRight, FadeOutLeft, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { motion } from '../../styles/theme';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
 import makeStyles from './entryRowStyles';
@@ -14,7 +15,7 @@ export default function EntryRow({ title, detail, value, onDelete, onPress }: Pr
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
-    <Animated.View entering={FadeInRight.duration(260)} exiting={FadeOutLeft.duration(200)} layout={LinearTransition}>
+    <Animated.View entering={FadeIn.duration(motion.fast)} exiting={FadeOut.duration(motion.fast)}>
       <Pressable style={styles.row} onPress={onPress} disabled={!onPress}>
         <View style={styles.texts}>
           <Text style={styles.title} numberOfLines={1}>{title}</Text>
