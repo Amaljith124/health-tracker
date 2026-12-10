@@ -1,6 +1,7 @@
 // Add exercise page (opened from Workouts): search the exercise list (bundled + the person's own) by
 // name or muscle group, pick one, then fill the form for its kind:
-// - strength: sets x reps, weight (required; 0 = bodyweight), optional minutes (else 2 min per set)
+// - strength: one row per set with its own reps and weight (required; 0 = bodyweight). "Add set" copies
+//   the last set so a rising weight is one edit. Optional minutes (else 2 min per set)
 // - cardio / other: minutes, optional distance (cardio)
 // Calories burned are an estimate: MET x latest body weight x hours (utils/Calories.ts), stored on the
 // entry like meal calories. A missing exercise can be created from here (edit-exercise).
@@ -16,6 +17,7 @@ import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
 import PressableScale from '../../components/pressableScale/PressableScale';
 import Card from '../../components/card/Card';
+import SetRow from '../../components/setRow/SetRow';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
@@ -30,6 +32,9 @@ import { Exercise } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './addWorkoutStyles';
 
+// The set rows as typed (text until saved).
+type SetText = { reps: string; weight: string };
+
 export default function AddWorkout() {
   const params = useLocalSearchParams<{ date?: string }>();
   const notify = useNotification();
@@ -42,9 +47,7 @@ export default function AddWorkout() {
   const [bodyWeight, setBodyWeight] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [exercise, setExercise] = useState<Exercise | null>(null);
-  const [setsText, setSetsText] = useState('3');
-  const [repsText, setRepsText] = useState('10');
-  const [weightText, setWeightText] = useState('');
+  const [setRows, setSetRows] = useState<SetText[]>([{ reps: '10', weight: '' }]);
   const [durationText, setDurationText] = useState('');
   const [distanceText, setDistanceText] = useState('');
   const [notes, setNotes] = useState('');
@@ -74,25 +77,36 @@ export default function AddWorkout() {
   // Reloads when coming back from creating or editing an exercise.
   useFocusEffect(useCallback(() => { loadExercises(); }, [exercise ? exercise.id : '']));
 
-  const sets = parseAmount(setsText);
-  const reps = parseAmount(repsText);
+  const setList = setRows.map((row) => ({ reps: parseAmount(row.reps), weightKg: parseAmount(row.weight) }));
+  const setsValid = setRows.every((row) => parseAmount(row.reps) > 0 && row.weight.trim().length > 0 && parseAmount(row.weight) >= 0);
+  const sets = setRows.length;
   const typedMinutes = parseAmount(durationText);
   const isStrength = exercise !== null && exercise.kind === 'strength';
   const minutes = isStrength && !(typedMinutes > 0) ? (sets > 0 ? estimateStrengthMinutes(sets) : 0) : typedMinutes > 0 ? typedMinutes : 0;
   const weightForBurn = bodyWeight ? bodyWeight : fallbackWeightKg;
   const burned = exercise && minutes > 0 ? calculateBurned(exercise.met, weightForBurn, minutes) : 0;
 
+  const changeSet = (index: number, reps: string, weight: string) => {
+    setSetRows(setRows.map((row, i) => (i === index ? { reps: reps, weight: weight } : row)));
+  };
+
+  // A new set starts as a copy of the last one.
+  const addSet = () => {
+    setSetRows([...setRows, { ...setRows[setRows.length - 1] }]);
+  };
+
+  const removeSet = (index: number) => {
+    setSetRows(setRows.filter((row, i) => i !== index));
+  };
+
   const save = () => {
     if (exercise === null) {
       // the form is only shown with an exercise picked
-    } else if (isStrength && !(sets > 0 && reps > 0)) {
-      notify({ type: 'ERROR', message: TextCopy.addWorkout.invalidStrength, title: TextCopy.common.errorTitle });
-    } else if (isStrength && !(weightText.trim().length > 0 && parseAmount(weightText) >= 0)) {
-      notify({ type: 'ERROR', message: TextCopy.addWorkout.invalidWeight, title: TextCopy.common.errorTitle });
+    } else if (isStrength && !setsValid) {
+      notify({ type: 'ERROR', message: TextCopy.addWorkout.invalidSets, title: TextCopy.common.errorTitle });
     } else if (!isStrength && !(typedMinutes > 0)) {
       notify({ type: 'ERROR', message: TextCopy.addWorkout.invalidDuration, title: TextCopy.common.errorTitle });
     } else {
-      const weightKg = parseAmount(weightText);
       const distanceKm = parseAmount(distanceText);
       const workout = {
         date: date,
@@ -101,9 +115,10 @@ export default function AddWorkout() {
         kind: exercise.kind,
         muscles: exercise.muscles,
         durationMin: minutes,
+        setList: isStrength ? setList : [],
         sets: isStrength ? sets : null,
-        reps: isStrength ? reps : null,
-        weightKg: isStrength ? weightKg : null,
+        reps: isStrength ? setList.reduce((sum, set) => sum + set.reps, 0) : null,
+        weightKg: isStrength ? Math.max(...setList.map((set) => set.weightKg)) : null,
         distanceKm: exercise.kind === 'cardio' && distanceKm > 0 ? distanceKm : null,
         caloriesBurned: burned,
         notes: notes.trim(),
@@ -139,15 +154,17 @@ export default function AddWorkout() {
               <View style={pageStyles.spacer} />
               {isStrength ? (
                 <View>
-                  <View style={pageStyles.row}>
-                    <View style={pageStyles.flex}>
-                      <TextField label={TextCopy.addWorkout.sets} value={setsText} onChangeText={setSetsText} keyboardType="number-pad" />
-                    </View>
-                    <View style={pageStyles.flex}>
-                      <TextField label={TextCopy.addWorkout.reps} value={repsText} onChangeText={setRepsText} keyboardType="number-pad" />
-                    </View>
-                  </View>
-                  <TextField label={TextCopy.addWorkout.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
+                  {setRows.map((row, index) => (
+                    <SetRow
+                      key={index}
+                      index={index}
+                      repsText={row.reps}
+                      weightText={row.weight}
+                      onChange={(reps, weight) => changeSet(index, reps, weight)}
+                      onRemove={setRows.length > 1 ? () => removeSet(index) : undefined}
+                    />
+                  ))}
+                  <AppButton title={TextCopy.addWorkout.addSet} icon="add" variant="secondary" onPress={addSet} />
                   <Text style={[pageStyles.muted, styles.fieldHint]}>{TextCopy.addWorkout.weightHint}</Text>
                   <TextField label={TextCopy.addWorkout.durationOptional} value={durationText} onChangeText={setDurationText} keyboardType="number-pad" suffix={TextCopy.common.min} />
                 </View>

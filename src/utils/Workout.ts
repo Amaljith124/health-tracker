@@ -2,17 +2,36 @@
 import TextCopy from '../constants/Text';
 import { Workout } from '../types/Models';
 
-// "3 × 10 reps · 40 kg · 12 min" for strength, "30 min · 4.2 km" for cardio.
+// Total weight moved: sum of reps x weight over the sets (0 for bodyweight).
+export const workoutVolume = (workout: Workout): number =>
+  workout.setList.reduce((sum, set) => sum + set.reps * set.weightKg, 0);
+
+// "10×40, 8×50, 6×60 kg · volume 1160 kg" for strength (bodyweight sets show "bw"),
+// "4.2 km" for cardio. Entries from before per-set logging fall back to "3 × 10 reps · 40 kg".
 export const describeWorkout = (workout: Workout): string => {
   const parts: string[] = [];
-  if (workout.sets && workout.reps) {
+  if (workout.setList.length > 0) {
+    const volume = workoutVolume(workout);
+    const anyWeight = workout.setList.some((set) => set.weightKg > 0);
+    parts.push(
+      workout.setList.map((set) => set.reps + '×' + (set.weightKg > 0 ? set.weightKg : TextCopy.workouts.bw)).join(', ') +
+        (anyWeight ? ' ' + TextCopy.common.kg : ''),
+    );
+    if (volume > 0) {
+      parts.push(TextCopy.workouts.volume + ' ' + Math.round(volume) + ' ' + TextCopy.common.kg);
+    } else {
+      // bodyweight only: no volume
+    }
+  } else if (workout.sets && workout.reps) {
     parts.push(workout.sets + ' × ' + workout.reps + ' ' + TextCopy.workouts.reps);
   } else {
     // not a strength entry
   }
-  if (workout.weightKg) {
+  if (workout.setList.length > 0) {
+    // weights already shown per set
+  } else if (workout.weightKg) {
     parts.push(workout.weightKg + ' ' + TextCopy.common.kg);
-  } else if (workout.weightKg === 0) {
+  } else if (workout.weightKg === 0 && workout.sets) {
     parts.push(TextCopy.workouts.bodyweight);
   } else {
     // no weight: cardio, or an entry from before weights were logged

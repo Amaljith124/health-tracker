@@ -71,7 +71,14 @@ export type Exercise = {
 // Stored like custom foods: same id as a bundled exercise overrides it; hidden = 1 removes it.
 export type CustomExercise = Exercise & { hidden: number };
 
-// One logged exercise. Strength fields are null for cardio and the other way round. muscles is copied
+// One set of a strength exercise. weightKg 0 = bodyweight.
+export type WorkoutSet = {
+  reps: number;
+  weightKg: number;
+};
+
+// One logged exercise. setList holds every set (strength only; empty for cardio and older entries).
+// sets / reps / weightKg summarise it: number of sets, total reps, heaviest weight. Strength fields are null for cardio and the other way round. muscles is copied
 // from the exercise when logged, so later edits to the exercise never change past days.
 export type Workout = {
   id: number;
@@ -81,6 +88,7 @@ export type Workout = {
   kind: ExerciseKind;
   muscles: string[];
   durationMin: number;
+  setList: WorkoutSet[];
   sets: number | null;
   reps: number | null;
   weightKg: number | null;

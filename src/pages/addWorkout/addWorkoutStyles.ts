@@ -14,6 +14,6 @@ export default (colors: Palette) =>
     result: { backgroundColor: colors.primarySoft, borderRadius: radius.md, padding: spacing.lg, alignItems: 'center' },
     resultLabel: { fontSize: fontSize.small, fontWeight: '600', color: colors.primaryDark },
     resultValue: { fontSize: fontSize.big, fontWeight: '800', color: colors.primaryDark, marginVertical: spacing.xs },
-    fieldHint: { marginTop: -spacing.sm, marginBottom: spacing.md },
+    fieldHint: { marginTop: spacing.xs, marginBottom: spacing.md },
     hint: { fontSize: fontSize.small, color: colors.textMuted, marginTop: spacing.sm, textAlign: 'center' },
   });

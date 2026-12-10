@@ -137,6 +137,19 @@ const migrationToV3 = `
   PRAGMA user_version = 3;
 `;
 
+// Version 4: strength exercises keep every set (reps and weight per set) as JSON in set_list.
+const migrationToV4 = `
+  ALTER TABLE workouts ADD COLUMN set_list TEXT NOT NULL DEFAULT '';
+  PRAGMA user_version = 4;
+`;
+
+// Every migration with the version it brings the database to, oldest first.
+const migrations = [
+  { version: 2, source: migrationToV2 },
+  { version: 3, source: migrationToV3 },
+  { version: 4, source: migrationToV4 },
+];
+
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;
 
 // Runs one migration inside a transaction.
@@ -153,40 +166,45 @@ const runMigration = (db: SQLite.SQLiteDatabase, source: string, label: string):
   });
 };
 
+// Runs the given migrations one after another (each waits for the one before it).
+const runMigrations = (db: SQLite.SQLiteDatabase, pending: { version: number; source: string }[]): Promise<void> => {
+  return new Promise(function (resolve, reject) {
+    if (pending.length === 0) {
+      resolve();
+    } else {
+      runMigration(db, pending[0].source, 'v' + pending[0].version)
+        .then(function () {
+          runMigrations(db, pending.slice(1))
+            .then(function () {
+              resolve();
+            })
+            .catch(function (err) {
+              console.error('[Datastore.runMigrations] later migration failed', pending[0].version, err);
+              reject(err);
+            });
+        })
+        .catch(function (err) {
+          console.error('[Datastore.runMigrations] migration failed', pending[0].version, err);
+          reject(err);
+        });
+    }
+  });
+};
+
 // Applies the migrations this database has not had yet, oldest first.
 const migrate = (db: SQLite.SQLiteDatabase): Promise<void> => {
   return new Promise(function (resolve, reject) {
     db.getFirstAsync<{ user_version: number }>('PRAGMA user_version')
       .then(function (row) {
         const version = row ? row.user_version : 0;
-        if (version < 2) {
-          runMigration(db, migrationToV2, 'v2')
-            .then(function () {
-              runMigration(db, migrationToV3, 'v3')
-                .then(function () {
-                  resolve();
-                })
-                .catch(function (err) {
-                  console.error('[Datastore.migrate] v3 after v2 failed', version, err);
-                  reject(err);
-                });
-            })
-            .catch(function (err) {
-              console.error('[Datastore.migrate] migration to v2 failed', version, err);
-              reject(err);
-            });
-        } else if (version < 3) {
-          runMigration(db, migrationToV3, 'v3')
-            .then(function () {
-              resolve();
-            })
-            .catch(function (err) {
-              console.error('[Datastore.migrate] migration to v3 failed', version, err);
-              reject(err);
-            });
-        } else {
-          resolve();
-        }
+        runMigrations(db, migrations.filter((migration) => migration.version > version))
+          .then(function () {
+            resolve();
+          })
+          .catch(function (err) {
+            console.error('[Datastore.migrate] migrations failed', version, err);
+            reject(err);
+          });
       })
       .catch(function (err) {
         console.error('[Datastore.migrate] read version failed', err);
@@ -282,17 +300,17 @@ const mealColumns =
 const mealRowColumns = 'id, date, time, name, created_at AS createdAt';
 const customFoodColumns = 'id, name, category, unit, per, calories, unit_note AS unitNote, hidden';
 const workoutColumns =
-  'id, date, exercise_id AS exerciseId, name, kind, muscles, duration_min AS durationMin, sets, reps, weight_kg AS weightKg, ' +
+  'id, date, exercise_id AS exerciseId, name, kind, muscles, duration_min AS durationMin, set_list AS setList, sets, reps, weight_kg AS weightKg, ' +
   'distance_km AS distanceKm, calories_burned AS caloriesBurned, notes, created_at AS createdAt';
 const customExerciseColumns = 'id, name, kind, muscles, met, hidden';
 
 // Muscle groups are stored as one comma-separated text column ("quads,glutes").
 const splitMuscles = (text: string): string[] => (text ? text.split(',').filter((muscle) => muscle.length > 0) : []);
 
-type WorkoutRow = Omit<Workout, 'muscles'> & { muscles: string };
+type WorkoutRow = Omit<Workout, 'muscles' | 'setList'> & { muscles: string; setList: string };
 type CustomExerciseRow = Omit<CustomExercise, 'muscles'> & { muscles: string };
 
-const toWorkout = (row: WorkoutRow): Workout => ({ ...row, muscles: splitMuscles(row.muscles) });
+const toWorkout = (row: WorkoutRow): Workout => ({ ...row, muscles: splitMuscles(row.muscles), setList: row.setList ? JSON.parse(row.setList) : [] });
 const toCustomExercise = (row: CustomExerciseRow): CustomExercise => ({ ...row, muscles: splitMuscles(row.muscles) });
 
 // ---------- start-up ----------
@@ -558,8 +576,8 @@ export const getWorkoutsRequest = (date: string): Promise<Workout[]> => {
 export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
-        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         workout.date,
         workout.exerciseId,
@@ -567,6 +585,7 @@ export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
         workout.kind,
         workout.muscles.join(','),
         workout.durationMin,
+        workout.setList.length > 0 ? JSON.stringify(workout.setList) : '',
         workout.sets,
         workout.reps,
         workout.weightKg,
@@ -969,11 +988,11 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
             // fields added in version 3 are missing from older backups: defaults, then the old-name mapping
             for (const w of backup.workouts) {
               await db.runAsync(
-                'INSERT INTO workouts (id, date, exercise_id, name, kind, muscles, duration_min, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
-                  'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                'INSERT INTO workouts (id, date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
+                  'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                   w.id, w.date, w.exerciseId ? w.exerciseId : '', w.name, w.kind ? w.kind : 'other', w.muscles ? w.muscles.join(',') : '',
-                  w.durationMin, w.sets ? w.sets : null, w.reps ? w.reps : null, w.weightKg !== undefined ? w.weightKg : null,
+                  w.durationMin, w.setList && w.setList.length > 0 ? JSON.stringify(w.setList) : '', w.sets ? w.sets : null, w.reps ? w.reps : null, w.weightKg !== undefined ? w.weightKg : null,
                   w.distanceKm ? w.distanceKm : null, w.caloriesBurned ? w.caloriesBurned : 0, w.notes, w.createdAt,
                 ],
               );
