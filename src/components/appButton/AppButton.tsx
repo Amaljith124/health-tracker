@@ -1,23 +1,27 @@
-// The app's button. "primary" is filled, "secondary" is outlined, "danger" is red text.
+// The app's button. "primary" is filled, "secondary" is soft-tinted, "danger" is red, "ghost" is text only.
 import React from 'react';
-import { Pressable, Text } from 'react-native';
-import styles from './appButtonStyles';
+import { Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import PressableScale from '../pressableScale/PressableScale';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import { useTheme } from '../../contexts/ThemeContext';
+import makeStyles from './appButtonStyles';
 
-type Props = {
-  title: string;
-  onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'danger';
-  disabled?: boolean;
-};
+type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
-export default function AppButton({ title, onPress, variant = 'primary', disabled = false }: Props) {
+type Props = { title: string; onPress: () => void; variant?: Variant; disabled?: boolean; icon?: IconName };
+
+export default function AppButton({ title, onPress, variant = 'primary', disabled = false, icon }: Props) {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
+  const textColors = { primary: colors.onPrimary, secondary: colors.primaryDark, danger: colors.error, ghost: colors.primary };
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      style={({ pressed }) => [styles.button, styles[variant], disabled ? styles.disabled : null, pressed ? styles.pressed : null]}
-    >
-      <Text style={[styles.text, styles[variant + 'Text' as 'primaryText']]}>{title}</Text>
-    </Pressable>
+    <PressableScale onPress={onPress} disabled={disabled} style={[styles.button, styles[variant], disabled ? styles.disabled : null]}>
+      <View style={styles.inner}>
+        {icon ? <Ionicons name={icon} size={18} color={textColors[variant]} /> : null}
+        <Text style={[styles.text, { color: textColors[variant] }]}>{title}</Text>
+      </View>
+    </PressableScale>
   );
 }

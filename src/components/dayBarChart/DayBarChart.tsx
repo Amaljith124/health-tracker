@@ -3,14 +3,17 @@
 import React from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { BarChart } from 'react-native-gifted-charts';
-import Colors from '../../constants/Colors';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import { useTheme } from '../../contexts/ThemeContext';
 import { DayValue } from '../../types/Models';
 import { shortDate } from '../../utils/Date';
-import styles from './dayBarChartStyles';
+import makeStyles from './dayBarChartStyles';
 
 type Props = { days: DayValue[]; color: string; unit: string };
 
 export default function DayBarChart({ days, color, unit }: Props) {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const chartWidth = width - 110;
   const barWidth = Math.max(4, chartWidth / days.length - 2);
@@ -31,9 +34,9 @@ export default function DayBarChart({ days, color, unit }: Props) {
       barBorderTopLeftRadius={2}
       barBorderTopRightRadius={2}
       noOfSections={4}
-      rulesColor={Colors.border}
-      yAxisColor={Colors.border}
-      xAxisColor={Colors.border}
+      rulesColor={colors.border}
+      yAxisColor={colors.border}
+      xAxisColor={colors.border}
       yAxisTextStyle={styles.axisText}
       xAxisLabelTextStyle={styles.axisText}
       labelWidth={36}

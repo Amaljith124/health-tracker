@@ -1,18 +1,32 @@
-// White rounded box with an optional title, used to group content on every page.
+// Rounded surface with an optional title, used to group content. Fades up into place when it appears;
+// pass `index` to stagger cards in a list.
 import React from 'react';
 import { Text, View } from 'react-native';
-import styles from './cardStyles';
+import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import { motion } from '../../styles/theme';
+import makeStyles from './cardStyles';
 
-export default function Card({ title, right, children }: { title?: string; right?: React.ReactNode; children: React.ReactNode }) {
+type Props = { title?: string; subtitle?: string; right?: React.ReactNode; index?: number; children: React.ReactNode };
+
+export default function Card({ title, subtitle, right, index = 0, children }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
-    <View style={styles.card}>
+    <Animated.View
+      entering={FadeInDown.duration(motion.enter).delay(index * motion.stagger)}
+      layout={LinearTransition.springify().damping(18)}
+      style={styles.card}
+    >
       {title ? (
         <View style={styles.header}>
-          <Text style={styles.title}>{title}</Text>
+          <View style={styles.titles}>
+            <Text style={styles.title}>{title}</Text>
+            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          </View>
           {right}
         </View>
       ) : null}
       {children}
-    </View>
+    </Animated.View>
   );
 }

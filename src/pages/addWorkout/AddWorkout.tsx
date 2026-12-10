@@ -1,6 +1,6 @@
 // Add workout page (opened from Workouts): activity, minutes and optional notes for the chosen day.
 import React, { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
@@ -12,12 +12,16 @@ import { workoutTypes } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { parseAmount } from '../../utils/Calories';
 import { todayKey } from '../../utils/Date';
-import pageStyles from '../../styles/pageStyles';
+import Card from '../../components/card/Card';
+import SectionTitle from '../../components/sectionTitle/SectionTitle';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import makePageStyles from '../../styles/pageStyles';
 
 export default function AddWorkout() {
   const params = useLocalSearchParams<{ date?: string }>();
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
+  const pageStyles = useThemedStyles(makePageStyles);
   const [type, setType] = useState(workoutTypes[0].value);
   const [customName, setCustomName] = useState('');
   const [durationText, setDurationText] = useState('');
@@ -50,13 +54,15 @@ export default function AddWorkout() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
-        <Text style={pageStyles.sectionLabel}>{TextCopy.addWorkout.type}</Text>
-        <ChipGroup options={workoutTypes} value={type} onChange={setType} />
-        {type === 'Other' ? <TextField label={TextCopy.addWorkout.customName} value={customName} onChangeText={setCustomName} /> : null}
-        <TextField label={TextCopy.addWorkout.duration} value={durationText} onChangeText={setDurationText} keyboardType="number-pad" />
-        <TextField label={TextCopy.addWorkout.notes} value={notes} onChangeText={setNotes} />
-        <AppButton title={TextCopy.common.save} onPress={save} />
-        <AppButton title={TextCopy.common.cancel} variant="secondary" onPress={() => router.back()} />
+        <Card>
+          <SectionTitle title={TextCopy.addWorkout.type} />
+          <ChipGroup options={workoutTypes} value={type} onChange={setType} />
+          {type === 'Other' ? <TextField label={TextCopy.addWorkout.customName} value={customName} onChangeText={setCustomName} /> : null}
+          <TextField label={TextCopy.addWorkout.duration} value={durationText} onChangeText={setDurationText} keyboardType="number-pad" suffix={TextCopy.common.min} />
+          <TextField label={TextCopy.addWorkout.notes} value={notes} onChangeText={setNotes} />
+        </Card>
+        <AppButton title={TextCopy.common.save} icon="checkmark" onPress={save} />
+        <AppButton title={TextCopy.common.cancel} variant="ghost" onPress={() => router.back()} />
       </ScrollView>
     </View>
   );

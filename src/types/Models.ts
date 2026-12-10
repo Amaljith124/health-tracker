@@ -1,5 +1,8 @@
 // Shapes of the records the app stores and shows.
 
+// A food the person added or edited. Same id as a bundled food = replaces it; hidden = removed from the list.
+export type CustomFood = Food & { hidden: number };
+
 export type Food = {
   id: string;
   name: string;
@@ -12,8 +15,8 @@ export type Food = {
 
 export type MealEntry = {
   id: number;
+  mealId: number;
   date: string;
-  mealType: string;
   foodId: string;
   foodName: string;
   amount: number;
@@ -23,6 +26,28 @@ export type MealEntry = {
 };
 
 export type NewMealEntry = Omit<MealEntry, 'id' | 'createdAt'>;
+
+// A meal is any eating occasion: a time, an optional name, and the foods eaten then.
+export type Meal = {
+  id: number;
+  date: string;
+  time: string;
+  name: string;
+  createdAt: string;
+  entries: MealEntry[];
+  calories: number;
+};
+
+export type MealRow = Omit<Meal, 'entries' | 'calories'>;
+
+// One day as shown on the calendar.
+export type DaySummary = {
+  date: string;
+  calories: number;
+  meals: number;
+  workoutMin: number;
+  weightKg: number | null;
+};
 
 export type Workout = {
   id: number;
@@ -73,7 +98,9 @@ export type BackupData = {
   version: number;
   exportedAt: string;
   profile: Profile;
-  meals: MealEntry[];
+  mealList?: MealRow[];
+  meals: (MealEntry & { mealType?: string })[];
+  customFoods?: CustomFood[];
   workouts: Workout[];
   weights: WeightEntry[];
   settings: Record<string, string>;

@@ -1,7 +1,10 @@
 import { StyleSheet } from 'react-native';
-import Colors from '../../constants/Colors';
+import { Palette } from '../../constants/Colors';
 import { fontSize, spacing } from '../../styles/theme';
 
-export default StyleSheet.create({
-  text: { fontSize: fontSize.body, color: Colors.textMuted, paddingVertical: spacing.sm },
-});
+export default (colors: Palette) =>
+  StyleSheet.create({
+    wrap: { paddingVertical: spacing.sm, alignItems: 'flex-start', gap: spacing.sm },
+    text: { fontSize: fontSize.body, color: colors.textMuted },
+    centered: { textAlign: 'center', alignSelf: 'center' },
+  });

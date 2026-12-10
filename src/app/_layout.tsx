@@ -3,41 +3,82 @@
 import React, { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LoaderContextProvider } from '../contexts/LoaderContext';
 import { NotificationProvider } from '../contexts/NotificationContext';
+import { ThemeProvider, useTheme } from '../contexts/ThemeContext';
 import { initDatabaseRequest } from '../datastore/Datastore';
-import Colors from '../constants/Colors';
 import TextCopy from '../constants/Text';
+import { fontSize } from '../styles/theme';
+
+SplashScreen.preventAutoHideAsync()
+  .then(() => {
+    // splash stays until the database is ready
+  })
+  .catch((error) => console.error('[RootLayout] keep splash failed', error));
+
+// The navigator, themed. Separate from RootLayout because it needs the theme from ThemeProvider.
+function ThemedStack() {
+  const { colors, isDark } = useTheme();
+  return (
+    <>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
+          headerTitleStyle: { fontWeight: '700', fontSize: fontSize.title },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: colors.background },
+          animation: 'slide_from_right',
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="add-food" options={{ title: TextCopy.addFood.title, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="edit-meal" options={{ title: TextCopy.editMeal.newTitle, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="add-workout" options={{ title: TextCopy.addWorkout.title, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="settings" options={{ title: TextCopy.tabs.settings }} />
+        <Stack.Screen name="foods" options={{ title: TextCopy.foods.title }} />
+        <Stack.Screen name="edit-food" options={{ title: TextCopy.editFood.newTitle, animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="+not-found" options={{ title: TextCopy.notFound.title }} />
+      </Stack>
+    </>
+  );
+}
 
 export default function RootLayout() {
-  // Pages read the database as soon as they mount, so open it (and create tables) first.
+  // Pages read the database as soon as they mount, so open it (and run migrations) first.
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     initDatabaseRequest()
-      .then(() => setReady(true))
+      .then(() => {
+        setReady(true);
+        SplashScreen.hideAsync()
+          .then(() => {
+            // splash hidden
+          })
+          .catch((error) => console.error('[RootLayout] hide splash failed', error));
+      })
       .catch((error) => {
         console.error('[RootLayout] database init failed', error);
         setReady(true);
+        SplashScreen.hideAsync()
+          .then(() => {
+            // splash hidden; pages will show the database error
+          })
+          .catch((hideError) => console.error('[RootLayout] hide splash after failure failed', hideError));
       });
   }, []);
 
   return (
     <SafeAreaProvider>
-      <LoaderContextProvider>
-        <NotificationProvider>
-          <StatusBar style="dark" />
-          {ready ? (
-            <Stack screenOptions={{ headerStyle: { backgroundColor: Colors.surface }, headerTintColor: Colors.text }}>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="add-food" options={{ title: TextCopy.addFood.title, presentation: 'modal' }} />
-              <Stack.Screen name="add-workout" options={{ title: TextCopy.addWorkout.title, presentation: 'modal' }} />
-              <Stack.Screen name="+not-found" options={{ title: TextCopy.notFound.title }} />
-            </Stack>
-          ) : null}
-        </NotificationProvider>
-      </LoaderContextProvider>
+      <ThemeProvider>
+        <LoaderContextProvider>
+          <NotificationProvider>{ready ? <ThemedStack /> : null}</NotificationProvider>
+        </LoaderContextProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

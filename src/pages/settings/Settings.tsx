@@ -1,4 +1,5 @@
-// Settings page: daily reminder times, and backup / restore.
+// Settings page: appearance (light / dark), Google account, backup / restore, the food list, and
+// daily reminder times.
 // - Reminders are scheduled on the phone (device/Reminders.ts) and saved in settings so they survive a restore.
 // - Google Drive backup keeps one file in the hidden app folder of the person's Drive. It needs the
 //   installed app (not Expo Go) and the Google client id in config/Config.ts.
@@ -6,10 +7,13 @@
 // Restoring replaces all data, so it always asks first.
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Switch, Text, View } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import Card from '../../components/card/Card';
 import AppButton from '../../components/appButton/AppButton';
 import TextField from '../../components/textField/TextField';
+import Segmented from '../../components/segmented/Segmented';
+import PressableScale from '../../components/pressableScale/PressableScale';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
@@ -17,18 +21,22 @@ import { exportAllDataRequest, getSettingsRequest, importAllDataRequest, saveSet
 import { downloadBackupRequest, uploadBackupRequest } from '../../webservices/Webservice';
 import { GoogleUser, isExpoGo, isGoogleConfigured, restoreGoogleSession, signInWithGoogle, signOutOfGoogle } from '../../session/User';
 import { cancelRemindersRequest, scheduleRemindersRequest } from '../../device/Reminders';
-import { pickBackupFileRequest, shareBackupFileRequest } from '../../device/BackupFile';
-import { defaultReminders } from '../../constants/data';
-import Colors from '../../constants/Colors';
+import { pickJsonFileRequest, shareJsonFileRequest } from '../../device/BackupFile';
+import { backupFileName, defaultReminders, themeOptions } from '../../constants/data';
+import { ThemeMode, useTheme } from '../../contexts/ThemeContext';
+import useThemedStyles from '../../hooks/useThemedStyles';
 import TextCopy from '../../constants/Text';
 import { parseTime, timeToShow } from '../../utils/Date';
 import { BackupData, Reminder } from '../../types/Models';
-import pageStyles from '../../styles/pageStyles';
-import styles from './settingsStyles';
+import makePageStyles from '../../styles/pageStyles';
+import makeStyles from './settingsStyles';
 
 export default function Settings() {
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
+  const { colors, mode, setMode } = useTheme();
+  const pageStyles = useThemedStyles(makePageStyles);
+  const styles = useThemedStyles(makeStyles);
   const [remindersOn, setRemindersOn] = useState(false);
   const [reminders, setReminders] = useState<Reminder[]>(defaultReminders);
   const [timeTexts, setTimeTexts] = useState<Record<string, string>>({});
@@ -154,7 +162,7 @@ export default function Settings() {
     exportAllDataRequest()
       .then((backup) => {
         hideLoader();
-        shareBackupFileRequest(backup)
+        shareJsonFileRequest(backupFileName, backup)
           .then(() => {
             // share sheet closed; nothing else to do
           })
@@ -164,7 +172,7 @@ export default function Settings() {
   };
 
   const importFile = () => {
-    pickBackupFileRequest()
+    pickJsonFileRequest()
       .then((backup) => {
         if (backup) {
           setPendingRestore(backup);
@@ -199,12 +207,58 @@ export default function Settings() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
+        <Card title={TextCopy.settings.appearanceTitle}>
+          <Segmented options={themeOptions} value={mode} onChange={(value) => setMode(value as ThemeMode)} />
+        </Card>
+        <Card title={TextCopy.settings.accountTitle} subtitle={TextCopy.settings.accountHint} index={1}>
+          {googleBlocked ? (
+            <View style={styles.notice}>
+              <Ionicons name="information-circle-outline" size={20} color={colors.info} />
+              <Text style={[pageStyles.muted, pageStyles.flex]}>{googleBlocked}</Text>
+            </View>
+          ) : null}
+          {!googleBlocked && googleUser ? (
+            <View>
+              <View style={styles.account}>
+                <View style={styles.accountIcon}>
+                  <Ionicons name="logo-google" size={18} color={colors.primary} />
+                </View>
+                <View style={pageStyles.flex}>
+                  <Text style={pageStyles.muted}>{TextCopy.settings.signedInAs}</Text>
+                  <Text style={pageStyles.body}>{googleUser.email}</Text>
+                </View>
+              </View>
+              <AppButton title={TextCopy.settings.backupNow} icon="cloud-upload-outline" onPress={backupToDrive} />
+              <AppButton title={TextCopy.settings.restore} icon="cloud-download-outline" variant="secondary" onPress={restoreFromDrive} />
+              <AppButton title={TextCopy.settings.googleSignOut} variant="ghost" onPress={googleSignOut} />
+              <Text style={pageStyles.muted}>{TextCopy.settings.backupIncludes}</Text>
+            </View>
+          ) : null}
+          {!googleBlocked && !googleUser ? <AppButton title={TextCopy.settings.googleSignIn} icon="logo-google" onPress={googleSignIn} /> : null}
+        </Card>
+        <Card title={TextCopy.settings.foodsTitle} subtitle={TextCopy.settings.foodsHint} index={2}>
+          <PressableScale style={styles.linkRow} onPress={() => router.push('/foods')}>
+            <Ionicons name="nutrition-outline" size={20} color={colors.primary} />
+            <Text style={[pageStyles.body, pageStyles.flex]}>{TextCopy.settings.openFoods}</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </PressableScale>
+        </Card>
+        <Card title={TextCopy.settings.fileTitle} index={3}>
+          <View style={pageStyles.row}>
+            <View style={pageStyles.flex}>
+              <AppButton title={TextCopy.settings.exportFile} icon="share-outline" variant="secondary" onPress={exportFile} />
+            </View>
+            <View style={pageStyles.flex}>
+              <AppButton title={TextCopy.settings.importFile} icon="download-outline" variant="secondary" onPress={importFile} />
+            </View>
+          </View>
+        </Card>
         <Card
           title={TextCopy.settings.remindersTitle}
-          right={<Switch value={remindersOn} onValueChange={applyReminders} trackColor={{ true: Colors.primary, false: Colors.border }} />}
+          subtitle={TextCopy.settings.remindersHint}
+          index={4}
+          right={<Switch value={remindersOn} onValueChange={applyReminders} trackColor={{ true: colors.primary, false: colors.border }} thumbColor={colors.surface} />}
         >
-          <Text style={pageStyles.muted}>{TextCopy.settings.remindersHint}</Text>
-          <View style={styles.spacer} />
           {reminders.map((reminder) => (
             <TextField
               key={reminder.id}
@@ -214,25 +268,7 @@ export default function Settings() {
               keyboardType="numbers-and-punctuation"
             />
           ))}
-          {remindersOn ? <AppButton title={TextCopy.common.save} onPress={() => applyReminders(true)} /> : null}
-        </Card>
-        <Card title={TextCopy.settings.googleTitle}>
-          {googleBlocked ? <Text style={pageStyles.muted}>{googleBlocked}</Text> : null}
-          {!googleBlocked && googleUser ? (
-            <View>
-              <Text style={pageStyles.muted}>
-                {TextCopy.settings.signedInAs} {googleUser.email}
-              </Text>
-              <AppButton title={TextCopy.settings.backupNow} onPress={backupToDrive} />
-              <AppButton title={TextCopy.settings.restore} variant="secondary" onPress={restoreFromDrive} />
-              <AppButton title={TextCopy.settings.googleSignOut} variant="danger" onPress={googleSignOut} />
-            </View>
-          ) : null}
-          {!googleBlocked && !googleUser ? <AppButton title={TextCopy.settings.googleSignIn} onPress={googleSignIn} /> : null}
-        </Card>
-        <Card title={TextCopy.settings.fileTitle}>
-          <AppButton title={TextCopy.settings.exportFile} onPress={exportFile} />
-          <AppButton title={TextCopy.settings.importFile} variant="secondary" onPress={importFile} />
+          {remindersOn ? <AppButton title={TextCopy.common.save} icon="checkmark" onPress={() => applyReminders(true)} /> : null}
         </Card>
         <Text style={pageStyles.muted}>{TextCopy.settings.about}</Text>
       </ScrollView>

@@ -2,7 +2,10 @@
 
 Personal Android app to log what you eat and your workouts.
 
-- **Meals:** search 345 bundled foods, enter the amount, calories = amount / per × calories (plain maths, no AI, works offline).
+- **Meals:** as many meals a day as you like, each with the time you ate. Search 345 bundled foods, enter the amount, calories = amount / per × calories (plain maths, no AI, works offline).
+- **Food list:** add your own foods or correct calories; export/import the list as JSON; it's included in the Google Drive backup.
+- **Calendar:** month view with calories, workouts and weigh-ins per day.
+- **Light / dark mode:** follow the phone or pick one.
 - **Workouts:** activity, minutes, notes.
 - **Profile:** name, sex, age, height, and a weight history (one entry per day).
 - **Dashboard:** last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days.

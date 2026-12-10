@@ -20,12 +20,13 @@ import {
   getWeightTrendRequest,
 } from '../../datastore/Datastore';
 import { dashboardDays } from '../../constants/data';
-import Colors from '../../constants/Colors';
 import TextCopy from '../../constants/Text';
 import { addDays, daysBetween, todayKey } from '../../utils/Date';
 import { DayValue, FoodCount } from '../../types/Models';
-import pageStyles from '../../styles/pageStyles';
-import styles from './dashboardStyles';
+import { useTheme } from '../../contexts/ThemeContext';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import makePageStyles from '../../styles/pageStyles';
+import makeStyles from './dashboardStyles';
 
 // Every day in the range gets a value (0 when nothing was logged) so gaps show on the chart.
 const fillDays = (from: string, to: string, rows: DayValue[]): DayValue[] =>
@@ -37,6 +38,9 @@ const fillDays = (from: string, to: string, rows: DayValue[]): DayValue[] =>
 export default function Dashboard() {
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
+  const { colors } = useTheme();
+  const pageStyles = useThemedStyles(makePageStyles);
+  const styles = useThemedStyles(makeStyles);
   const [calories, setCalories] = useState<DayValue[]>([]);
   const [workouts, setWorkouts] = useState<DayValue[]>([]);
   const [weights, setWeights] = useState<DayValue[]>([]);
@@ -77,20 +81,20 @@ export default function Dashboard() {
       <ScrollView contentContainerStyle={pageStyles.content}>
         <Text style={pageStyles.muted}>{TextCopy.dashboard.lastDays}</Text>
         <View style={styles.tiles}>
-          <StatTile label={TextCopy.dashboard.workoutDays} value={workoutDays + ' / ' + dashboardDays} />
-          <StatTile label={TextCopy.dashboard.avgCalories} value={avgCalories > 0 ? String(avgCalories) : '-'} />
+          <StatTile icon="flame-outline" label={TextCopy.dashboard.avgCalories} value={avgCalories > 0 ? String(avgCalories) : '-'} />
+          <StatTile icon="barbell-outline" label={TextCopy.dashboard.workoutDays} value={workoutDays + ' / ' + dashboardDays} index={1} />
         </View>
-        <Card title={TextCopy.dashboard.weightTrend}>
+        <Card title={TextCopy.dashboard.weightTrend} subtitle={TextCopy.common.kg} index={2}>
           {weights.length >= 2 ? <WeightLineChart points={weights} /> : <EmptyState message={TextCopy.dashboard.noData} />}
         </Card>
-        <Card title={TextCopy.dashboard.calories}>
+        <Card title={TextCopy.dashboard.calories} subtitle={TextCopy.common.kcal} index={3}>
           {loggedDays.length > 0 ? (
-            <DayBarChart days={calories} color={Colors.chartFood} unit={TextCopy.common.kcal} />
+            <DayBarChart days={calories} color={colors.chartFood} unit={TextCopy.common.kcal} />
           ) : (
             <EmptyState message={TextCopy.dashboard.noData} />
           )}
         </Card>
-        <Card title={TextCopy.dashboard.topFoods}>
+        <Card title={TextCopy.dashboard.topFoods} index={4}>
           {topFoods.length === 0 ? <EmptyState message={TextCopy.dashboard.noData} /> : null}
           {topFoods.map((food) => (
             <View key={food.foodName} style={styles.foodRow}>
@@ -101,9 +105,9 @@ export default function Dashboard() {
             </View>
           ))}
         </Card>
-        <Card title={TextCopy.dashboard.workouts}>
+        <Card title={TextCopy.dashboard.workouts} subtitle={TextCopy.common.min} index={5}>
           {workoutDays > 0 ? (
-            <DayBarChart days={workouts} color={Colors.chartWorkout} unit={TextCopy.common.min} />
+            <DayBarChart days={workouts} color={colors.chartWorkout} unit={TextCopy.common.min} />
           ) : (
             <EmptyState message={TextCopy.dashboard.noData} />
           )}

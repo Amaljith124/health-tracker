@@ -1,23 +1,52 @@
-// Bottom tabs: Meals (home), Workouts, Dashboard, Profile, Settings.
+// Bottom tabs: Meals (home), Workouts, Calendar, Insights, Profile. Settings opens from the gear on Profile.
 import React from 'react';
-import { ColorValue } from 'react-native';
-import { Tabs } from 'expo-router';
+import { ColorValue, Pressable } from 'react-native';
+import { router, Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import Colors from '../../constants/Colors';
+import { useTheme } from '../../contexts/ThemeContext';
 import TextCopy from '../../constants/Text';
+import { fontSize, spacing } from '../../styles/theme';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
-const tabIcon = (name: IconName) => ({ color, size }: { color: ColorValue; size: number }) => <Ionicons name={name} color={color as string} size={size} />;
+// Filled icon for the active tab, outline for the others.
+const tabIcon = (active: IconName, inactive: IconName) => ({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) => (
+  <Ionicons name={focused ? active : inactive} color={color as string} size={size} />
+);
 
 export default function TabsLayout() {
+  const { colors } = useTheme();
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: Colors.primary, headerStyle: { backgroundColor: Colors.surface }, headerTintColor: Colors.text }}>
-      <Tabs.Screen name="index" options={{ title: TextCopy.tabs.meals, tabBarIcon: tabIcon('restaurant-outline') }} />
-      <Tabs.Screen name="workouts" options={{ title: TextCopy.tabs.workouts, tabBarIcon: tabIcon('barbell-outline') }} />
-      <Tabs.Screen name="dashboard" options={{ title: TextCopy.tabs.dashboard, tabBarIcon: tabIcon('stats-chart-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: TextCopy.tabs.profile, tabBarIcon: tabIcon('person-outline') }} />
-      <Tabs.Screen name="settings" options={{ title: TextCopy.tabs.settings, tabBarIcon: tabIcon('settings-outline') }} />
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textMuted,
+        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border, height: 64, paddingTop: 6 },
+        tabBarLabelStyle: { fontSize: fontSize.tiny, fontWeight: '600', marginBottom: 6 },
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.text,
+        headerTitleStyle: { fontWeight: '800', fontSize: fontSize.heading },
+        headerShadowVisible: false,
+        sceneStyle: { backgroundColor: colors.background },
+        animation: 'shift',
+      }}
+    >
+      <Tabs.Screen name="index" options={{ title: TextCopy.tabs.meals, tabBarIcon: tabIcon('restaurant', 'restaurant-outline') }} />
+      <Tabs.Screen name="workouts" options={{ title: TextCopy.tabs.workouts, tabBarIcon: tabIcon('barbell', 'barbell-outline') }} />
+      <Tabs.Screen name="calendar" options={{ title: TextCopy.tabs.calendar, tabBarIcon: tabIcon('calendar', 'calendar-outline') }} />
+      <Tabs.Screen name="dashboard" options={{ title: TextCopy.tabs.dashboard, tabBarIcon: tabIcon('stats-chart', 'stats-chart-outline') }} />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: TextCopy.tabs.profile,
+          tabBarIcon: tabIcon('person', 'person-outline'),
+          headerRight: () => (
+            <Pressable onPress={() => router.push('/settings')} hitSlop={12} style={{ marginRight: spacing.lg }}>
+              <Ionicons name="settings-outline" size={22} color={colors.text} />
+            </Pressable>
+          ),
+        }}
+      />
     </Tabs>
   );
 }

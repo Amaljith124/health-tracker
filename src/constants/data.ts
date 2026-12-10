@@ -1,11 +1,23 @@
 // Fixed lists and default values. Never declared inside a page or component.
 
-export const mealTypes = [
-  { value: 'breakfast', label: 'Breakfast' },
-  { value: 'lunch', label: 'Lunch' },
-  { value: 'snack', label: 'Snack' },
-  { value: 'dinner', label: 'Dinner' },
+export const themeOptions = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
 ];
+
+// Units a food can be measured in, for the food editor.
+export const foodUnits = [
+  { value: 'g', label: 'grams' },
+  { value: 'ml', label: 'ml' },
+  { value: 'piece', label: 'piece' },
+  { value: 'cup', label: 'cup' },
+  { value: 'tbsp', label: 'tbsp' },
+];
+
+export const customFoodCategory = 'My foods';
+export const foodListFileName = 'health-tracker-foods.json';
+export const weekDayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export const sexOptions = [
   { value: 'male', label: 'Male' },
@@ -47,5 +59,5 @@ export const foodSearchLimit = 60;
 export const topFoodsCount = 5;
 export const toastDurationMs = 3000;
 export const backupFileName = 'health-tracker-backup.json';
-export const backupVersion = 1;
+export const backupVersion = 2;
 export const reminderChannelId = 'reminders';

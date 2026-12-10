@@ -1,18 +1,21 @@
 import { StyleSheet } from 'react-native';
-import Colors from '../../constants/Colors';
+import { Palette } from '../../constants/Colors';
 import { fontSize, radius, spacing } from '../../styles/theme';
 
-export default StyleSheet.create({
-  field: { marginBottom: spacing.md },
-  label: { fontSize: fontSize.small, color: Colors.textMuted, marginBottom: spacing.xs },
-  input: {
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    fontSize: fontSize.body,
-    color: Colors.text,
-  },
-});
+export default (colors: Palette) =>
+  StyleSheet.create({
+    field: { marginBottom: spacing.md },
+    label: { fontSize: fontSize.small, fontWeight: '600', color: colors.textMuted, marginBottom: spacing.xs + 2 },
+    box: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.surfaceAlt,
+      borderWidth: 1.5,
+      borderColor: 'transparent',
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+    },
+    boxFocused: { borderColor: colors.primary, backgroundColor: colors.surface },
+    input: { flex: 1, paddingVertical: spacing.md - 1, fontSize: fontSize.body, color: colors.text },
+    suffix: { fontSize: fontSize.body, color: colors.textMuted, marginLeft: spacing.sm },
+  });

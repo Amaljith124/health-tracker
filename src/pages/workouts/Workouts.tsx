@@ -1,9 +1,10 @@
 // Workouts page: the workouts logged on the selected day and the day's total minutes.
-import React, { useCallback, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import Card from '../../components/card/Card';
-import AppButton from '../../components/appButton/AppButton';
+import HeroCard from '../../components/heroCard/HeroCard';
+import Fab from '../../components/fab/Fab';
 import DateSwitcher from '../../components/dateSwitcher/DateSwitcher';
 import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
@@ -14,12 +15,15 @@ import { deleteWorkoutRequest, getWorkoutsRequest } from '../../datastore/Datast
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
 import { Workout } from '../../types/Models';
-import pageStyles from '../../styles/pageStyles';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import makePageStyles from '../../styles/pageStyles';
 
 export default function Workouts() {
+  const params = useLocalSearchParams<{ date?: string }>();
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
-  const [date, setDate] = useState(todayKey());
+  const pageStyles = useThemedStyles(makePageStyles);
+  const [date, setDate] = useState(params.date ? params.date : todayKey());
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [toDelete, setToDelete] = useState<Workout | null>(null);
 
@@ -58,6 +62,15 @@ export default function Workouts() {
     }
   };
 
+  // Opening a day from the calendar passes it in the route.
+  useEffect(() => {
+    if (params.date) {
+      setDate(params.date);
+    } else {
+      // opened from the tab bar: keep the current day
+    }
+  }, [params.date]);
+
   useFocusEffect(useCallback(() => { loadWorkouts(); }, [date]));
 
   const totalMinutes = workouts.reduce((sum, workout) => sum + workout.durationMin, 0);
@@ -66,14 +79,14 @@ export default function Workouts() {
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
         <DateSwitcher date={date} onChange={setDate} />
-        <Card>
-          <Text style={pageStyles.muted}>{TextCopy.workouts.total}</Text>
-          <Text style={pageStyles.bigNumber}>
-            {totalMinutes} {TextCopy.common.min}
-          </Text>
-        </Card>
-        <Card>
-          {workouts.length === 0 ? <EmptyState message={TextCopy.workouts.empty} /> : null}
+        <HeroCard
+          label={TextCopy.workouts.heroLabel}
+          value={String(totalMinutes)}
+          unit={TextCopy.common.min}
+          stats={[{ label: TextCopy.workouts.sessions, value: String(workouts.length) }]}
+        />
+        <Card index={1}>
+          {workouts.length === 0 ? <EmptyState icon="barbell-outline" message={TextCopy.workouts.empty} /> : null}
           {workouts.map((workout) => (
             <EntryRow
               key={workout.id}
@@ -83,9 +96,9 @@ export default function Workouts() {
               onDelete={() => setToDelete(workout)}
             />
           ))}
-          <AppButton title={TextCopy.workouts.add} onPress={() => router.push({ pathname: '/add-workout', params: { date: date } })} />
         </Card>
       </ScrollView>
+      <Fab label={TextCopy.workouts.add} icon="add" onPress={() => router.push({ pathname: '/add-workout', params: { date: date } })} />
       <ConfirmDialog
         visible={toDelete !== null}
         title={TextCopy.workouts.deleteTitle}

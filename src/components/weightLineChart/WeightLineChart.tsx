@@ -3,12 +3,15 @@
 import React from 'react';
 import { useWindowDimensions } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
-import Colors from '../../constants/Colors';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import { useTheme } from '../../contexts/ThemeContext';
 import { DayValue } from '../../types/Models';
 import { shortDate } from '../../utils/Date';
-import styles from './weightLineChartStyles';
+import makeStyles from './weightLineChartStyles';
 
 export default function WeightLineChart({ points }: { points: DayValue[] }) {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const chartWidth = width - 110;
   const values = points.map((point) => point.value);
@@ -28,22 +31,22 @@ export default function WeightLineChart({ points }: { points: DayValue[] }) {
       height={160}
       spacing={Math.min(step, 60)}
       initialSpacing={10}
-      color={Colors.chartWeight}
+      color={colors.chartWeight}
       thickness={2}
-      dataPointsColor={Colors.chartWeight}
+      dataPointsColor={colors.chartWeight}
       dataPointsRadius={4}
       focusEnabled
       showTextOnFocus
-      textColor={Colors.text}
+      textColor={colors.text}
       textFontSize={11}
       textShiftY={-8}
       maxValue={max - min}
       yAxisOffset={0}
       noOfSections={4}
       formatYLabel={(label: string) => String(Math.round((Number(label) + min) * 10) / 10)}
-      rulesColor={Colors.border}
-      yAxisColor={Colors.border}
-      xAxisColor={Colors.border}
+      rulesColor={colors.border}
+      yAxisColor={colors.border}
+      xAxisColor={colors.border}
       yAxisTextStyle={styles.axisText}
       xAxisLabelTextStyle={styles.axisText}
     />

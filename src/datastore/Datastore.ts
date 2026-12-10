@@ -5,9 +5,14 @@ import * as SQLite from 'expo-sqlite';
 import Config from '../config/Config';
 import {
   BackupData,
+  CustomFood,
+  DaySummary,
   DayValue,
+  Food,
   FoodCount,
+  Meal,
   MealEntry,
+  MealRow,
   NewMealEntry,
   NewWorkout,
   Profile,
@@ -15,6 +20,7 @@ import {
   Workout,
 } from '../types/Models';
 import { backupVersion, topFoodsCount } from '../constants/data';
+import { mergeFoods } from './FoodData';
 
 let database: SQLite.SQLiteDatabase | null = null;
 
@@ -52,33 +58,111 @@ const schema = `
     key TEXT PRIMARY KEY NOT NULL,
     value TEXT NOT NULL
   );
-  PRAGMA user_version = 1;
 `;
 
-const getDatabase = (): Promise<SQLite.SQLiteDatabase> => {
+// Version 2: meals are free (any number per day, each with a time) instead of fixed breakfast/lunch/
+// snack/dinner, and the food list can be edited (custom_foods). Old entries are moved into one meal
+// per old meal type, at a typical time for it, so nothing is lost.
+const migrationToV2 = `
+  CREATE TABLE IF NOT EXISTS meals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_meals_date ON meals(date);
+  ALTER TABLE meal_entries ADD COLUMN meal_id INTEGER;
+  INSERT INTO meals (date, time, name, created_at)
+    SELECT DISTINCT date,
+      CASE meal_type WHEN 'breakfast' THEN '09:00' WHEN 'lunch' THEN '13:30' WHEN 'snack' THEN '17:00' ELSE '20:30' END,
+      CASE meal_type WHEN 'breakfast' THEN 'Breakfast' WHEN 'lunch' THEN 'Lunch' WHEN 'snack' THEN 'Snack' ELSE 'Dinner' END,
+      datetime('now')
+    FROM meal_entries;
+  UPDATE meal_entries SET meal_id = (
+    SELECT meals.id FROM meals WHERE meals.date = meal_entries.date AND meals.name =
+      CASE meal_entries.meal_type WHEN 'breakfast' THEN 'Breakfast' WHEN 'lunch' THEN 'Lunch' WHEN 'snack' THEN 'Snack' ELSE 'Dinner' END
+  );
+  CREATE INDEX IF NOT EXISTS idx_meal_entries_meal ON meal_entries(meal_id);
+  CREATE TABLE IF NOT EXISTS custom_foods (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    unit TEXT NOT NULL,
+    per REAL NOT NULL,
+    calories REAL NOT NULL,
+    unit_note TEXT NOT NULL DEFAULT '',
+    hidden INTEGER NOT NULL DEFAULT 0
+  );
+  PRAGMA user_version = 2;
+`;
+
+let opening: Promise<SQLite.SQLiteDatabase> | null = null;
+
+// Applies the migrations this database has not had yet, each inside a transaction.
+const migrate = (db: SQLite.SQLiteDatabase): Promise<void> => {
   return new Promise(function (resolve, reject) {
-    if (database) {
-      resolve(database);
-    } else {
+    db.getFirstAsync<{ user_version: number }>('PRAGMA user_version')
+      .then(function (row) {
+        const version = row ? row.user_version : 0;
+        if (version < 2) {
+          db.withTransactionAsync(() => db.execAsync(migrationToV2))
+            .then(function () {
+              resolve();
+            })
+            .catch(function (err) {
+              console.error('[Datastore.migrate] migration to v2 failed', version, err);
+              reject(err);
+            });
+        } else {
+          resolve();
+        }
+      })
+      .catch(function (err) {
+        console.error('[Datastore.migrate] read version failed', err);
+        reject(err);
+      });
+  });
+};
+
+// Opened once; callers arriving while it is still opening share the same promise.
+const getDatabase = (): Promise<SQLite.SQLiteDatabase> => {
+  if (database) {
+    return Promise.resolve(database);
+  } else if (opening) {
+    return opening;
+  } else {
+    opening = new Promise(function (resolve, reject) {
       SQLite.openDatabaseAsync(Config.databaseName)
         .then(function (opened) {
           opened
             .execAsync(schema)
             .then(function () {
-              database = opened;
-              resolve(opened);
+              migrate(opened)
+                .then(function () {
+                  database = opened;
+                  resolve(opened);
+                })
+                .catch(function (err) {
+                  console.error('[Datastore.getDatabase] migrate failed', err);
+                  opening = null;
+                  reject(err);
+                });
             })
             .catch(function (err) {
               console.error('[Datastore.getDatabase] create tables failed', err);
+              opening = null;
               reject(err);
             });
         })
         .catch(function (err) {
           console.error('[Datastore.getDatabase] open failed', err);
+          opening = null;
           reject(err);
         });
-    }
-  });
+    });
+    return opening;
+  }
 };
 
 // Runs one statement that changes data.
@@ -124,7 +208,9 @@ const all = <T>(source: string, params: SQLite.SQLiteBindValue[]): Promise<T[]> 
 };
 
 const mealColumns =
-  'id, date, meal_type AS mealType, food_id AS foodId, food_name AS foodName, amount, unit, calories, created_at AS createdAt';
+  'id, meal_id AS mealId, date, food_id AS foodId, food_name AS foodName, amount, unit, calories, created_at AS createdAt';
+const mealRowColumns = 'id, date, time, name, created_at AS createdAt';
+const customFoodColumns = 'id, name, category, unit, per, calories, unit_note AS unitNote, hidden';
 const workoutColumns = 'id, date, name, duration_min AS durationMin, notes, created_at AS createdAt';
 
 // ---------- start-up ----------
@@ -144,15 +230,76 @@ export const initDatabaseRequest = (): Promise<void> => {
 
 // ---------- meals ----------
 
-export const getMealEntriesRequest = (date: string): Promise<MealEntry[]> => {
+// The day's meals, earliest first, each with its foods and calorie total.
+export const getMealsForDayRequest = (date: string): Promise<Meal[]> => {
   return new Promise(function (resolve, reject) {
-    all<MealEntry>('SELECT ' + mealColumns + ' FROM meal_entries WHERE date = ? ORDER BY id', [date])
-      .then(function (rows) {
-        resolve(rows);
+    all<MealRow>('SELECT ' + mealRowColumns + ' FROM meals WHERE date = ? ORDER BY time, id', [date])
+      .then(function (meals) {
+        all<MealEntry>('SELECT ' + mealColumns + ' FROM meal_entries WHERE date = ? ORDER BY id', [date])
+          .then(function (entries) {
+            resolve(
+              meals.map((meal) => {
+                const mealEntries = entries.filter((entry) => entry.mealId === meal.id);
+                return { ...meal, entries: mealEntries, calories: mealEntries.reduce((sum, entry) => sum + entry.calories, 0) };
+              }),
+            );
+          })
+          .catch(function (err) {
+            console.error('[Datastore.getMealsForDayRequest] entries failed', date, err);
+            reject({ message: 'Could not load meals' });
+          });
       })
       .catch(function (err) {
-        console.error('[Datastore.getMealEntriesRequest] failed', date, err);
+        console.error('[Datastore.getMealsForDayRequest] meals failed', date, err);
         reject({ message: 'Could not load meals' });
+      });
+  });
+};
+
+// Creates a meal and resolves its new id.
+export const addMealRequest = (date: string, time: string, name: string): Promise<number> => {
+  return new Promise(function (resolve, reject) {
+    run('INSERT INTO meals (date, time, name, created_at) VALUES (?, ?, ?, ?)', [date, time, name, new Date().toISOString()])
+      .then(function (result) {
+        resolve(result.lastInsertRowId);
+      })
+      .catch(function (err) {
+        console.error('[Datastore.addMealRequest] failed', date, time, err);
+        reject({ message: 'Could not add the meal' });
+      });
+  });
+};
+
+export const updateMealRequest = (id: number, time: string, name: string): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run('UPDATE meals SET time = ?, name = ? WHERE id = ?', [time, name, id])
+      .then(function () {
+        resolve('Meal updated');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.updateMealRequest] failed', id, err);
+        reject({ message: 'Could not update the meal' });
+      });
+  });
+};
+
+// Deletes the meal and every food logged in it.
+export const deleteMealRequest = (id: number): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run('DELETE FROM meal_entries WHERE meal_id = ?', [id])
+      .then(function () {
+        run('DELETE FROM meals WHERE id = ?', [id])
+          .then(function () {
+            resolve('Meal deleted');
+          })
+          .catch(function (err) {
+            console.error('[Datastore.deleteMealRequest] delete meal failed', id, err);
+            reject({ message: 'Could not delete the meal' });
+          });
+      })
+      .catch(function (err) {
+        console.error('[Datastore.deleteMealRequest] delete entries failed', id, err);
+        reject({ message: 'Could not delete the meal' });
       });
   });
 };
@@ -160,14 +307,14 @@ export const getMealEntriesRequest = (date: string): Promise<MealEntry[]> => {
 export const addMealEntryRequest = (entry: NewMealEntry): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO meal_entries (date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [entry.date, entry.mealType, entry.foodId, entry.foodName, entry.amount, entry.unit, entry.calories, new Date().toISOString()],
+      'INSERT INTO meal_entries (meal_id, date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [entry.mealId, entry.date, '', entry.foodId, entry.foodName, entry.amount, entry.unit, entry.calories, new Date().toISOString()],
     )
       .then(function () {
         resolve('Food added');
       })
       .catch(function (err) {
-        console.error('[Datastore.addMealEntryRequest] failed', entry.foodId, err);
+        console.error('[Datastore.addMealEntryRequest] failed', entry.mealId, entry.foodId, err);
         reject({ message: 'Could not save the food' });
       });
   });
@@ -177,11 +324,125 @@ export const deleteMealEntryRequest = (id: number): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run('DELETE FROM meal_entries WHERE id = ?', [id])
       .then(function () {
-        resolve('Entry deleted');
+        resolve('Food removed');
       })
       .catch(function (err) {
         console.error('[Datastore.deleteMealEntryRequest] failed', id, err);
         reject({ message: 'Could not delete the entry' });
+      });
+  });
+};
+
+// ---------- food list (bundled foods.json + the person's own additions and edits) ----------
+
+export const getCustomFoodsRequest = (): Promise<CustomFood[]> => {
+  return new Promise(function (resolve, reject) {
+    all<CustomFood>('SELECT ' + customFoodColumns + ' FROM custom_foods ORDER BY name', [])
+      .then(function (rows) {
+        resolve(rows);
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getCustomFoodsRequest] failed', err);
+        reject({ message: 'Could not load your foods' });
+      });
+  });
+};
+
+// Adds or replaces a food. Using a bundled food's id overrides that food.
+export const saveCustomFoodRequest = (food: Food, hidden: boolean): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run(
+      'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ' +
+        'ON CONFLICT(id) DO UPDATE SET name = excluded.name, category = excluded.category, unit = excluded.unit, per = excluded.per, ' +
+        'calories = excluded.calories, unit_note = excluded.unit_note, hidden = excluded.hidden',
+      [food.id, food.name, food.category, food.unit, food.per, food.calories, food.unitNote ? food.unitNote : '', hidden ? 1 : 0],
+    )
+      .then(function () {
+        resolve(hidden ? 'Food removed' : 'Food saved');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveCustomFoodRequest] failed', food.id, err);
+        reject({ message: 'Could not save the food' });
+      });
+  });
+};
+
+// Drops the person's change, so a bundled food goes back to its original values.
+export const deleteCustomFoodRequest = (id: string): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run('DELETE FROM custom_foods WHERE id = ?', [id])
+      .then(function () {
+        resolve('Food removed');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.deleteCustomFoodRequest] failed', id, err);
+        reject({ message: 'Could not remove the food' });
+      });
+  });
+};
+
+// Saves every food of an imported food list as the person's own (adds new, replaces same id).
+export const importFoodsRequest = (foods: Food[]): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    getDatabase()
+      .then(function (db) {
+        db.withTransactionAsync(async () => {
+          for (const food of foods) {
+            await db.runAsync(
+              'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, 0) ' +
+                'ON CONFLICT(id) DO UPDATE SET name = excluded.name, category = excluded.category, unit = excluded.unit, per = excluded.per, ' +
+                'calories = excluded.calories, unit_note = excluded.unit_note, hidden = 0',
+              [food.id, food.name, food.category, food.unit, food.per, food.calories, food.unitNote ? food.unitNote : ''],
+            );
+          }
+        })
+          .then(function () {
+            resolve(foods.length + ' foods imported');
+          })
+          .catch(function (err) {
+            console.error('[Datastore.importFoodsRequest] transaction failed', foods.length, err);
+            reject({ message: 'Import failed. Your food list was not changed.' });
+          });
+      })
+      .catch(function (err) {
+        console.error('[Datastore.importFoodsRequest] no database', err);
+        reject({ message: 'Could not open the database' });
+      });
+  });
+};
+
+// ---------- calendar ----------
+
+// The summary being built for a date, created empty the first time the date is seen.
+const summaryFor = (byDate: Record<string, DaySummary>, date: string): DaySummary => {
+  if (!byDate[date]) {
+    byDate[date] = { date: date, calories: 0, meals: 0, workoutMin: 0, weightKg: null };
+  } else {
+    // already started for this date
+  }
+  return byDate[date];
+};
+
+// One summary per day that has anything logged, between two dates (both included).
+export const getDaySummariesRequest = (from: string, to: string): Promise<DaySummary[]> => {
+  return new Promise(function (resolve, reject) {
+    Promise.all([
+      all<{ date: string; calories: number }>('SELECT date, SUM(calories) AS calories FROM meal_entries WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
+      all<{ date: string; meals: number }>('SELECT date, COUNT(*) AS meals FROM meals WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
+      all<{ date: string; minutes: number }>('SELECT date, SUM(duration_min) AS minutes FROM workouts WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
+      all<{ date: string; weightKg: number }>('SELECT date, weight_kg AS weightKg FROM weights WHERE date BETWEEN ? AND ?', [from, to]),
+    ])
+      .then(function (results) {
+        const byDate: Record<string, DaySummary> = {};
+        results[0].forEach((row) => { summaryFor(byDate, row.date).calories = row.calories; });
+        results[1].forEach((row) => { summaryFor(byDate, row.date).meals = row.meals; });
+        results[2].forEach((row) => { summaryFor(byDate, row.date).workoutMin = row.minutes; });
+        results[3].forEach((row) => { summaryFor(byDate, row.date).weightKg = row.weightKg; });
+        resolve(Object.values(byDate));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getDaySummariesRequest] failed', from, to, err);
+        reject({ message: 'Could not load the calendar' });
       });
   });
 };
@@ -418,6 +679,8 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
           db.getAllAsync<Workout>('SELECT ' + workoutColumns + ' FROM workouts ORDER BY id'),
           db.getAllAsync<WeightEntry>('SELECT id, date, weight_kg AS weightKg FROM weights ORDER BY date'),
           db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings'),
+          db.getAllAsync<MealRow>('SELECT ' + mealRowColumns + ' FROM meals ORDER BY id'),
+          db.getAllAsync<CustomFood>('SELECT ' + customFoodColumns + ' FROM custom_foods ORDER BY id'),
         ])
           .then(function (results) {
             const settings: Record<string, string> = {};
@@ -429,7 +692,9 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
               version: backupVersion,
               exportedAt: new Date().toISOString(),
               profile: settings.profile ? JSON.parse(settings.profile) : emptyProfile,
+              mealList: results[4],
               meals: results[0],
+              customFoods: results[5],
               workouts: results[1],
               weights: results[2],
               settings: settings,
@@ -454,11 +719,33 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
       getDatabase()
         .then(function (db) {
           db.withTransactionAsync(async () => {
-            await db.execAsync('DELETE FROM meal_entries; DELETE FROM workouts; DELETE FROM weights; DELETE FROM settings;');
+            await db.execAsync(
+              'DELETE FROM meal_entries; DELETE FROM meals; DELETE FROM custom_foods; DELETE FROM workouts; DELETE FROM weights; DELETE FROM settings;',
+            );
+            const mealList = backup.mealList ? backup.mealList : [];
+            for (const meal of mealList) {
+              await db.runAsync('INSERT INTO meals (id, date, time, name, created_at) VALUES (?, ?, ?, ?, ?)', [
+                meal.id, meal.date, meal.time, meal.name, meal.createdAt,
+              ]);
+            }
             for (const m of backup.meals) {
               await db.runAsync(
-                'INSERT INTO meal_entries (id, date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                [m.id, m.date, m.mealType, m.foodId, m.foodName, m.amount, m.unit, m.calories, m.createdAt],
+                'INSERT INTO meal_entries (id, meal_id, date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [m.id, m.mealId ? m.mealId : null, m.date, m.mealType ? m.mealType : '', m.foodId, m.foodName, m.amount, m.unit, m.calories, m.createdAt],
+              );
+            }
+            if (mealList.length === 0 && backup.meals.length > 0) {
+              // a backup from version 1 (fixed meal types): group its entries the same way the v2 migration does
+              const groupStep = migrationToV2.slice(migrationToV2.indexOf('INSERT INTO meals'), migrationToV2.indexOf('CREATE INDEX IF NOT EXISTS idx_meal_entries_meal'));
+              await db.execAsync(groupStep);
+            } else {
+              // meals came with the backup
+            }
+            const customFoods = backup.customFoods ? backup.customFoods : [];
+            for (const f of customFoods) {
+              await db.runAsync(
+                'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                [f.id, f.name, f.category, f.unit, f.per, f.calories, f.unitNote ? f.unitNote : '', f.hidden],
               );
             }
             for (const w of backup.workouts) {
@@ -489,5 +776,19 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
     } else {
       reject({ message: 'This file is not a Health Tracker backup' });
     }
+  });
+};
+
+// The full food list the app uses (bundled + the person's changes).
+export const getFoodsRequest = (): Promise<Food[]> => {
+  return new Promise(function (resolve, reject) {
+    getCustomFoodsRequest()
+      .then(function (custom) {
+        resolve(mergeFoods(custom));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getFoodsRequest] failed', err);
+        reject(err);
+      });
   });
 };

@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
-import Colors from '../../constants/Colors';
+import { Palette } from '../../constants/Colors';
 import { fontSize, radius, spacing } from '../../styles/theme';
 
-export default StyleSheet.create({
-  tile: { flex: 1, backgroundColor: Colors.surface, borderRadius: radius.md, padding: spacing.lg },
-  value: { fontSize: fontSize.heading, fontWeight: '700', color: Colors.text },
-  label: { fontSize: fontSize.small, color: Colors.textMuted, marginTop: 2 },
-});
+export default (colors: Palette) =>
+  StyleSheet.create({
+    tile: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+    iconWrap: { width: 32, height: 32, borderRadius: radius.pill, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
+    value: { fontSize: fontSize.heading, fontWeight: '800', color: colors.text },
+    label: { fontSize: fontSize.small, color: colors.textMuted, marginTop: 2 },
+  });

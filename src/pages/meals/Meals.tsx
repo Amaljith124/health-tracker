@@ -1,41 +1,52 @@
-// Meals page (home tab): what the person ate on the selected day, grouped by meal, with the
-// day's calorie total. Calories were worked out when each entry was saved (amount / per x calories)
-// and are stored with the entry, so editing foods.json later never changes past days.
-import React, { useCallback, useState } from 'react';
+// Meals page (home tab): every meal eaten on the selected day, in time order, with the day's
+// calorie total. A meal is any eating occasion: a time, an optional name and the foods eaten then;
+// there can be as many as needed in a day. Calories were worked out when each food was saved
+// (amount / per x calories) and are stored with it, so editing the food list never changes past days.
+import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import Card from '../../components/card/Card';
 import AppButton from '../../components/appButton/AppButton';
 import DateSwitcher from '../../components/dateSwitcher/DateSwitcher';
 import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
+import HeroCard from '../../components/heroCard/HeroCard';
+import Fab from '../../components/fab/Fab';
+import PressableScale from '../../components/pressableScale/PressableScale';
 import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
-import { deleteMealEntryRequest, getMealEntriesRequest } from '../../datastore/Datastore';
-import { mealTypes, unitLabels } from '../../constants/data';
+import { useTheme } from '../../contexts/ThemeContext';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import { deleteMealEntryRequest, getMealsForDayRequest } from '../../datastore/Datastore';
+import { unitLabels } from '../../constants/data';
 import TextCopy from '../../constants/Text';
-import { todayKey } from '../../utils/Date';
-import { MealEntry } from '../../types/Models';
-import pageStyles from '../../styles/pageStyles';
-import styles from './mealsStyles';
+import { timeToDisplay, todayKey } from '../../utils/Date';
+import { Meal, MealEntry } from '../../types/Models';
+import makePageStyles from '../../styles/pageStyles';
+import makeStyles from './mealsStyles';
 
 export default function Meals() {
+  const params = useLocalSearchParams<{ date?: string }>();
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
-  const [date, setDate] = useState(todayKey());
-  const [entries, setEntries] = useState<MealEntry[]>([]);
+  const { colors } = useTheme();
+  const pageStyles = useThemedStyles(makePageStyles);
+  const styles = useThemedStyles(makeStyles);
+  const [date, setDate] = useState(params.date ? params.date : todayKey());
+  const [meals, setMeals] = useState<Meal[]>([]);
   const [toDelete, setToDelete] = useState<MealEntry | null>(null);
 
-  const loadEntries = () => {
+  const loadMeals = () => {
     showLoader();
-    getMealEntriesRequest(date)
+    getMealsForDayRequest(date)
       .then((rows) => {
         hideLoader();
-        setEntries(rows);
+        setMeals(rows);
       })
       .catch((error) => {
-        console.error('[Meals.loadEntries] get entries failed', date, error);
+        console.error('[Meals.loadMeals] get meals failed', date, error);
         hideLoader();
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
@@ -45,16 +56,12 @@ export default function Meals() {
     if (toDelete) {
       const id = toDelete.id;
       setToDelete(null);
-      showLoader();
       deleteMealEntryRequest(id)
-        .then((message) => {
-          hideLoader();
-          notify({ type: 'SUCCESS', message: message, title: TextCopy.meals.deleted });
-          loadEntries();
+        .then(() => {
+          loadMeals();
         })
         .catch((error) => {
-          console.error('[Meals.confirmDelete] delete failed', id, error);
-          hideLoader();
+          console.error('[Meals.confirmDelete] delete entry failed', id, error);
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     } else {
@@ -62,49 +69,80 @@ export default function Meals() {
     }
   };
 
-  // Reload when the tab comes back into view (e.g. after adding a food) or the day changes.
-  useFocusEffect(useCallback(() => { loadEntries(); }, [date]));
+  // Opening a day from the calendar passes it in the route.
+  useEffect(() => {
+    if (params.date) {
+      setDate(params.date);
+    } else {
+      // opened from the tab bar: keep the current day
+    }
+  }, [params.date]);
 
-  const total = entries.reduce((sum, entry) => sum + entry.calories, 0);
+  // Reload when the tab comes back into view (e.g. after adding a food) or the day changes.
+  useFocusEffect(useCallback(() => { loadMeals(); }, [date]));
+
+  const total = meals.reduce((sum, meal) => sum + meal.calories, 0);
+  const foodCount = meals.reduce((sum, meal) => sum + meal.entries.length, 0);
+  const lastMeal = meals.length > 0 ? timeToDisplay(meals[meals.length - 1].time) : '-';
 
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
         <DateSwitcher date={date} onChange={setDate} />
-        <Card>
-          <Text style={pageStyles.muted}>{TextCopy.meals.total}</Text>
-          <Text style={pageStyles.bigNumber}>
-            {Math.round(total)} <Text style={styles.unit}>{TextCopy.common.kcal}</Text>
-          </Text>
-        </Card>
-        {mealTypes.map((meal) => {
-          const mealEntries = entries.filter((entry) => entry.mealType === meal.value);
-          const mealTotal = mealEntries.reduce((sum, entry) => sum + entry.calories, 0);
-          return (
-            <Card key={meal.value} title={meal.label} right={<Text style={styles.mealTotal}>{Math.round(mealTotal)} {TextCopy.common.kcal}</Text>}>
-              {mealEntries.length === 0 ? <EmptyState message={TextCopy.meals.empty} /> : null}
-              {mealEntries.map((entry) => (
-                <EntryRow
-                  key={entry.id}
-                  title={entry.foodName}
-                  detail={entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit)}
-                  value={Math.round(entry.calories) + ' ' + TextCopy.common.kcal}
-                  onDelete={() => setToDelete(entry)}
-                />
-              ))}
-              <AppButton
-                title={TextCopy.meals.addFood}
-                variant="secondary"
-                onPress={() => router.push({ pathname: '/add-food', params: { date: date, meal: meal.value } })}
+        <HeroCard
+          label={TextCopy.meals.heroLabel}
+          value={String(Math.round(total))}
+          unit={TextCopy.common.kcal}
+          stats={[
+            { label: TextCopy.meals.mealsStat, value: String(meals.length) },
+            { label: TextCopy.meals.itemsStat, value: String(foodCount) },
+            { label: TextCopy.meals.lastStat, value: lastMeal },
+          ]}
+        />
+        {meals.length === 0 ? (
+          <Card index={1}>
+            <EmptyState icon="restaurant-outline" message={TextCopy.meals.empty} />
+          </Card>
+        ) : null}
+        {meals.map((meal, index) => (
+          <Card key={meal.id} index={index + 1}>
+            <PressableScale style={styles.mealHeader} onPress={() => router.push({ pathname: '/edit-meal', params: { date: date, mealId: String(meal.id) } })}>
+              <View style={styles.timePill}>
+                <Ionicons name="time-outline" size={14} color={colors.primaryDark} />
+                <Text style={styles.timeText}>{timeToDisplay(meal.time)}</Text>
+              </View>
+              <Text style={styles.mealName} numberOfLines={1}>
+                {meal.name ? meal.name : TextCopy.meals.mealName + ' ' + (index + 1)}
+              </Text>
+              <Text style={styles.mealTotal}>
+                {Math.round(meal.calories)} {TextCopy.common.kcal}
+              </Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+            </PressableScale>
+            {meal.entries.length === 0 ? <EmptyState message={TextCopy.meals.noFoods} /> : null}
+            {meal.entries.map((entry) => (
+              <EntryRow
+                key={entry.id}
+                title={entry.foodName}
+                detail={entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit)}
+                value={Math.round(entry.calories) + ' ' + TextCopy.common.kcal}
+                onDelete={() => setToDelete(entry)}
               />
-            </Card>
-          );
-        })}
+            ))}
+            <AppButton
+              title={TextCopy.meals.addFood}
+              icon="add"
+              variant="secondary"
+              onPress={() => router.push({ pathname: '/add-food', params: { date: date, mealId: String(meal.id) } })}
+            />
+          </Card>
+        ))}
       </ScrollView>
+      <Fab label={TextCopy.meals.addMeal} icon="add" onPress={() => router.push({ pathname: '/edit-meal', params: { date: date } })} />
       <ConfirmDialog
         visible={toDelete !== null}
-        title={TextCopy.meals.deleteTitle}
-        message={TextCopy.meals.deleteMessage}
+        title={TextCopy.meals.deleteEntryTitle}
+        message={TextCopy.meals.deleteEntryMessage}
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}
       />

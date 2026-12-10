@@ -1,21 +1,90 @@
-// The app palette. Every colour used in a StyleSheet comes from here, never a hard-coded value.
-const Colors = {
-  primary: '#2E7D5B',
-  primaryLight: '#E3F2EA',
-  accent: '#F28C28',
-  background: '#F6F7F9',
+// The app palettes. Every colour comes from here, never a hard-coded value.
+// Both palettes have the same keys; ThemeContext picks one (light, dark, or follow the phone).
+// Chart colours were checked for colour-blind separation and contrast against each surface.
+
+export type Palette = {
+  background: string;
+  surface: string;
+  surfaceAlt: string;
+  text: string;
+  textMuted: string;
+  border: string;
+  primary: string;
+  primaryDark: string;
+  primarySoft: string;
+  onPrimary: string;
+  accent: string;
+  accentSoft: string;
+  error: string;
+  errorSoft: string;
+  success: string;
+  info: string;
+  overlay: string;
+  shadow: string;
+  chartFood: string;
+  chartWeight: string;
+  chartWorkout: string;
+  heroStart: string;
+  heroEnd: string;
+  onHero: string;
+  onHeroMuted: string;
+  heroChip: string;
+};
+
+export const lightColors: Palette = {
+  background: '#F3F6F8',
   surface: '#FFFFFF',
-  text: '#1D2433',
-  textMuted: '#6B7280',
-  border: '#E2E5EA',
-  error: '#D64545',
-  success: '#2E7D5B',
-  info: '#2F6FDE',
-  overlay: 'rgba(0, 0, 0, 0.35)',
-  white: '#FFFFFF',
+  surfaceAlt: '#EDF2F6',
+  text: '#0F172A',
+  textMuted: '#64748B',
+  border: '#E2E8F0',
+  primary: '#0E9F6E',
+  primaryDark: '#087A55',
+  primarySoft: '#DDF5EB',
+  onPrimary: '#FFFFFF',
+  accent: '#FF6B4A',
+  accentSoft: '#FFE8E2',
+  error: '#E5484D',
+  errorSoft: '#FDECEC',
+  success: '#0E9F6E',
+  info: '#3B82F6',
+  overlay: 'rgba(15, 23, 42, 0.45)',
+  shadow: '#0F172A',
   chartFood: '#D9690F',
   chartWeight: '#2F6FDE',
   chartWorkout: '#12925A',
+  heroStart: '#0E9F6E',
+  heroEnd: '#0B7F8C',
+  onHero: '#FFFFFF',
+  onHeroMuted: 'rgba(255, 255, 255, 0.82)',
+  heroChip: 'rgba(255, 255, 255, 0.16)',
 };
 
-export default Colors;
+export const darkColors: Palette = {
+  background: '#0B1120',
+  surface: '#151E2E',
+  surfaceAlt: '#1E293B',
+  text: '#E8EDF5',
+  textMuted: '#94A3B8',
+  border: '#263244',
+  primary: '#34D399',
+  primaryDark: '#10B981',
+  primarySoft: '#0F3B2E',
+  onPrimary: '#052E20',
+  accent: '#FF8A6B',
+  accentSoft: '#3D2019',
+  error: '#F87171',
+  errorSoft: '#3B1D1F',
+  success: '#34D399',
+  info: '#60A5FA',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  shadow: '#000000',
+  chartFood: '#DC7F30',
+  chartWeight: '#5B95F0',
+  chartWorkout: '#26B57A',
+  heroStart: '#0B7A57',
+  heroEnd: '#0A5F6B',
+  onHero: '#FFFFFF',
+  onHeroMuted: 'rgba(255, 255, 255, 0.8)',
+  heroChip: 'rgba(255, 255, 255, 0.12)',
+};

@@ -1,0 +1,12 @@
+import { StyleSheet } from 'react-native';
+import { Palette } from '../../constants/Colors';
+import { fontSize, radius, spacing } from '../../styles/theme';
+
+export default (colors: Palette) =>
+  StyleSheet.create({
+    hero: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, borderRadius: radius.lg, padding: spacing.xl, marginBottom: spacing.md },
+    avatar: { width: 56, height: 56, borderRadius: radius.pill, backgroundColor: colors.heroChip, alignItems: 'center', justifyContent: 'center' },
+    avatarText: { fontSize: fontSize.heading, fontWeight: '800', color: colors.onHero },
+    hello: { fontSize: fontSize.heading, fontWeight: '800', color: colors.onHero },
+    heroSub: { fontSize: fontSize.small, color: colors.onHeroMuted, marginTop: 4 },
+  });

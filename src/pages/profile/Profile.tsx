@@ -2,6 +2,8 @@
 // Weight is logged once per day; logging again on the same day replaces that day's value.
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useFocusEffect } from 'expo-router';
 import Card from '../../components/card/Card';
 import TextField from '../../components/textField/TextField';
@@ -18,11 +20,18 @@ import TextCopy from '../../constants/Text';
 import { parseAmount } from '../../utils/Calories';
 import { dateToShow, todayKey } from '../../utils/Date';
 import { WeightEntry } from '../../types/Models';
-import pageStyles from '../../styles/pageStyles';
+import SectionTitle from '../../components/sectionTitle/SectionTitle';
+import { useTheme } from '../../contexts/ThemeContext';
+import useThemedStyles from '../../hooks/useThemedStyles';
+import makePageStyles from '../../styles/pageStyles';
+import makeStyles from './profileStyles';
 
 export default function Profile() {
   const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
+  const { colors } = useTheme();
+  const pageStyles = useThemedStyles(makePageStyles);
+  const styles = useThemedStyles(makeStyles);
   const [name, setName] = useState('');
   const [sex, setSex] = useState('');
   const [ageText, setAgeText] = useState('');
@@ -119,20 +128,43 @@ export default function Profile() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
-        <Card title={TextCopy.profile.title}>
+        <Animated.View entering={FadeIn.duration(400)}>
+          <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>{name.trim() ? name.trim().charAt(0).toUpperCase() : '?'}</Text>
+            </View>
+            <View style={pageStyles.flex}>
+              <Text style={styles.hello}>
+                {TextCopy.profile.hello} {name.trim() ? name.trim() : TextCopy.profile.guest}
+              </Text>
+              <Text style={styles.heroSub}>
+                {weights.length > 0 ? weights[0].weightKg + ' ' + TextCopy.common.kg : '-'}
+                {heightText ? '  ·  ' + heightText + ' ' + TextCopy.profile.cm : ''}
+                {ageText ? '  ·  ' + ageText + ' ' + TextCopy.profile.years : ''}
+              </Text>
+            </View>
+          </LinearGradient>
+        </Animated.View>
+        <Card title={TextCopy.profile.title} index={1}>
           <TextField label={TextCopy.profile.name} value={name} onChangeText={setName} />
-          <Text style={pageStyles.sectionLabel}>{TextCopy.profile.sex}</Text>
+          <SectionTitle title={TextCopy.profile.sex} />
           <ChipGroup options={sexOptions} value={sex} onChange={setSex} />
-          <TextField label={TextCopy.profile.age} value={ageText} onChangeText={setAgeText} keyboardType="number-pad" />
-          <TextField label={TextCopy.profile.height} value={heightText} onChangeText={setHeightText} keyboardType="decimal-pad" />
-          <AppButton title={TextCopy.common.save} onPress={saveProfile} />
+          <View style={pageStyles.row}>
+            <View style={pageStyles.flex}>
+              <TextField label={TextCopy.profile.age} value={ageText} onChangeText={setAgeText} keyboardType="number-pad" suffix={TextCopy.profile.years} />
+            </View>
+            <View style={pageStyles.flex}>
+              <TextField label={TextCopy.profile.height} value={heightText} onChangeText={setHeightText} keyboardType="decimal-pad" suffix={TextCopy.profile.cm} />
+            </View>
+          </View>
+          <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveProfile} />
         </Card>
-        <Card title={TextCopy.profile.weightTitle}>
-          <TextField label={TextCopy.profile.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" />
-          <AppButton title={TextCopy.profile.logWeight} onPress={logWeight} />
+        <Card title={TextCopy.profile.weightTitle} index={2}>
+          <TextField label={TextCopy.profile.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
+          <AppButton title={TextCopy.profile.logWeight} icon="scale-outline" variant="secondary" onPress={logWeight} />
           {weights.length === 0 ? <EmptyState message={TextCopy.profile.noWeights} /> : null}
           {weights.map((entry) => (
-            <EntryRow key={entry.id} title={dateToShow(entry.date)} detail="" value={entry.weightKg + ' kg'} onDelete={() => setToDelete(entry)} />
+            <EntryRow key={entry.id} title={dateToShow(entry.date)} detail="" value={entry.weightKg + ' ' + TextCopy.common.kg} onDelete={() => setToDelete(entry)} />
           ))}
         </Card>
       </ScrollView>

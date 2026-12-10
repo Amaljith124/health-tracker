@@ -14,8 +14,8 @@ commands (`npx expo install`, `npx tsc --noEmit`).
 src/
 ├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
 │   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
-│   ├── (tabs)/          bottom tabs: index (Meals), workouts, dashboard, profile, settings
-│   ├── add-food.tsx  add-workout.tsx  +not-found.tsx
+│   ├── (tabs)/          bottom tabs: index (Meals), workouts, calendar, dashboard (Insights), profile
+│   ├── edit-meal, add-food, add-workout, settings, foods, edit-food, +not-found
 ├── config/Config.ts     Google client id, Drive URLs, database name
 ├── datastore/           ⇐ replaces Webservice.js for local data
 │   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
@@ -23,11 +23,12 @@ src/
 ├── webservices/Webservice.ts   the ONLY file that calls a server (Google Drive appDataFolder)
 ├── session/User.ts      Google sign-in session (the stand-in for localStorage token/user)
 ├── device/              phone features: Reminders.ts (local notifications), BackupFile.ts (export/import)
-├── contexts/            LoaderContext, NotificationContext (toasts: notify({ type, title, message }))
+├── contexts/            ThemeContext (light/dark/system), LoaderContext, NotificationContext (toasts)
+├── hooks/useThemedStyles.ts   builds a StyleSheet from the current palette
 ├── pages/<area>/<Area>.tsx + <area>Styles.ts
 ├── components/<name>/<Name>.tsx + <name>Styles.ts
-├── constants/           data.ts (fixed lists, defaults), Text.ts (all copy), Colors.ts (palette)
-├── styles/              theme.ts (spacing, font sizes, radius), pageStyles.ts (shared layout)
+├── constants/           data.ts (fixed lists, defaults), Text.ts (all copy), Colors.ts (light + dark palettes)
+├── styles/              theme.ts (spacing, font sizes, radius, motion), pageStyles.ts (shared layout)
 ├── utils/               Date.ts, Calories.ts — small pure helpers
 ├── types/Models.ts      record shapes
 └── data/foods.json      the food database
@@ -41,12 +42,12 @@ everything → `contexts, constants, utils, styles, types`.
 | Web rule | Here | Why |
 |---|---|---|
 | CRA, react-router, `App.js` route list | Expo Router, routes in `src/app/` | Expo's standard router; route files stay logic-free like App.js |
-| SCSS per component | `<name>Styles.ts` with `StyleSheet.create` | React Native has no CSS; values come from `Colors.ts` / `theme.ts` |
+| SCSS per component | `<name>Styles.ts` exporting `(colors: Palette) => StyleSheet.create({...})`, used through `useThemedStyles(makeStyles)` | React Native has no CSS; a function of the palette gives light and dark mode |
 | MUI components | own small components (`AppButton`, `TextField`, `ChipGroup`, `ConfirmDialog`…) | MUI is web-only |
 | `Webservice.js` + axios | `Datastore.ts` for SQLite, `Webservice.ts` (fetch) for Drive | data lives on the phone; Drive is the only remote call |
 | `localStorage` session | `session/User.ts` with Google Sign-In | no own login; Google only for backup |
 | JavaScript | TypeScript | Expo template default; `tsc` is the only check that runs without a phone |
-| No `async/await` style | one `async` callback in `importAllDataRequest` | `withTransactionAsync` requires an async function; errors still reach the outer `.catch` |
+| No `async/await` style | `async` callbacks only inside `withTransactionAsync` (restore, food import) | it requires an async function; errors still reach the outer `.catch` |
 | Config.js `selectedEnv` | not needed | there is no backend environment |
 
 ## 3. Rules recap (mandatory)
@@ -59,6 +60,10 @@ everything → `contexts, constants, utils, styles, types`.
 - Destructive actions (delete, restore) go through `ConfirmDialog`, never `Alert`.
 - Copy in `constants/Text.ts`, lists in `constants/data.ts`, colours in `constants/Colors.ts`. Never hard-code.
 - One component per file; each page starts with a header comment saying what it shows and its rules.
+- Meals are free-form: a `meals` row (date, time HH:MM, optional name) owns its `meal_entries`. Any number per day.
+- Food list = bundled `foods.json` + `custom_foods` rows (same id overrides a bundled food, `hidden = 1` removes it).
+  Merge rules live in `datastore/FoodData.ts`.
+- Animations use react-native-reanimated (entering/layout animations, `PressableScale`); keep them short (`motion` in theme.ts).
 - Calories are only computed in `utils/Calories.ts`: `amount / per x calories`. The result is stored on the
   entry, so editing `foods.json` never changes past days.
 - Never log tokens.
@@ -68,5 +73,8 @@ everything → `contexts, constants, utils, styles, types`.
 - **Add a food:** add an object to `src/data/foods.json` (`id`, `name`, `category`, `unit` g|ml|piece|tbsp|cup,
   `per`, `calories`, optional `unitNote`).
 - **Add a page:** page in `src/pages/<area>/`, route file in `src/app/`, copy in `Text.ts`, data access in `Datastore.ts`.
-- **Change the database:** bump `PRAGMA user_version` in `Datastore.ts` and add the migration step there.
+- **Change the database:** add a `migrationToVN` string in `Datastore.ts` that ends with `PRAGMA user_version = N`,
+  run it from `migrate()` when the version is lower, and handle older backups in `importAllDataRequest`.
+- **Logo:** `assets/logo-source/logo.html` holds the SVG; icons are rendered from it at 1024 px.
+- **APK:** every push to `main` builds one on GitHub Actions (release tag `latest`). Bump `android.versionCode` in app.json for releases.
 - **Check:** `npx tsc --noEmit`, then run on the phone (README).
