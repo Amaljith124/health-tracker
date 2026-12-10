@@ -72,8 +72,13 @@ export const signInWithGoogle = (): Promise<GoogleUser | null> => {
               }
             })
             .catch(function (err) {
-              console.error('[User.signInWithGoogle] sign-in failed', err);
-              reject({ message: 'Google sign-in failed' });
+              console.error('[User.signInWithGoogle] sign-in failed', err && err.code, err && err.message);
+              // Show Google's own code and text: code 10 (DEVELOPER_ERROR) means the Android OAuth client's
+              // package name or SHA-1 doesn't match this app; code 12500/12501 is a consent-screen or cancel issue.
+              reject({
+                title: 'Google sign-in failed',
+                message: (err && err.code ? 'Code ' + err.code + ': ' : '') + (err && err.message ? err.message : 'unknown error'),
+              });
             });
         })
         .catch(function (err) {
