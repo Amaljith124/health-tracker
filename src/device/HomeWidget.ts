@@ -8,7 +8,7 @@ import { widgetName } from '../constants/data';
 
 export const refreshTodayWidget = (): void => {
   if (Platform.OS === 'android' && !isExpoGo()) {
-    requestWidgetUpdate({ widgetName: widgetName, renderWidget: () => renderTodayWidget(), widgetNotFound: () => {} })
+    requestWidgetUpdate({ widgetName: widgetName, renderWidget: (info) => renderTodayWidget(info), widgetNotFound: () => {} })
       .then(() => {
         // widget redrawn (or none placed)
       })

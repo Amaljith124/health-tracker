@@ -38,17 +38,20 @@ export const sexOptions = [
 ];
 
 // Activities offered when logging a workout. "Other" lets the person type their own name.
-export const workoutTypes = [
-  { value: 'Walking', label: 'Walking' },
-  { value: 'Running', label: 'Running' },
-  { value: 'Cycling', label: 'Cycling' },
-  { value: 'Gym / weights', label: 'Gym / weights' },
-  { value: 'Yoga', label: 'Yoga' },
-  { value: 'Swimming', label: 'Swimming' },
-  { value: 'Sports', label: 'Sports' },
-  { value: 'Home workout', label: 'Home workout' },
-  { value: 'Other', label: 'Other' },
+export const exerciseKinds = [
+  { value: 'strength', label: 'Strength' },
+  { value: 'cardio', label: 'Cardio' },
+  { value: 'other', label: 'Other' },
 ];
+
+// MET used for a new exercise until the person types their own (typical Compendium values).
+export const defaultMet: Record<string, number> = { strength: 5, cardio: 7, other: 3 };
+
+// Body weight used for calories burned until the person logs their weight.
+export const fallbackWeightKg = 70;
+
+// Days counted in the "muscles this week" map.
+export const muscleWeekDays = 7;
 
 export const unitLabels: Record<string, string> = {
   g: 'g',
@@ -72,5 +75,5 @@ export const foodSearchLimit = 60;
 export const topFoodsCount = 5;
 export const toastDurationMs = 3000;
 export const backupFileName = 'health-tracker-backup.json';
-export const backupVersion = 2;
+export const backupVersion = 3;
 export const reminderChannelId = 'reminders';

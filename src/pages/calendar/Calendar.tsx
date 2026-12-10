@@ -137,6 +137,11 @@ export default function Calendar() {
                 <StatTile icon="barbell-outline" label={TextCopy.calendar.workout} value={day.workoutMin + ' ' + TextCopy.common.min} />
                 <StatTile icon="scale-outline" label={TextCopy.calendar.weight} value={day.weightKg ? day.weightKg + ' ' + TextCopy.common.kg : '-'} />
               </View>
+              {day.muscles.length > 0 ? (
+                <Card title={TextCopy.calendar.muscles}>
+                  <Text style={pageStyles.body}>{day.muscles.join(' · ')}</Text>
+                </Card>
+              ) : null}
             </View>
           ) : (
             <Card>

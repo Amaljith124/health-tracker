@@ -1,0 +1,50 @@
+// The bundled exercise list (src/data/exercises.json) and the rules for merging in the person's own
+// exercises. Same rules as FoodData.ts: a custom row with a bundled id overrides it, hidden = 1 removes it.
+import exerciseFile from '../data/exercises.json';
+import { CustomExercise, Exercise, ExerciseKind } from '../types/Models';
+import { foodSearchLimit } from '../constants/data';
+
+const bundledExercises: Exercise[] = exerciseFile.exercises.map((item) => ({
+  id: item.id,
+  name: item.name,
+  kind: item.kind as ExerciseKind,
+  muscles: item.muscles,
+  met: item.met,
+}));
+
+export const muscleGroups: string[] = exerciseFile.muscleGroups;
+
+export const exerciseSourceNote: string = exerciseFile.about;
+
+export const isBundledExercise = (id: string): boolean => bundledExercises.some((item) => item.id === id);
+
+export const getBundledExercise = (id: string): Exercise | undefined => bundledExercises.find((item) => item.id === id);
+
+// The person's own exercises first, then the bundled ones with their edits, without removed ones.
+export const mergeExercises = (custom: CustomExercise[]): Exercise[] => {
+  const customById: Record<string, CustomExercise> = {};
+  custom.forEach((item) => {
+    customById[item.id] = item;
+  });
+  const own = custom.filter((item) => !isBundledExercise(item.id) && item.hidden === 0);
+  const edited = bundledExercises
+    .filter((item) => !(customById[item.id] && customById[item.id].hidden === 1))
+    .map((item) => (customById[item.id] ? customById[item.id] : item));
+  return [...own, ...edited].map((item) => ({ id: item.id, name: item.name, kind: item.kind, muscles: item.muscles, met: item.met }));
+};
+
+// Matches every typed word against the name or a muscle group ("legs" finds nothing, "quads" finds squats).
+export const searchExercises = (exercises: Exercise[], query: string): Exercise[] => {
+  const words = query.toLowerCase().trim().split(/\s+/).filter((word) => word.length > 0);
+  if (words.length === 0) {
+    return exercises.slice(0, foodSearchLimit);
+  } else {
+    return exercises
+      .filter((item) => words.every((word) => item.name.toLowerCase().includes(word) || item.muscles.some((muscle) => muscle.includes(word))))
+      .slice(0, foodSearchLimit);
+  }
+};
+
+// An id for a new exercise from its name plus a time stamp ("my-cable-kickback-lx3k2").
+export const makeExerciseId = (name: string): string =>
+  'my-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '-' + Date.now().toString(36);

@@ -15,11 +15,12 @@ src/
 ├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
 │   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
 │   ├── (tabs)/          bottom tabs: index (Meals), workouts, calendar, dashboard (Insights), profile
-│   ├── edit-meal, add-food, add-workout, settings, foods, edit-food, +not-found
+│   ├── edit-meal, add-food, add-workout, edit-exercise, settings, foods, edit-food, +not-found
 ├── config/Config.ts     Google client id, Drive URLs, database name
 ├── datastore/           ⇐ replaces Webservice.js for local data
 │   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
-│   └── FoodData.ts      read-only search over data/foods.json
+│   ├── FoodData.ts      merge/search over data/foods.json + custom_foods
+│   └── ExerciseData.ts  merge/search over data/exercises.json + custom_exercises
 ├── webservices/Webservice.ts   the ONLY file that calls a server (Google Drive appDataFolder)
 ├── session/User.ts      Google sign-in session (the stand-in for localStorage token/user)
 ├── device/              phone features: Reminders.ts (notifications), BackupFile.ts (export/import), HomeWidget.ts (refresh widget)
@@ -31,9 +32,9 @@ src/
 ├── components/<name>/<Name>.tsx + <name>Styles.ts
 ├── constants/           data.ts (fixed lists, defaults), Text.ts (all copy), Colors.ts (light + dark palettes)
 ├── styles/              theme.ts (spacing, font sizes, radius, motion), pageStyles.ts (shared layout)
-├── utils/               Date.ts, Calories.ts, Goal.ts — small pure helpers
+├── utils/               Date.ts, Calories.ts, Goal.ts, Workout.ts — small pure helpers
 ├── types/Models.ts      record shapes
-└── data/foods.json      the food database
+└── data/               foods.json (food database), exercises.json (exercises, muscle groups, MET)
 ```
 
 Dependency direction: `app → pages → components`; `pages → datastore / webservices / session / device`;
@@ -72,17 +73,25 @@ everything → `contexts, constants, utils, styles, types`.
   state or animation. After any change to today's meals/workouts or the goal, call `refreshTodayWidget()`.
 - Calorie goal = the person's own `{ mode: limit|deficit|surplus, target }` in settings. Suggestions
   (`utils/Goal.ts`, Mifflin-St Jeor) only prefill the field.
+- Workouts are exercises: each `workouts` row copies the exercise's name, kind and muscles. Strength =
+  sets × reps + weight (required, 0 = bodyweight), minutes optional (else 2 per set); cardio = minutes +
+  optional distance. Exercise list = `exercises.json` + `custom_exercises`, same override/hidden rules as foods.
+- Calories burned = MET × latest weight (70 kg if none) × hours, an estimate shown with "≈", stored on the entry.
 - Calories are only computed in `utils/Calories.ts`: `amount / per x calories`. The result is stored on the
   entry, so editing `foods.json` never changes past days.
 - Never log tokens.
 
 ## 4. Workflows
 
+- **Add an exercise:** add an object to `src/data/exercises.json` (`id`, `name`, `kind` strength|cardio|other,
+  `muscles` from `muscleGroups`, `met`).
 - **Add a food:** add an object to `src/data/foods.json` (`id`, `name`, `category`, `unit` g|ml|piece|tbsp|cup,
   `per`, `calories`, optional `unitNote`).
 - **Add a page:** page in `src/pages/<area>/`, route file in `src/app/`, copy in `Text.ts`, data access in `Datastore.ts`.
 - **Change the database:** add a `migrationToVN` string in `Datastore.ts` that ends with `PRAGMA user_version = N`,
   run it from `migrate()` when the version is lower, and handle older backups in `importAllDataRequest`.
+- **Widget sizes:** `renderTodayWidget.sizeFor` picks mini (1 wide) / strip (1 tall) / tiny / small / full from
+  the dp size Android reports; min size is set in app.json (the plugin has no minResize, so minWidth/Height act as it).
 - **Logo:** `assets/logo-source/logo.html` holds the SVG; icons are rendered from it at 1024 px.
 - **APK:** every push to `main` builds one on GitHub Actions (release tag `latest`). Bump `android.versionCode` in app.json for releases.
 - **Check:** `npx tsc --noEmit`, then run on the phone (README).

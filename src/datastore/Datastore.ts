@@ -6,6 +6,7 @@ import Config from '../config/Config';
 import {
   BackupData,
   CalorieGoal,
+  CustomExercise,
   CustomFood,
   DaySummary,
   DayValue,
@@ -14,14 +15,17 @@ import {
   Meal,
   MealEntry,
   MealRow,
+  MuscleCount,
   NewMealEntry,
   NewWorkout,
   Profile,
   WeightEntry,
   Workout,
+  Exercise,
 } from '../types/Models';
 import { backupVersion, topFoodsCount } from '../constants/data';
 import { mergeFoods } from './FoodData';
+import { mergeExercises } from './ExerciseData';
 
 let database: SQLite.SQLiteDatabase | null = null;
 
@@ -98,21 +102,86 @@ const migrationToV2 = `
   PRAGMA user_version = 2;
 `;
 
+// Old activity names (version 1-2 "Walking", "Gym / weights"...) mapped onto the exercise list.
+// Also run on restored backups from before version 3.
+const legacyWorkoutMapping = `
+  UPDATE workouts SET kind = 'cardio', muscles = 'cardio', exercise_id = lower(name)
+    WHERE exercise_id = '' AND name IN ('Walking', 'Running', 'Cycling', 'Swimming');
+  UPDATE workouts SET kind = 'strength', muscles = 'full body', exercise_id = 'gym'
+    WHERE exercise_id = '' AND name IN ('Gym / weights', 'Home workout');
+  UPDATE workouts SET kind = 'cardio', muscles = 'cardio', exercise_id = 'sports'
+    WHERE exercise_id = '' AND name = 'Sports';
+  UPDATE workouts SET exercise_id = 'yoga', muscles = 'core,full body' WHERE exercise_id = '' AND name = 'Yoga';
+`;
+
+// Version 3: workouts are exercises with muscle groups, sets / reps / weight or distance, and an
+// estimated calories burned; the exercise list can be edited (custom_exercises).
+const migrationToV3 = `
+  ALTER TABLE workouts ADD COLUMN exercise_id TEXT NOT NULL DEFAULT '';
+  ALTER TABLE workouts ADD COLUMN kind TEXT NOT NULL DEFAULT 'other';
+  ALTER TABLE workouts ADD COLUMN muscles TEXT NOT NULL DEFAULT '';
+  ALTER TABLE workouts ADD COLUMN sets INTEGER;
+  ALTER TABLE workouts ADD COLUMN reps INTEGER;
+  ALTER TABLE workouts ADD COLUMN weight_kg REAL;
+  ALTER TABLE workouts ADD COLUMN distance_km REAL;
+  ALTER TABLE workouts ADD COLUMN calories_burned REAL NOT NULL DEFAULT 0;
+  ${legacyWorkoutMapping}
+  CREATE TABLE IF NOT EXISTS custom_exercises (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    muscles TEXT NOT NULL DEFAULT '',
+    met REAL NOT NULL,
+    hidden INTEGER NOT NULL DEFAULT 0
+  );
+  PRAGMA user_version = 3;
+`;
+
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;
 
-// Applies the migrations this database has not had yet, each inside a transaction.
+// Runs one migration inside a transaction.
+const runMigration = (db: SQLite.SQLiteDatabase, source: string, label: string): Promise<void> => {
+  return new Promise(function (resolve, reject) {
+    db.withTransactionAsync(() => db.execAsync(source))
+      .then(function () {
+        resolve();
+      })
+      .catch(function (err) {
+        console.error('[Datastore.runMigration] migration failed', label, err);
+        reject(err);
+      });
+  });
+};
+
+// Applies the migrations this database has not had yet, oldest first.
 const migrate = (db: SQLite.SQLiteDatabase): Promise<void> => {
   return new Promise(function (resolve, reject) {
     db.getFirstAsync<{ user_version: number }>('PRAGMA user_version')
       .then(function (row) {
         const version = row ? row.user_version : 0;
         if (version < 2) {
-          db.withTransactionAsync(() => db.execAsync(migrationToV2))
+          runMigration(db, migrationToV2, 'v2')
+            .then(function () {
+              runMigration(db, migrationToV3, 'v3')
+                .then(function () {
+                  resolve();
+                })
+                .catch(function (err) {
+                  console.error('[Datastore.migrate] v3 after v2 failed', version, err);
+                  reject(err);
+                });
+            })
+            .catch(function (err) {
+              console.error('[Datastore.migrate] migration to v2 failed', version, err);
+              reject(err);
+            });
+        } else if (version < 3) {
+          runMigration(db, migrationToV3, 'v3')
             .then(function () {
               resolve();
             })
             .catch(function (err) {
-              console.error('[Datastore.migrate] migration to v2 failed', version, err);
+              console.error('[Datastore.migrate] migration to v3 failed', version, err);
               reject(err);
             });
         } else {
@@ -212,7 +281,19 @@ const mealColumns =
   'id, meal_id AS mealId, date, food_id AS foodId, food_name AS foodName, amount, unit, calories, created_at AS createdAt';
 const mealRowColumns = 'id, date, time, name, created_at AS createdAt';
 const customFoodColumns = 'id, name, category, unit, per, calories, unit_note AS unitNote, hidden';
-const workoutColumns = 'id, date, name, duration_min AS durationMin, notes, created_at AS createdAt';
+const workoutColumns =
+  'id, date, exercise_id AS exerciseId, name, kind, muscles, duration_min AS durationMin, sets, reps, weight_kg AS weightKg, ' +
+  'distance_km AS distanceKm, calories_burned AS caloriesBurned, notes, created_at AS createdAt';
+const customExerciseColumns = 'id, name, kind, muscles, met, hidden';
+
+// Muscle groups are stored as one comma-separated text column ("quads,glutes").
+const splitMuscles = (text: string): string[] => (text ? text.split(',').filter((muscle) => muscle.length > 0) : []);
+
+type WorkoutRow = Omit<Workout, 'muscles'> & { muscles: string };
+type CustomExerciseRow = Omit<CustomExercise, 'muscles'> & { muscles: string };
+
+const toWorkout = (row: WorkoutRow): Workout => ({ ...row, muscles: splitMuscles(row.muscles) });
+const toCustomExercise = (row: CustomExerciseRow): CustomExercise => ({ ...row, muscles: splitMuscles(row.muscles) });
 
 // ---------- start-up ----------
 
@@ -417,7 +498,7 @@ export const importFoodsRequest = (foods: Food[]): Promise<string> => {
 // The summary being built for a date, created empty the first time the date is seen.
 const summaryFor = (byDate: Record<string, DaySummary>, date: string): DaySummary => {
   if (!byDate[date]) {
-    byDate[date] = { date: date, calories: 0, meals: 0, workoutMin: 0, weightKg: null };
+    byDate[date] = { date: date, calories: 0, meals: 0, workoutMin: 0, weightKg: null, muscles: [] };
   } else {
     // already started for this date
   }
@@ -432,6 +513,7 @@ export const getDaySummariesRequest = (from: string, to: string): Promise<DaySum
       all<{ date: string; meals: number }>('SELECT date, COUNT(*) AS meals FROM meals WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
       all<{ date: string; minutes: number }>('SELECT date, SUM(duration_min) AS minutes FROM workouts WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
       all<{ date: string; weightKg: number }>('SELECT date, weight_kg AS weightKg FROM weights WHERE date BETWEEN ? AND ?', [from, to]),
+      all<{ date: string; muscles: string }>('SELECT date, muscles FROM workouts WHERE date BETWEEN ? AND ?', [from, to]),
     ])
       .then(function (results) {
         const byDate: Record<string, DaySummary> = {};
@@ -439,6 +521,16 @@ export const getDaySummariesRequest = (from: string, to: string): Promise<DaySum
         results[1].forEach((row) => { summaryFor(byDate, row.date).meals = row.meals; });
         results[2].forEach((row) => { summaryFor(byDate, row.date).workoutMin = row.minutes; });
         results[3].forEach((row) => { summaryFor(byDate, row.date).weightKg = row.weightKg; });
+        results[4].forEach((row) => {
+          const summary = summaryFor(byDate, row.date);
+          splitMuscles(row.muscles).forEach((muscle) => {
+            if (!summary.muscles.includes(muscle)) {
+              summary.muscles.push(muscle);
+            } else {
+              // already counted for this day
+            }
+          });
+        });
         resolve(Object.values(byDate));
       })
       .catch(function (err) {
@@ -452,9 +544,9 @@ export const getDaySummariesRequest = (from: string, to: string): Promise<DaySum
 
 export const getWorkoutsRequest = (date: string): Promise<Workout[]> => {
   return new Promise(function (resolve, reject) {
-    all<Workout>('SELECT ' + workoutColumns + ' FROM workouts WHERE date = ? ORDER BY id', [date])
+    all<WorkoutRow>('SELECT ' + workoutColumns + ' FROM workouts WHERE date = ? ORDER BY id', [date])
       .then(function (rows) {
-        resolve(rows);
+        resolve(rows.map(toWorkout));
       })
       .catch(function (err) {
         console.error('[Datastore.getWorkoutsRequest] failed', date, err);
@@ -465,19 +557,31 @@ export const getWorkoutsRequest = (date: string): Promise<Workout[]> => {
 
 export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
   return new Promise(function (resolve, reject) {
-    run('INSERT INTO workouts (date, name, duration_min, notes, created_at) VALUES (?, ?, ?, ?, ?)', [
-      workout.date,
-      workout.name,
-      workout.durationMin,
-      workout.notes,
-      new Date().toISOString(),
-    ])
+    run(
+      'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        workout.date,
+        workout.exerciseId,
+        workout.name,
+        workout.kind,
+        workout.muscles.join(','),
+        workout.durationMin,
+        workout.sets,
+        workout.reps,
+        workout.weightKg,
+        workout.distanceKm,
+        workout.caloriesBurned,
+        workout.notes,
+        new Date().toISOString(),
+      ],
+    )
       .then(function () {
-        resolve('Workout added');
+        resolve('Exercise added');
       })
       .catch(function (err) {
-        console.error('[Datastore.addWorkoutRequest] failed', workout.name, err);
-        reject({ message: 'Could not save the workout' });
+        console.error('[Datastore.addWorkoutRequest] failed', workout.exerciseId, err);
+        reject({ message: 'Could not save the exercise' });
       });
   });
 };
@@ -486,11 +590,101 @@ export const deleteWorkoutRequest = (id: number): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run('DELETE FROM workouts WHERE id = ?', [id])
       .then(function () {
-        resolve('Workout deleted');
+        resolve('Exercise deleted');
       })
       .catch(function (err) {
         console.error('[Datastore.deleteWorkoutRequest] failed', id, err);
-        reject({ message: 'Could not delete the workout' });
+        reject({ message: 'Could not delete the exercise' });
+      });
+  });
+};
+
+// Days each muscle group was trained between two dates (both included), most trained first.
+export const getMuscleCountsRequest = (from: string, to: string): Promise<MuscleCount[]> => {
+  return new Promise(function (resolve, reject) {
+    all<{ date: string; muscles: string }>('SELECT date, muscles FROM workouts WHERE date BETWEEN ? AND ?', [from, to])
+      .then(function (rows) {
+        const daysByMuscle: Record<string, string[]> = {};
+        rows.forEach((row) => {
+          splitMuscles(row.muscles).forEach((muscle) => {
+            const days = daysByMuscle[muscle] ? daysByMuscle[muscle] : [];
+            if (!days.includes(row.date)) {
+              days.push(row.date);
+            } else {
+              // same muscle twice on one day counts once
+            }
+            daysByMuscle[muscle] = days;
+          });
+        });
+        resolve(
+          Object.keys(daysByMuscle)
+            .map((muscle) => ({ muscle: muscle, days: daysByMuscle[muscle].length }))
+            .sort((a, b) => b.days - a.days),
+        );
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getMuscleCountsRequest] failed', from, to, err);
+        reject({ message: 'Could not load muscle groups' });
+      });
+  });
+};
+
+// ---------- exercise list (bundled exercises.json + the person's own) ----------
+
+export const getCustomExercisesRequest = (): Promise<CustomExercise[]> => {
+  return new Promise(function (resolve, reject) {
+    all<CustomExerciseRow>('SELECT ' + customExerciseColumns + ' FROM custom_exercises ORDER BY name', [])
+      .then(function (rows) {
+        resolve(rows.map(toCustomExercise));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getCustomExercisesRequest] failed', err);
+        reject({ message: 'Could not load your exercises' });
+      });
+  });
+};
+
+// The full exercise list the app uses (bundled + the person's changes).
+export const getExercisesRequest = (): Promise<Exercise[]> => {
+  return new Promise(function (resolve, reject) {
+    getCustomExercisesRequest()
+      .then(function (custom) {
+        resolve(mergeExercises(custom));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getExercisesRequest] failed', err);
+        reject(err);
+      });
+  });
+};
+
+// Adds or replaces an exercise. Using a bundled exercise's id overrides it; hidden removes it from the list.
+export const saveCustomExerciseRequest = (exercise: Exercise, hidden: boolean): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run(
+      'INSERT INTO custom_exercises (id, name, kind, muscles, met, hidden) VALUES (?, ?, ?, ?, ?, ?) ' +
+        'ON CONFLICT(id) DO UPDATE SET name = excluded.name, kind = excluded.kind, muscles = excluded.muscles, met = excluded.met, hidden = excluded.hidden',
+      [exercise.id, exercise.name, exercise.kind, exercise.muscles.join(','), exercise.met, hidden ? 1 : 0],
+    )
+      .then(function () {
+        resolve(hidden ? 'Exercise removed' : 'Exercise saved');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveCustomExerciseRequest] failed', exercise.id, err);
+        reject({ message: 'Could not save the exercise' });
+      });
+  });
+};
+
+export const deleteCustomExerciseRequest = (id: string): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run('DELETE FROM custom_exercises WHERE id = ?', [id])
+      .then(function () {
+        resolve('Exercise removed');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.deleteCustomExerciseRequest] failed', id, err);
+        reject({ message: 'Could not remove the exercise' });
       });
   });
 };
@@ -668,6 +862,20 @@ export const getWeightTrendRequest = (from: string, to: string): Promise<DayValu
   });
 };
 
+// The most recent weight, or null when none is logged (used for calories burned).
+export const getLatestWeightRequest = (): Promise<number | null> => {
+  return new Promise(function (resolve, reject) {
+    all<{ weightKg: number }>('SELECT weight_kg AS weightKg FROM weights ORDER BY date DESC LIMIT 1', [])
+      .then(function (rows) {
+        resolve(rows.length > 0 ? rows[0].weightKg : null);
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getLatestWeightRequest] failed', err);
+        reject({ message: 'Could not load your weight' });
+      });
+  });
+};
+
 // ---------- backup / restore ----------
 
 // Everything on the phone as one JSON-ready object (used by the Drive and file backups).
@@ -677,11 +885,12 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
       .then(function (db) {
         Promise.all([
           db.getAllAsync<MealEntry>('SELECT ' + mealColumns + ' FROM meal_entries ORDER BY id'),
-          db.getAllAsync<Workout>('SELECT ' + workoutColumns + ' FROM workouts ORDER BY id'),
+          db.getAllAsync<WorkoutRow>('SELECT ' + workoutColumns + ' FROM workouts ORDER BY id'),
           db.getAllAsync<WeightEntry>('SELECT id, date, weight_kg AS weightKg FROM weights ORDER BY date'),
           db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings'),
           db.getAllAsync<MealRow>('SELECT ' + mealRowColumns + ' FROM meals ORDER BY id'),
           db.getAllAsync<CustomFood>('SELECT ' + customFoodColumns + ' FROM custom_foods ORDER BY id'),
+          db.getAllAsync<CustomExerciseRow>('SELECT ' + customExerciseColumns + ' FROM custom_exercises ORDER BY id'),
         ])
           .then(function (results) {
             const settings: Record<string, string> = {};
@@ -696,7 +905,8 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
               mealList: results[4],
               meals: results[0],
               customFoods: results[5],
-              workouts: results[1],
+              customExercises: results[6].map(toCustomExercise),
+              workouts: results[1].map(toWorkout),
               weights: results[2],
               settings: settings,
             });
@@ -721,7 +931,8 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
         .then(function (db) {
           db.withTransactionAsync(async () => {
             await db.execAsync(
-              'DELETE FROM meal_entries; DELETE FROM meals; DELETE FROM custom_foods; DELETE FROM workouts; DELETE FROM weights; DELETE FROM settings;',
+              'DELETE FROM meal_entries; DELETE FROM meals; DELETE FROM custom_foods; DELETE FROM custom_exercises; DELETE FROM workouts; ' +
+                'DELETE FROM weights; DELETE FROM settings;',
             );
             const mealList = backup.mealList ? backup.mealList : [];
             for (const meal of mealList) {
@@ -749,12 +960,25 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
                 [f.id, f.name, f.category, f.unit, f.per, f.calories, f.unitNote ? f.unitNote : '', f.hidden],
               );
             }
+            const customExercises = backup.customExercises ? backup.customExercises : [];
+            for (const e of customExercises) {
+              await db.runAsync('INSERT INTO custom_exercises (id, name, kind, muscles, met, hidden) VALUES (?, ?, ?, ?, ?, ?)', [
+                e.id, e.name, e.kind, e.muscles.join(','), e.met, e.hidden,
+              ]);
+            }
+            // fields added in version 3 are missing from older backups: defaults, then the old-name mapping
             for (const w of backup.workouts) {
               await db.runAsync(
-                'INSERT INTO workouts (id, date, name, duration_min, notes, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-                [w.id, w.date, w.name, w.durationMin, w.notes, w.createdAt],
+                'INSERT INTO workouts (id, date, exercise_id, name, kind, muscles, duration_min, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
+                  'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [
+                  w.id, w.date, w.exerciseId ? w.exerciseId : '', w.name, w.kind ? w.kind : 'other', w.muscles ? w.muscles.join(',') : '',
+                  w.durationMin, w.sets ? w.sets : null, w.reps ? w.reps : null, w.weightKg !== undefined ? w.weightKg : null,
+                  w.distanceKm ? w.distanceKm : null, w.caloriesBurned ? w.caloriesBurned : 0, w.notes, w.createdAt,
+                ],
               );
             }
+            await db.execAsync(legacyWorkoutMapping);
             for (const w of backup.weights) {
               await db.runAsync('INSERT INTO weights (id, date, weight_kg) VALUES (?, ?, ?)', [w.id, w.date, w.weightKg]);
             }

@@ -1,0 +1,723 @@
+{
+ "about": "MET values are typical figures from the Compendium of Physical Activities (Ainsworth et al.). Calories burned = MET x body weight (kg) x hours; an estimate only.",
+ "version": 1,
+ "muscleGroups": [
+  "chest",
+  "back",
+  "shoulders",
+  "biceps",
+  "triceps",
+  "forearms",
+  "core",
+  "glutes",
+  "quads",
+  "hamstrings",
+  "calves",
+  "full body",
+  "cardio"
+ ],
+ "exercises": [
+  {
+   "id": "squat",
+   "name": "Squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "front-squat",
+   "name": "Front squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "goblet-squat",
+   "name": "Goblet squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "lunges",
+   "name": "Lunges",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "name": "Bulgarian split squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg press",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg extension",
+   "kind": "strength",
+   "muscles": [
+    "quads"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "leg-curl",
+   "name": "Leg curl",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "romanian-deadlift",
+   "name": "Romanian deadlift",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "back"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "deadlift",
+   "name": "Deadlift",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes",
+    "hamstrings",
+    "forearms"
+   ],
+   "met": 6.0
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Hip thrust",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "glute-bridge",
+   "name": "Glute bridge",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "calf-raise",
+   "name": "Calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "bench-press",
+   "name": "Bench press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "incline-bench-press",
+   "name": "Incline bench press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "dumbbell-press",
+   "name": "Dumbbell press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "chest-fly",
+   "name": "Chest fly",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "push-ups",
+   "name": "Push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "met": 3.8
+  },
+  {
+   "id": "dips",
+   "name": "Dips",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "overhead-press",
+   "name": "Overhead press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "lateral-raise",
+   "name": "Lateral raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "rear-delt-fly",
+   "name": "Rear delt fly",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "shrugs",
+   "name": "Shrugs",
+   "kind": "strength",
+   "muscles": [
+    "back"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "pull-ups",
+   "name": "Pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps",
+    "forearms"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "chin-ups",
+   "name": "Chin-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Lat pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "barbell-row",
+   "name": "Barbell row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "dumbbell-row",
+   "name": "Dumbbell row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "seated-cable-row",
+   "name": "Seated cable row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0
+  },
+  {
+   "id": "face-pull",
+   "name": "Face pull",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "bicep-curl",
+   "name": "Bicep curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "hammer-curl",
+   "name": "Hammer curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "tricep-pushdown",
+   "name": "Tricep pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "skull-crushers",
+   "name": "Skull crushers",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "overhead-tricep-extension",
+   "name": "Overhead tricep extension",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "wrist-curl",
+   "name": "Wrist curl",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 3.0
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders"
+   ],
+   "met": 3.8
+  },
+  {
+   "id": "crunches",
+   "name": "Crunches",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8
+  },
+  {
+   "id": "leg-raises",
+   "name": "Leg raises",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8
+  },
+  {
+   "id": "russian-twist",
+   "name": "Russian twist",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8
+  },
+  {
+   "id": "mountain-climbers",
+   "name": "Mountain climbers",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders",
+    "cardio"
+   ],
+   "met": 8.0
+  },
+  {
+   "id": "burpees",
+   "name": "Burpees",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 8.0
+  },
+  {
+   "id": "kettlebell-swing",
+   "name": "Kettlebell swing",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "back",
+    "cardio"
+   ],
+   "met": 9.8
+  },
+  {
+   "id": "clean-and-press",
+   "name": "Clean and press",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0
+  },
+  {
+   "id": "farmer-carry",
+   "name": "Farmer carry",
+   "kind": "strength",
+   "muscles": [
+    "forearms",
+    "back",
+    "core"
+   ],
+   "met": 6.0
+  },
+  {
+   "id": "walking",
+   "name": "Walking",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "calves"
+   ],
+   "met": 3.5
+  },
+  {
+   "id": "brisk-walking",
+   "name": "Brisk walking",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "calves"
+   ],
+   "met": 4.3
+  },
+  {
+   "id": "jogging",
+   "name": "Jogging",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "calves"
+   ],
+   "met": 7.0
+  },
+  {
+   "id": "running",
+   "name": "Running",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "hamstrings",
+    "calves"
+   ],
+   "met": 9.8
+  },
+  {
+   "id": "sprints",
+   "name": "Sprints",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "hamstrings",
+    "glutes"
+   ],
+   "met": 12.0
+  },
+  {
+   "id": "treadmill-incline-walk",
+   "name": "Treadmill (incline walk)",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "glutes",
+    "calves"
+   ],
+   "met": 6.0
+  },
+  {
+   "id": "cycling",
+   "name": "Cycling",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 7.5
+  },
+  {
+   "id": "stationary-bike",
+   "name": "Stationary bike",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 6.8
+  },
+  {
+   "id": "swimming",
+   "name": "Swimming",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 7.0
+  },
+  {
+   "id": "jump-rope",
+   "name": "Jump rope",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "calves"
+   ],
+   "met": 11.8
+  },
+  {
+   "id": "rowing-machine",
+   "name": "Rowing machine",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "back",
+    "quads"
+   ],
+   "met": 7.0
+  },
+  {
+   "id": "elliptical",
+   "name": "Elliptical",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0
+  },
+  {
+   "id": "stair-climber",
+   "name": "Stair climber",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "glutes",
+    "quads"
+   ],
+   "met": 9.0
+  },
+  {
+   "id": "hiking",
+   "name": "Hiking",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "glutes"
+   ],
+   "met": 6.0
+  },
+  {
+   "id": "hiit",
+   "name": "HIIT",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 8.0
+  },
+  {
+   "id": "dancing-zumba",
+   "name": "Dancing / Zumba",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 5.5
+  },
+  {
+   "id": "football",
+   "name": "Football",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "hamstrings"
+   ],
+   "met": 7.0
+  },
+  {
+   "id": "cricket",
+   "name": "Cricket",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 4.8
+  },
+  {
+   "id": "badminton",
+   "name": "Badminton",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders"
+   ],
+   "met": 5.5
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "calves"
+   ],
+   "met": 6.5
+  },
+  {
+   "id": "tennis",
+   "name": "Tennis",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders"
+   ],
+   "met": 7.3
+  },
+  {
+   "id": "yoga",
+   "name": "Yoga",
+   "kind": "other",
+   "muscles": [
+    "core",
+    "full body"
+   ],
+   "met": 2.5
+  },
+  {
+   "id": "stretching",
+   "name": "Stretching",
+   "kind": "other",
+   "muscles": [
+    "full body"
+   ],
+   "met": 2.3
+  },
+  {
+   "id": "pilates",
+   "name": "Pilates",
+   "kind": "other",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.0
+  }
+ ]
+}

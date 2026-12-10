@@ -2,7 +2,7 @@
   "expo": {
     "name": "Health Tracker",
     "slug": "health-tracker",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -18,7 +18,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.amaljith.healthtracker",
-      "versionCode": 6
+      "versionCode": 7
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -54,13 +54,15 @@
               "name": "TodaySummary",
               "label": "Today",
               "description": "Calories eaten today, your goal, and a quick Add meal button",
-              "minWidth": "250dp",
-              "minHeight": "140dp",
+              "minWidth": "40dp",
+              "minHeight": "40dp",
               "targetCellWidth": 4,
               "targetCellHeight": 2,
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 1800000,
-              "previewImage": "./assets/widget-preview.png"
+              "previewImage": "./assets/widget-preview.png",
+              "maxResizeWidth": "600dp",
+              "maxResizeHeight": "400dp"
             }
           ]
         }

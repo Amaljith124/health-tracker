@@ -1,6 +1,7 @@
-// Workouts page: the workouts logged on the selected day and the day's total minutes.
+// Workouts page: the exercises logged on the selected day, the muscle groups they worked, total
+// minutes and the estimated calories burned (each entry stores its own estimate).
 import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
@@ -9,6 +10,7 @@ import Fab from '../../components/fab/Fab';
 import DateSwitcher from '../../components/dateSwitcher/DateSwitcher';
 import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
+import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import { useNotification } from '../../contexts/NotificationContext';
 import { deleteWorkoutRequest, getWorkoutsRequest } from '../../datastore/Datastore';
@@ -18,11 +20,14 @@ import { todayKey } from '../../utils/Date';
 import { Workout } from '../../types/Models';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
+import makeStyles from './workoutsStyles';
+import { describeWorkout, uniqueMuscles } from '../../utils/Workout';
 
 export default function Workouts() {
   const params = useLocalSearchParams<{ date?: string }>();
   const notify = useNotification();
   const pageStyles = useThemedStyles(makePageStyles);
+  const styles = useThemedStyles(makeStyles);
   const [date, setDate] = useState(params.date ? params.date : todayKey());
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [toDelete, setToDelete] = useState<Workout | null>(null);
@@ -72,7 +77,9 @@ export default function Workouts() {
 
   useFocusEffect(useCallback(() => { loadWorkouts(); }, [date]));
 
-  const totalMinutes = workouts.reduce((sum, workout) => sum + workout.durationMin, 0);
+  const totalMinutes = Math.round(workouts.reduce((sum, workout) => sum + workout.durationMin, 0));
+  const totalBurned = Math.round(workouts.reduce((sum, workout) => sum + workout.caloriesBurned, 0));
+  const muscles = uniqueMuscles(workouts);
 
   return (
     <View style={pageStyles.screen}>
@@ -84,16 +91,31 @@ export default function Workouts() {
           label={TextCopy.workouts.heroLabel}
           value={String(totalMinutes)}
           unit={TextCopy.common.min}
-          stats={[{ label: TextCopy.workouts.sessions, value: String(workouts.length) }]}
+          stats={[
+            { label: TextCopy.workouts.exercises, value: String(workouts.length) },
+            { label: TextCopy.workouts.burned, value: TextCopy.workouts.estimate + ' ' + totalBurned },
+          ]}
         />
+        {muscles.length > 0 ? (
+          <Card>
+            <SectionTitle title={TextCopy.workouts.musclesToday} />
+            <View style={styles.chips}>
+              {muscles.map((muscle) => (
+                <View key={muscle} style={styles.chip}>
+                  <Text style={styles.chipText}>{muscle}</Text>
+                </View>
+              ))}
+            </View>
+          </Card>
+        ) : null}
         <Card>
           {workouts.length === 0 ? <EmptyState icon="barbell-outline" message={TextCopy.workouts.empty} /> : null}
           {workouts.map((workout) => (
             <EntryRow
               key={workout.id}
               title={workout.name}
-              detail={workout.notes}
-              value={workout.durationMin + ' ' + TextCopy.common.min}
+              detail={describeWorkout(workout)}
+              value={Math.round(workout.durationMin) + ' ' + TextCopy.common.min}
               onDelete={() => setToDelete(workout)}
             />
           ))}

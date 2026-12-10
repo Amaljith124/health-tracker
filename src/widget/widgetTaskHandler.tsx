@@ -7,7 +7,7 @@ import { widgetName } from '../constants/data';
 
 export function widgetTaskHandler(props: WidgetTaskHandlerProps): Promise<void> {
   if (props.widgetInfo.widgetName === widgetName && props.widgetAction !== 'WIDGET_DELETED' && props.widgetAction !== 'WIDGET_CLICK') {
-    return renderTodayWidget()
+    return renderTodayWidget(props.widgetInfo)
       .then((widget) => props.renderWidget(widget))
       .catch((error) => console.error('[widgetTaskHandler] render failed', props.widgetAction, error));
   } else {

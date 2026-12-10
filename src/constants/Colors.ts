@@ -88,3 +88,16 @@ export const darkColors: Palette = {
   onHeroMuted: 'rgba(255, 255, 255, 0.8)',
   heroChip: 'rgba(255, 255, 255, 0.12)',
 };
+
+// Home screen widget "glass": a see-through dark tint with white text, the same in light and dark mode,
+// because it sits on the wallpaper, not on the app's background. (Widgets cannot blur what is behind them.)
+export const widgetGlass = {
+  background: 'rgba(15, 23, 42, 0.36)',
+  border: 'rgba(255, 255, 255, 0.28)',
+  text: '#FFFFFF',
+  textMuted: 'rgba(255, 255, 255, 0.78)',
+  button: 'rgba(255, 255, 255, 0.22)',
+  track: 'rgba(255, 255, 255, 0.22)',
+  good: '#6EE7B7',
+  warn: '#FFB4A2',
+} as const;

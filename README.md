@@ -7,11 +7,11 @@ Personal Android app to log what you eat and your workouts.
 - **Calendar:** month view with calories, workouts and weigh-ins per day.
 - **Light / dark mode:** follow the phone or pick one.
 - **Calorie goal:** your own daily target as a limit, deficit or surplus (with an optional suggestion from your profile); calories left/over shown on Meals, Insights and the widget.
-- **Home screen widget:** today's calories, goal progress and an "Add meal" button (long-press the home screen › Widgets › Health Tracker).
-- **Workouts:** activity, minutes, notes.
+- **Home screen widget:** glass style, resizable from a 1×1 tile or 1-row strip up to a large card; shows today's calories, goal progress and an "Add meal" button (long-press the home screen › Widgets › Health Tracker).
+- **Workouts:** 69 bundled exercises plus your own, with muscle groups. Strength = sets × reps × weight (0 = bodyweight); cardio = minutes + optional distance. Estimated calories burned (MET × weight × time).
 - **Profile:** name, sex, age, height, and a weight history (one entry per day).
-- **Dashboard:** last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days.
-- **Reminders:** daily notifications for breakfast, lunch, dinner and workout (times editable).
+- **Dashboard:** last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days, muscles trained this week.
+- **Reminders:** three daily meal reminders and a workout reminder (times editable).
 - **Backup:** export/import a file (works everywhere) and Google Drive backup (installed app only, needs setup below).
 
 Food values are approximate typical figures (USDA FoodData Central; Indian Food Composition Tables 2017

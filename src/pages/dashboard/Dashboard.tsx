@@ -3,6 +3,7 @@
 // - weight trend (from the weight history on the Profile page)
 // - calories per day and the most eaten foods (food habits)
 // - workout minutes per day (consistency); days without a workout show as gaps
+// - muscles this week: on how many of the last 7 days each muscle group was trained
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -18,12 +19,13 @@ import {
   getDailyWorkoutMinutesRequest,
   getTopFoodsRequest,
   getGoalRequest,
+  getMuscleCountsRequest,
   getWeightTrendRequest,
 } from '../../datastore/Datastore';
-import { dashboardDays } from '../../constants/data';
+import { dashboardDays, muscleWeekDays } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { addDays, daysBetween, todayKey } from '../../utils/Date';
-import { CalorieGoal, DayValue, FoodCount } from '../../types/Models';
+import { CalorieGoal, DayValue, FoodCount, MuscleCount } from '../../types/Models';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
@@ -48,6 +50,7 @@ export default function Dashboard() {
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
   const [goal, setGoal] = useState<CalorieGoal | null>(null);
+  const [muscleWeek, setMuscleWeek] = useState<MuscleCount[]>([]);
 
   const loadDashboard = () => {
     const to = todayKey();
@@ -58,6 +61,7 @@ export default function Dashboard() {
       getWeightTrendRequest(from, to),
       getTopFoodsRequest(from, to),
       getGoalRequest(),
+      getMuscleCountsRequest(addDays(to, -(muscleWeekDays - 1)), to),
     ])
       .then((results) => {
         setLoaded(true);
@@ -66,6 +70,7 @@ export default function Dashboard() {
         setWeights(results[2]);
         setTopFoods(results[3]);
         setGoal(results[4]);
+        setMuscleWeek(results[5]);
       })
       .catch((error) => {
         console.error('[Dashboard.loadDashboard] load failed', from, to, error);
@@ -117,6 +122,21 @@ export default function Dashboard() {
           ) : (
             <EmptyState message={TextCopy.dashboard.noData} />
           )}
+        </Card>
+        <Card title={TextCopy.dashboard.musclesWeek} subtitle={TextCopy.dashboard.musclesWeekHint}>
+          {muscleWeek.length === 0 ? <EmptyState message={TextCopy.dashboard.noData} /> : null}
+          {muscleWeek.map((item) => (
+            <View key={item.muscle} style={styles.muscleRow}>
+              <Text style={styles.muscleName}>{item.muscle}</Text>
+              <View style={styles.muscleTrack}>
+                <View style={[styles.muscleFill, { flex: item.days, backgroundColor: colors.chartWorkout }]} />
+                <View style={{ flex: Math.max(muscleWeekDays - item.days, 0) }} />
+              </View>
+              <Text style={styles.muscleDays}>
+                {item.days} {item.days === 1 ? TextCopy.dashboard.day : TextCopy.dashboard.days}
+              </Text>
+            </View>
+          ))}
         </Card>
           </View>
         ) : (

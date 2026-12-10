@@ -47,13 +47,45 @@ export type DaySummary = {
   meals: number;
   workoutMin: number;
   weightKg: number | null;
+  muscles: string[];
 };
 
+// How many of the chosen days each muscle group was trained.
+export type MuscleCount = {
+  muscle: string;
+  days: number;
+};
+
+// An exercise from the bundled list (data/exercises.json) or one the person created.
+// kind decides the form: strength = sets x reps (+ optional weight), cardio = minutes (+ optional distance).
+export type ExerciseKind = 'strength' | 'cardio' | 'other';
+
+export type Exercise = {
+  id: string;
+  name: string;
+  kind: ExerciseKind;
+  muscles: string[];
+  met: number;
+};
+
+// Stored like custom foods: same id as a bundled exercise overrides it; hidden = 1 removes it.
+export type CustomExercise = Exercise & { hidden: number };
+
+// One logged exercise. Strength fields are null for cardio and the other way round. muscles is copied
+// from the exercise when logged, so later edits to the exercise never change past days.
 export type Workout = {
   id: number;
   date: string;
+  exerciseId: string;
   name: string;
+  kind: ExerciseKind;
+  muscles: string[];
   durationMin: number;
+  sets: number | null;
+  reps: number | null;
+  weightKg: number | null;
+  distanceKm: number | null;
+  caloriesBurned: number;
   notes: string;
   createdAt: string;
 };
@@ -108,7 +140,8 @@ export type BackupData = {
   mealList?: MealRow[];
   meals: (MealEntry & { mealType?: string })[];
   customFoods?: CustomFood[];
-  workouts: Workout[];
+  customExercises?: CustomExercise[];
+  workouts: (Partial<Workout> & { id: number; date: string; name: string; durationMin: number; notes: string; createdAt: string })[];
   weights: WeightEntry[];
   settings: Record<string, string>;
 };
