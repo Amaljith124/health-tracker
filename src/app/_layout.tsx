@@ -9,8 +9,13 @@ import { LoaderContextProvider } from '../contexts/LoaderContext';
 import { NotificationProvider } from '../contexts/NotificationContext';
 import { ThemeProvider, useTheme } from '../contexts/ThemeContext';
 import { initDatabaseRequest } from '../datastore/Datastore';
+import { refreshTodayWidget } from '../device/HomeWidget';
 import TextCopy from '../constants/Text';
 import { fontSize } from '../styles/theme';
+
+// A deep link (e.g. the widget's "Add meal" -> healthtracker://edit-meal) opens on top of the tabs,
+// so Back returns to the app instead of closing it.
+export const unstable_settings = { initialRouteName: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync()
   .then(() => {
@@ -58,6 +63,8 @@ export default function RootLayout() {
     initDatabaseRequest()
       .then(() => {
         setReady(true);
+        // the day may have changed since the widget was last drawn
+        refreshTodayWidget();
         SplashScreen.hideAsync()
           .then(() => {
             // splash hidden

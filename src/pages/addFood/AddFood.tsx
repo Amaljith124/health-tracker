@@ -21,6 +21,7 @@ import { addMealEntryRequest, getFoodsRequest } from '../../datastore/Datastore'
 import { searchFoods } from '../../datastore/FoodData';
 import { calculateCalories, parseAmount } from '../../utils/Calories';
 import { unitLabels } from '../../constants/data';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
 import { Food } from '../../types/Models';
@@ -70,6 +71,7 @@ export default function AddFood() {
     if (food && amount > 0) {
       addMealEntryRequest({ mealId: mealId, date: date, foodId: food.id, foodName: food.name, amount: amount, unit: food.unit, calories: calories })
         .then((message) => {
+          refreshTodayWidget();
           notify({ type: 'SUCCESS', message: food.name + ', ' + calories + ' ' + TextCopy.common.kcal, title: message });
           router.back();
         })

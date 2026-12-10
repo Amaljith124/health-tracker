@@ -9,9 +9,9 @@ import { DayValue } from '../../types/Models';
 import { shortDate } from '../../utils/Date';
 import makeStyles from './dayBarChartStyles';
 
-type Props = { days: DayValue[]; color: string; unit: string };
+type Props = { days: DayValue[]; color: string; unit: string; goal?: number; goalLabel?: string };
 
-export default function DayBarChart({ days, color, unit }: Props) {
+export default function DayBarChart({ days, color, unit, goal, goalLabel }: Props) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
@@ -40,6 +40,10 @@ export default function DayBarChart({ days, color, unit }: Props) {
       yAxisTextStyle={styles.axisText}
       xAxisLabelTextStyle={styles.axisText}
       labelWidth={36}
+      maxValue={goal ? Math.max(goal * 1.15, ...data.map((item) => item.value)) : undefined}
+      showReferenceLine1={goal !== undefined}
+      referenceLine1Position={goal}
+      referenceLine1Config={{ color: colors.textMuted, dashWidth: 4, dashGap: 4, thickness: 1, labelText: goalLabel, labelTextStyle: styles.axisText }}
       autoCenterTooltip
       renderTooltip={(item: { value: number; date: string }) => (
         <View style={styles.tooltip}>

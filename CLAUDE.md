@@ -22,14 +22,16 @@ src/
 │   └── FoodData.ts      read-only search over data/foods.json
 ├── webservices/Webservice.ts   the ONLY file that calls a server (Google Drive appDataFolder)
 ├── session/User.ts      Google sign-in session (the stand-in for localStorage token/user)
-├── device/              phone features: Reminders.ts (local notifications), BackupFile.ts (export/import)
+├── device/              phone features: Reminders.ts (notifications), BackupFile.ts (export/import), HomeWidget.ts (refresh widget)
+├── widget/              home screen widget: TodayWidget.tsx (layout), renderTodayWidget.tsx (data → widget),
+│                        widgetTaskHandler.tsx (headless entry Android calls); registered in /index.ts
 ├── contexts/            ThemeContext (light/dark/system), LoaderContext, NotificationContext (toasts)
 ├── hooks/useThemedStyles.ts   builds a StyleSheet from the current palette
 ├── pages/<area>/<Area>.tsx + <area>Styles.ts
 ├── components/<name>/<Name>.tsx + <name>Styles.ts
 ├── constants/           data.ts (fixed lists, defaults), Text.ts (all copy), Colors.ts (light + dark palettes)
 ├── styles/              theme.ts (spacing, font sizes, radius, motion), pageStyles.ts (shared layout)
-├── utils/               Date.ts, Calories.ts — small pure helpers
+├── utils/               Date.ts, Calories.ts, Goal.ts — small pure helpers
 ├── types/Models.ts      record shapes
 └── data/foods.json      the food database
 ```
@@ -66,6 +68,10 @@ everything → `contexts, constants, utils, styles, types`.
 - Food list = bundled `foods.json` + `custom_foods` rows (same id overrides a bundled food, `hidden = 1` removes it).
   Merge rules live in `datastore/FoodData.ts`.
 - Animations use react-native-reanimated (entering/layout animations, `PressableScale`); keep them short (`motion` in theme.ts).
+- Widget code uses react-native-android-widget primitives (FlexWidget/TextWidget), not RN views: no hooks,
+  state or animation. After any change to today's meals/workouts or the goal, call `refreshTodayWidget()`.
+- Calorie goal = the person's own `{ mode: limit|deficit|surplus, target }` in settings. Suggestions
+  (`utils/Goal.ts`, Mifflin-St Jeor) only prefill the field.
 - Calories are only computed in `utils/Calories.ts`: `amount / per x calories`. The result is stored on the
   entry, so editing `foods.json` never changes past days.
 - Never log tokens.

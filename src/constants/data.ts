@@ -15,6 +15,18 @@ export const foodUnits = [
   { value: 'tbsp', label: 'tbsp' },
 ];
 
+export const goalModes = [
+  { value: 'limit', label: 'Limit' },
+  { value: 'deficit', label: 'Deficit' },
+  { value: 'surplus', label: 'Surplus' },
+];
+
+// Used only for the suggested starting goal (Mifflin-St Jeor BMR x activity), never forced on the person.
+export const suggestionActivityFactor = 1.375;
+export const suggestedDeficit = 500;
+export const suggestedSurplus = 300;
+
+export const widgetName = 'TodaySummary';
 export const customFoodCategory = 'My foods';
 export const foodListFileName = 'health-tracker-foods.json';
 export const weekDayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];

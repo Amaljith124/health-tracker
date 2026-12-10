@@ -14,6 +14,7 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { addMealRequest, deleteMealRequest, getMealsForDayRequest, updateMealRequest } from '../../datastore/Datastore';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { dateToShow, dateToTime, timeNow, timeToDate, timeToDisplay, todayKey } from '../../utils/Date';
 import makePageStyles from '../../styles/pageStyles';
@@ -89,6 +90,7 @@ export default function EditMeal() {
       setConfirmOpen(false);
       deleteMealRequest(mealId)
         .then((message) => {
+          refreshTodayWidget();
           notify({ type: 'SUCCESS', message: message, title: TextCopy.meals.deleted });
           router.back();
         })

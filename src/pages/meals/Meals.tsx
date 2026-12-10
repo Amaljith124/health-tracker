@@ -19,11 +19,13 @@ import PressableScale from '../../components/pressableScale/PressableScale';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { deleteMealEntryRequest, getMealsForDayRequest } from '../../datastore/Datastore';
+import { deleteMealEntryRequest, getGoalRequest, getMealsForDayRequest } from '../../datastore/Datastore';
+import { goalStatus } from '../../utils/Goal';
 import { unitLabels } from '../../constants/data';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { timeToDisplay, todayKey } from '../../utils/Date';
-import { Meal, MealEntry } from '../../types/Models';
+import { CalorieGoal, Meal, MealEntry } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './mealsStyles';
 
@@ -38,12 +40,21 @@ export default function Meals() {
   const [toDelete, setToDelete] = useState<MealEntry | null>(null);
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
+  const [goal, setGoal] = useState<CalorieGoal | null>(null);
 
   const loadMeals = () => {
     getMealsForDayRequest(date)
       .then((rows) => {
-        setLoaded(true);
         setMeals(rows);
+        getGoalRequest()
+          .then((saved) => {
+            setGoal(saved);
+            setLoaded(true);
+          })
+          .catch((error) => {
+            console.error('[Meals.loadMeals] get goal failed', error);
+            setLoaded(true);
+          });
       })
       .catch((error) => {
         console.error('[Meals.loadMeals] get meals failed', date, error);
@@ -58,6 +69,7 @@ export default function Meals() {
       setToDelete(null);
       deleteMealEntryRequest(id)
         .then(() => {
+          refreshTodayWidget();
           loadMeals();
         })
         .catch((error) => {
@@ -83,6 +95,18 @@ export default function Meals() {
 
   const total = meals.reduce((sum, meal) => sum + meal.calories, 0);
   const foodCount = meals.reduce((sum, meal) => sum + meal.entries.length, 0);
+  const status = goal ? goalStatus(goal, total) : null;
+  let caption = '';
+  if (goal && status) {
+    if (goal.mode === 'surplus') {
+      caption = status.difference > 0 ? status.difference + ' ' + TextCopy.common.kcal + ' ' + TextCopy.goal.toGo : TextCopy.goal.reached;
+    } else {
+      caption = Math.abs(status.difference) + ' ' + TextCopy.common.kcal + ' ' + (status.difference >= 0 ? TextCopy.goal.left : TextCopy.goal.over);
+    }
+    caption = caption + '  ·  ' + TextCopy.goal.of + ' ' + goal.target;
+  } else {
+    // no goal: the hero shows only the total
+  }
   const lastMeal = meals.length > 0 ? timeToDisplay(meals[meals.length - 1].time) : '-';
 
   return (
@@ -94,6 +118,9 @@ export default function Meals() {
           label={TextCopy.meals.heroLabel}
           value={String(Math.round(total))}
           unit={TextCopy.common.kcal}
+          caption={caption}
+          progress={status ? status.progress : undefined}
+          warn={status ? !status.good && goal !== null && goal.mode !== 'surplus' : false}
           stats={[
             { label: TextCopy.meals.mealsStat, value: String(meals.length) },
             { label: TextCopy.meals.itemsStat, value: String(foodCount) },

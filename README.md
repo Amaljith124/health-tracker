@@ -6,6 +6,8 @@ Personal Android app to log what you eat and your workouts.
 - **Food list:** add your own foods or correct calories; export/import the list as JSON; it's included in the Google Drive backup.
 - **Calendar:** month view with calories, workouts and weigh-ins per day.
 - **Light / dark mode:** follow the phone or pick one.
+- **Calorie goal:** your own daily target as a limit, deficit or surplus (with an optional suggestion from your profile); calories left/over shown on Meals, Insights and the widget.
+- **Home screen widget:** today's calories, goal progress and an "Add meal" button (long-press the home screen › Widgets › Health Tracker).
 - **Workouts:** activity, minutes, notes.
 - **Profile:** name, sex, age, height, and a weight history (one entry per day).
 - **Dashboard:** last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days.

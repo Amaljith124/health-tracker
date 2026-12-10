@@ -1,4 +1,5 @@
-// Gradient header card with a big number and up to three small stats underneath.
+// Gradient header card with a big number, an optional goal line with a progress bar, and up to three
+// small stats underneath.
 import React from 'react';
 import { Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,7 +11,9 @@ import makeStyles from './heroCardStyles';
 
 type Stat = { label: string; value: string };
 
-export default function HeroCard({ label, value, unit, stats }: { label: string; value: string; unit: string; stats: Stat[] }) {
+type Props = { label: string; value: string; unit: string; stats: Stat[]; caption?: string; progress?: number; warn?: boolean };
+
+export default function HeroCard({ label, value, unit, stats, caption, progress, warn = false }: Props) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
@@ -20,6 +23,12 @@ export default function HeroCard({ label, value, unit, stats }: { label: string;
         <Text style={styles.value}>
           {value} <Text style={styles.unit}>{unit}</Text>
         </Text>
+        {caption ? <Text style={styles.caption}>{caption}</Text> : null}
+        {progress !== undefined ? (
+          <View style={styles.track}>
+            <View style={[styles.fill, warn ? styles.fillWarn : null, { width: Math.round(progress * 100) + '%' }]} />
+          </View>
+        ) : null}
         <View style={styles.stats}>
           {stats.map((stat) => (
             <View key={stat.label} style={styles.stat}>

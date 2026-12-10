@@ -5,6 +5,7 @@ import * as SQLite from 'expo-sqlite';
 import Config from '../config/Config';
 import {
   BackupData,
+  CalorieGoal,
   CustomFood,
   DaySummary,
   DayValue,
@@ -789,6 +790,40 @@ export const getFoodsRequest = (): Promise<Food[]> => {
       .catch(function (err) {
         console.error('[Datastore.getFoodsRequest] failed', err);
         reject(err);
+      });
+  });
+};
+
+// ---------- calorie goal (one JSON value in settings) ----------
+
+// The goal, or null when the person has not set one.
+export const getGoalRequest = (): Promise<CalorieGoal | null> => {
+  return new Promise(function (resolve, reject) {
+    getSettingsRequest()
+      .then(function (settings) {
+        if (settings.calorieGoal) {
+          resolve(JSON.parse(settings.calorieGoal));
+        } else {
+          resolve(null);
+        }
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getGoalRequest] failed', err);
+        reject({ message: 'Could not load your goal' });
+      });
+  });
+};
+
+// Saves the goal; null removes it.
+export const saveGoalRequest = (goal: CalorieGoal | null): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    saveSettingRequest('calorieGoal', goal ? JSON.stringify(goal) : '')
+      .then(function () {
+        resolve(goal ? 'Goal saved' : 'Goal removed');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveGoalRequest] failed', err);
+        reject({ message: 'Could not save your goal' });
       });
   });
 };

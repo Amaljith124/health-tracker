@@ -17,12 +17,13 @@ import {
   getDailyCaloriesRequest,
   getDailyWorkoutMinutesRequest,
   getTopFoodsRequest,
+  getGoalRequest,
   getWeightTrendRequest,
 } from '../../datastore/Datastore';
 import { dashboardDays } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { addDays, daysBetween, todayKey } from '../../utils/Date';
-import { DayValue, FoodCount } from '../../types/Models';
+import { CalorieGoal, DayValue, FoodCount } from '../../types/Models';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
@@ -46,6 +47,7 @@ export default function Dashboard() {
   const [topFoods, setTopFoods] = useState<FoodCount[]>([]);
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
+  const [goal, setGoal] = useState<CalorieGoal | null>(null);
 
   const loadDashboard = () => {
     const to = todayKey();
@@ -55,6 +57,7 @@ export default function Dashboard() {
       getDailyWorkoutMinutesRequest(from, to),
       getWeightTrendRequest(from, to),
       getTopFoodsRequest(from, to),
+      getGoalRequest(),
     ])
       .then((results) => {
         setLoaded(true);
@@ -62,6 +65,7 @@ export default function Dashboard() {
         setWorkouts(fillDays(from, to, results[1]));
         setWeights(results[2]);
         setTopFoods(results[3]);
+        setGoal(results[4]);
       })
       .catch((error) => {
         console.error('[Dashboard.loadDashboard] load failed', from, to, error);
@@ -91,7 +95,7 @@ export default function Dashboard() {
         </Card>
         <Card title={TextCopy.dashboard.calories} subtitle={TextCopy.common.kcal}>
           {loggedDays.length > 0 ? (
-            <DayBarChart days={calories} color={colors.chartFood} unit={TextCopy.common.kcal} />
+            <DayBarChart days={calories} color={colors.chartFood} unit={TextCopy.common.kcal} goal={goal ? goal.target : undefined} goalLabel={TextCopy.goal.goalLine} />
           ) : (
             <EmptyState message={TextCopy.dashboard.noData} />
           )}

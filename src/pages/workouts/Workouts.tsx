@@ -12,6 +12,7 @@ import EmptyState from '../../components/emptyState/EmptyState';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import { useNotification } from '../../contexts/NotificationContext';
 import { deleteWorkoutRequest, getWorkoutsRequest } from '../../datastore/Datastore';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
 import { Workout } from '../../types/Models';
@@ -47,6 +48,7 @@ export default function Workouts() {
       setToDelete(null);
       deleteWorkoutRequest(id)
         .then((message) => {
+          refreshTodayWidget();
           notify({ type: 'SUCCESS', message: message, title: TextCopy.workouts.deleted });
           loadWorkouts();
         })

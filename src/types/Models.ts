@@ -67,6 +67,13 @@ export type Profile = {
   heightCm: number | null;
 };
 
+// The person's daily calorie goal. "limit" and "deficit" are a ceiling (stay under it);
+// "surplus" is a floor (eat at least this much).
+export type CalorieGoal = {
+  mode: 'limit' | 'deficit' | 'surplus';
+  target: number;
+};
+
 export type WeightEntry = {
   id: number;
   date: string;

@@ -1,4 +1,5 @@
-// Profile page: personal details (name, sex, age, height) and the weight history.
+// Profile page: personal details (name, sex, age, height), the daily calorie goal, and the weight history.
+// The goal is the person's own number; a suggestion from the profile can fill it in, but is never forced.
 // Weight is logged once per day; logging again on the same day replaces that day's value.
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
@@ -14,12 +15,23 @@ import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import { useNotification } from '../../contexts/NotificationContext';
-import { deleteWeightRequest, getProfileRequest, getWeightsRequest, saveProfileRequest, saveWeightRequest } from '../../datastore/Datastore';
-import { sexOptions } from '../../constants/data';
+import {
+  deleteWeightRequest,
+  getGoalRequest,
+  getProfileRequest,
+  getWeightsRequest,
+  saveGoalRequest,
+  saveProfileRequest,
+  saveWeightRequest,
+} from '../../datastore/Datastore';
+import Segmented from '../../components/segmented/Segmented';
+import { suggestMaintenance, suggestTarget } from '../../utils/Goal';
+import { refreshTodayWidget } from '../../device/HomeWidget';
+import { goalModes, sexOptions } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { parseAmount } from '../../utils/Calories';
 import { dateToShow, todayKey } from '../../utils/Date';
-import { WeightEntry } from '../../types/Models';
+import { CalorieGoal, WeightEntry } from '../../types/Models';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
@@ -41,6 +53,8 @@ export default function Profile() {
   const [toDelete, setToDelete] = useState<WeightEntry | null>(null);
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
+  const [goalMode, setGoalMode] = useState<CalorieGoal['mode']>('limit');
+  const [goalText, setGoalText] = useState('');
 
   const loadProfile = () => {
     getProfileRequest()
@@ -51,8 +65,21 @@ export default function Profile() {
         setHeightText(profile.heightCm ? String(profile.heightCm) : '');
         getWeightsRequest()
           .then((rows) => {
-            setLoaded(true);
             setWeights(rows);
+            getGoalRequest()
+              .then((goal) => {
+                setLoaded(true);
+                if (goal) {
+                  setGoalMode(goal.mode);
+                  setGoalText(String(goal.target));
+                } else {
+                  // no goal yet: empty target
+                }
+              })
+              .catch((error) => {
+                console.error('[Profile.loadProfile] get goal failed', error);
+                setLoaded(true);
+              });
           })
           .catch((error) => {
             console.error('[Profile.loadProfile] get weights failed', error);
@@ -98,6 +125,36 @@ export default function Profile() {
     }
   };
 
+  const saveGoal = () => {
+    const target = parseAmount(goalText);
+    if (target > 0) {
+      saveGoalRequest({ mode: goalMode, target: Math.round(target) })
+        .then((message) => {
+          notify({ type: 'SUCCESS', message: Math.round(target) + ' ' + TextCopy.common.kcal, title: message });
+          refreshTodayWidget();
+        })
+        .catch((error) => {
+          console.error('[Profile.saveGoal] save goal failed', goalMode, target, error);
+          notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+        });
+    } else {
+      notify({ type: 'ERROR', message: TextCopy.goal.invalid, title: TextCopy.common.errorTitle });
+    }
+  };
+
+  const clearGoal = () => {
+    saveGoalRequest(null)
+      .then((message) => {
+        setGoalText('');
+        notify({ type: 'SUCCESS', message: message, title: TextCopy.goal.title });
+        refreshTodayWidget();
+      })
+      .catch((error) => {
+        console.error('[Profile.clearGoal] remove goal failed', error);
+        notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+      });
+  };
+
   const confirmDelete = () => {
     if (toDelete) {
       const id = toDelete.id;
@@ -116,6 +173,12 @@ export default function Profile() {
   };
 
   useFocusEffect(useCallback(() => { loadProfile(); }, []));
+
+  const maintenance = suggestMaintenance(
+    { name: name, sex: sex, age: parseAmount(ageText) > 0 ? parseAmount(ageText) : null, heightCm: parseAmount(heightText) > 0 ? parseAmount(heightText) : null },
+    weights.length > 0 ? weights[0].weightKg : null,
+  );
+  const suggestion = maintenance ? suggestTarget(goalMode, maintenance) : null;
 
   return (
     <View style={pageStyles.screen}>
@@ -152,6 +215,26 @@ export default function Profile() {
             </View>
           </View>
           <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveProfile} />
+        </Card>
+        <Card title={TextCopy.goal.title} subtitle={TextCopy.goal.hint}>
+          <Segmented options={goalModes} value={goalMode} onChange={(value) => setGoalMode(value as CalorieGoal['mode'])} />
+          <View style={pageStyles.spacer} />
+          <TextField label={TextCopy.goal.target} value={goalText} onChangeText={setGoalText} keyboardType="number-pad" suffix={TextCopy.common.kcal} />
+          {suggestion ? (
+            <View style={styles.suggestion}>
+              <View style={pageStyles.flex}>
+                <Text style={pageStyles.body}>
+                  {TextCopy.goal.suggestion}: {suggestion} {TextCopy.common.kcal}
+                </Text>
+                <Text style={pageStyles.muted}>{TextCopy.goal.suggestionNote}</Text>
+              </View>
+              <AppButton title={TextCopy.goal.suggest} variant="ghost" onPress={() => setGoalText(String(suggestion))} />
+            </View>
+          ) : (
+            <Text style={pageStyles.muted}>{TextCopy.goal.needProfile}</Text>
+          )}
+          <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveGoal} />
+          {goalText ? <AppButton title={TextCopy.goal.clear} variant="ghost" onPress={clearGoal} /> : null}
         </Card>
         <Card title={TextCopy.profile.weightTitle}>
           <TextField label={TextCopy.profile.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />

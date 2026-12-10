@@ -8,6 +8,7 @@ import ChipGroup from '../../components/chipGroup/ChipGroup';
 import { useNotification } from '../../contexts/NotificationContext';
 import { addWorkoutRequest } from '../../datastore/Datastore';
 import { workoutTypes } from '../../constants/data';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { parseAmount } from '../../utils/Calories';
 import { todayKey } from '../../utils/Date';
@@ -36,6 +37,7 @@ export default function AddWorkout() {
     } else {
       addWorkoutRequest({ date: date, name: name, durationMin: duration, notes: notes.trim() })
         .then((message) => {
+          refreshTodayWidget();
           notify({ type: 'SUCCESS', message: name + ', ' + duration + ' ' + TextCopy.common.min, title: message });
           router.back();
         })

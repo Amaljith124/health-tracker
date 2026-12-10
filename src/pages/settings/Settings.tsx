@@ -25,6 +25,7 @@ import { pickJsonFileRequest, shareJsonFileRequest } from '../../device/BackupFi
 import { backupFileName, defaultReminders, themeOptions } from '../../constants/data';
 import { ThemeMode, useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
+import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { parseTime, timeToShow } from '../../utils/Date';
 import { BackupData, Reminder } from '../../types/Models';
@@ -196,6 +197,7 @@ export default function Settings() {
       importAllDataRequest(backup)
         .then((message) => {
           hideLoader();
+          refreshTodayWidget();
           notify({ type: 'SUCCESS', message: message, title: TextCopy.settings.backupTitle });
           loadSettings();
         })
