@@ -5,6 +5,7 @@ import React, { useCallback, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
@@ -31,12 +32,18 @@ export default function Foods() {
   const styles = useThemedStyles(makeStyles);
   const [custom, setCustom] = useState<CustomFood[]>([]);
   const [query, setQuery] = useState('');
+  // false until the list has loaded once: a skeleton shows meanwhile
+  const [loaded, setLoaded] = useState(false);
 
   const loadFoods = () => {
     getCustomFoodsRequest()
-      .then((rows) => setCustom(rows))
+      .then((rows) => {
+        setLoaded(true);
+        setCustom(rows);
+      })
       .catch((error) => {
         console.error('[Foods.loadFoods] get custom foods failed', error);
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -98,13 +105,14 @@ export default function Foods() {
       </View>
       <View style={pageStyles.spacer} />
       <TextField label={foods.length + ' ' + TextCopy.foods.count} value={query} onChangeText={setQuery} placeholder={TextCopy.foods.search} />
+      {loaded ? null : <ScreenSkeleton variant="list" />}
       <FlatList
-        data={results}
+        data={loaded ? results : []}
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
         initialNumToRender={20}
-        ListEmptyComponent={<EmptyState message={TextCopy.addFood.noResults} />}
+        ListEmptyComponent={loaded ? <EmptyState message={TextCopy.addFood.noResults} /> : undefined}
         renderItem={({ item }) => {
           const isCustom = customIds.includes(item.id);
           const badge = isCustom ? (isBundledFood(item.id) ? TextCopy.foods.edited : TextCopy.foods.mine) : '';

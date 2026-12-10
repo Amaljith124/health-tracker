@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
 import HeroCard from '../../components/heroCard/HeroCard';
 import Fab from '../../components/fab/Fab';
@@ -9,7 +10,6 @@ import DateSwitcher from '../../components/dateSwitcher/DateSwitcher';
 import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { deleteWorkoutRequest, getWorkoutsRequest } from '../../datastore/Datastore';
 import TextCopy from '../../constants/Text';
@@ -20,23 +20,23 @@ import makePageStyles from '../../styles/pageStyles';
 
 export default function Workouts() {
   const params = useLocalSearchParams<{ date?: string }>();
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const pageStyles = useThemedStyles(makePageStyles);
   const [date, setDate] = useState(params.date ? params.date : todayKey());
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [toDelete, setToDelete] = useState<Workout | null>(null);
+  // false until the first load finishes: the screen shows a skeleton instead of a loader
+  const [loaded, setLoaded] = useState(false);
 
   const loadWorkouts = () => {
-    showLoader();
     getWorkoutsRequest(date)
       .then((rows) => {
-        hideLoader();
+        setLoaded(true);
         setWorkouts(rows);
       })
       .catch((error) => {
         console.error('[Workouts.loadWorkouts] get workouts failed', date, error);
-        hideLoader();
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -45,16 +45,13 @@ export default function Workouts() {
     if (toDelete) {
       const id = toDelete.id;
       setToDelete(null);
-      showLoader();
       deleteWorkoutRequest(id)
         .then((message) => {
-          hideLoader();
           notify({ type: 'SUCCESS', message: message, title: TextCopy.workouts.deleted });
           loadWorkouts();
         })
         .catch((error) => {
           console.error('[Workouts.confirmDelete] delete failed', id, error);
-          hideLoader();
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     } else {
@@ -78,6 +75,8 @@ export default function Workouts() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
+        {loaded ? (
+          <View>
         <DateSwitcher date={date} onChange={setDate} />
         <HeroCard
           label={TextCopy.workouts.heroLabel}
@@ -97,6 +96,10 @@ export default function Workouts() {
             />
           ))}
         </Card>
+          </View>
+        ) : (
+          <ScreenSkeleton variant="day" />
+        )}
       </ScrollView>
       <Fab label={TextCopy.workouts.add} icon="add" onPress={() => router.push({ pathname: '/add-workout', params: { date: date } })} />
       <ConfirmDialog

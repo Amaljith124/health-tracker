@@ -5,6 +5,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useFocusEffect } from 'expo-router';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
@@ -12,7 +13,6 @@ import ChipGroup from '../../components/chipGroup/ChipGroup';
 import EntryRow from '../../components/entryRow/EntryRow';
 import EmptyState from '../../components/emptyState/EmptyState';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { deleteWeightRequest, getProfileRequest, getWeightsRequest, saveProfileRequest, saveWeightRequest } from '../../datastore/Datastore';
 import { sexOptions } from '../../constants/data';
@@ -28,7 +28,6 @@ import { motion } from '../../styles/theme';
 import makeStyles from './profileStyles';
 
 export default function Profile() {
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -40,9 +39,10 @@ export default function Profile() {
   const [weightText, setWeightText] = useState('');
   const [weights, setWeights] = useState<WeightEntry[]>([]);
   const [toDelete, setToDelete] = useState<WeightEntry | null>(null);
+  // false until the first load finishes: the screen shows a skeleton instead of a loader
+  const [loaded, setLoaded] = useState(false);
 
   const loadProfile = () => {
-    showLoader();
     getProfileRequest()
       .then((profile) => {
         setName(profile.name);
@@ -51,18 +51,18 @@ export default function Profile() {
         setHeightText(profile.heightCm ? String(profile.heightCm) : '');
         getWeightsRequest()
           .then((rows) => {
-            hideLoader();
+            setLoaded(true);
             setWeights(rows);
           })
           .catch((error) => {
             console.error('[Profile.loadProfile] get weights failed', error);
-            hideLoader();
+            setLoaded(true);
             notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
           });
       })
       .catch((error) => {
         console.error('[Profile.loadProfile] get profile failed', error);
-        hideLoader();
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -70,15 +70,12 @@ export default function Profile() {
   const saveProfile = () => {
     const age = parseAmount(ageText);
     const height = parseAmount(heightText);
-    showLoader();
     saveProfileRequest({ name: name.trim(), sex: sex, age: age > 0 ? age : null, heightCm: height > 0 ? height : null })
       .then((message) => {
-        hideLoader();
         notify({ type: 'SUCCESS', message: message, title: TextCopy.common.savedTitle });
       })
       .catch((error) => {
         console.error('[Profile.saveProfile] save profile failed', error);
-        hideLoader();
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -86,17 +83,14 @@ export default function Profile() {
   const logWeight = () => {
     const weight = parseAmount(weightText);
     if (weight > 0) {
-      showLoader();
       saveWeightRequest(todayKey(), weight)
         .then((message) => {
-          hideLoader();
           setWeightText('');
           notify({ type: 'SUCCESS', message: weight + ' kg', title: message });
           loadProfile();
         })
         .catch((error) => {
           console.error('[Profile.logWeight] save weight failed', weight, error);
-          hideLoader();
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     } else {
@@ -108,15 +102,12 @@ export default function Profile() {
     if (toDelete) {
       const id = toDelete.id;
       setToDelete(null);
-      showLoader();
       deleteWeightRequest(id)
         .then(() => {
-          hideLoader();
           loadProfile();
         })
         .catch((error) => {
           console.error('[Profile.confirmDelete] delete weight failed', id, error);
-          hideLoader();
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     } else {
@@ -129,6 +120,8 @@ export default function Profile() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
+        {loaded ? (
+          <View>
         <Animated.View entering={FadeIn.duration(motion.enter)}>
           <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
             <View style={styles.avatar}>
@@ -168,6 +161,10 @@ export default function Profile() {
             <EntryRow key={entry.id} title={dateToShow(entry.date)} detail="" value={entry.weightKg + ' ' + TextCopy.common.kg} onDelete={() => setToDelete(entry)} />
           ))}
         </Card>
+          </View>
+        ) : (
+          <ScreenSkeleton variant="cards" />
+        )}
       </ScrollView>
       <ConfirmDialog
         visible={toDelete !== null}

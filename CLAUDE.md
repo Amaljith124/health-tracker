@@ -55,7 +55,9 @@ everything → `contexts, constants, utils, styles, types`.
 - No `try/catch`; errors only through Promise `.catch`. Every `if` has an `else` (comment when empty).
 - Every `.then` has its own `.catch`; dependent steps nested, never chained. Every `.catch` logs a unique
   `[File.function] step failed` message with ids.
-- Pages show the loader and use `notify` for success and errors, in the §2.8 page pattern:
+- First load of a screen shows a `ScreenSkeleton` (a `loaded` state), never the full-page loader. Local
+  saves/deletes show no loader (they are instant). The loader is only for slow steps: Google Drive, file import.
+- Pages use `notify` for success and errors, in the §2.8 page pattern:
   `notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle })`.
 - Destructive actions (delete, restore) go through `ConfirmDialog`, never `Alert`.
 - Copy in `constants/Text.ts`, lists in `constants/data.ts`, colours in `constants/Colors.ts`. Never hard-code.

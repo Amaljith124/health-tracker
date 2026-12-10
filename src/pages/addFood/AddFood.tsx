@@ -8,12 +8,12 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { motion } from '../../styles/theme';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
 import PressableScale from '../../components/pressableScale/PressableScale';
 import Card from '../../components/card/Card';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
@@ -29,12 +29,13 @@ import makeStyles from './addFoodStyles';
 
 export default function AddFood() {
   const params = useLocalSearchParams<{ date?: string; mealId?: string }>();
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
   const styles = useThemedStyles(makeStyles);
   const [foods, setFoods] = useState<Food[]>([]);
+  // false until the food list has loaded once: the list shows a skeleton meanwhile
+  const [loaded, setLoaded] = useState(false);
   const [query, setQuery] = useState('');
   const [food, setFood] = useState<Food | null>(null);
   const [amountText, setAmountText] = useState('');
@@ -46,9 +47,13 @@ export default function AddFood() {
 
   const loadFoods = () => {
     getFoodsRequest()
-      .then((rows) => setFoods(rows))
+      .then((rows) => {
+        setLoaded(true);
+        setFoods(rows);
+      })
       .catch((error) => {
         console.error('[AddFood.loadFoods] get foods failed', error);
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -63,16 +68,13 @@ export default function AddFood() {
 
   const save = () => {
     if (food && amount > 0) {
-      showLoader();
       addMealEntryRequest({ mealId: mealId, date: date, foodId: food.id, foodName: food.name, amount: amount, unit: food.unit, calories: calories })
         .then((message) => {
-          hideLoader();
           notify({ type: 'SUCCESS', message: food.name + ', ' + calories + ' ' + TextCopy.common.kcal, title: message });
           router.back();
         })
         .catch((error) => {
           console.error('[AddFood.save] add entry failed', mealId, food.id, error);
-          hideLoader();
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     } else if (food) {
@@ -115,12 +117,13 @@ export default function AddFood() {
     return (
       <View style={[pageStyles.screen, styles.listScreen]}>
         <TextField label={TextCopy.addFood.title} value={query} onChangeText={setQuery} placeholder={TextCopy.addFood.search} autoFocus />
+        {loaded ? null : <ScreenSkeleton variant="list" />}
         <FlatList
-          data={results}
+          data={loaded ? results : []}
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
-          ListEmptyComponent={<EmptyState message={TextCopy.addFood.noResults} />}
-          ListHeaderComponent={
+          ListEmptyComponent={loaded ? <EmptyState message={TextCopy.addFood.noResults} /> : undefined}
+          ListHeaderComponent={loaded ? (
             <PressableScale style={styles.createRow} onPress={() => router.push({ pathname: '/edit-food', params: { name: query.trim() } })}>
               <Ionicons name="add-circle-outline" size={24} color={colors.primary} />
               <View style={pageStyles.flex}>
@@ -130,7 +133,7 @@ export default function AddFood() {
                 <Text style={pageStyles.muted}>{TextCopy.addFood.createHint}</Text>
               </View>
             </PressableScale>
-          }
+          ) : undefined}
           renderItem={({ item }) => (
             <View>
               <PressableScale style={styles.foodRow} onPress={() => pickFood(item)}>

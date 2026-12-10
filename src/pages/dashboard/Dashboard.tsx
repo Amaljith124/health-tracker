@@ -6,12 +6,12 @@
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
 import EmptyState from '../../components/emptyState/EmptyState';
 import StatTile from '../../components/statTile/StatTile';
 import DayBarChart from '../../components/dayBarChart/DayBarChart';
 import WeightLineChart from '../../components/weightLineChart/WeightLineChart';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import {
   getDailyCaloriesRequest,
@@ -36,7 +36,6 @@ const fillDays = (from: string, to: string, rows: DayValue[]): DayValue[] =>
   });
 
 export default function Dashboard() {
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -45,11 +44,12 @@ export default function Dashboard() {
   const [workouts, setWorkouts] = useState<DayValue[]>([]);
   const [weights, setWeights] = useState<DayValue[]>([]);
   const [topFoods, setTopFoods] = useState<FoodCount[]>([]);
+  // false until the first load finishes: the screen shows a skeleton instead of a loader
+  const [loaded, setLoaded] = useState(false);
 
   const loadDashboard = () => {
     const to = todayKey();
     const from = addDays(to, -(dashboardDays - 1));
-    showLoader();
     Promise.all([
       getDailyCaloriesRequest(from, to),
       getDailyWorkoutMinutesRequest(from, to),
@@ -57,7 +57,7 @@ export default function Dashboard() {
       getTopFoodsRequest(from, to),
     ])
       .then((results) => {
-        hideLoader();
+        setLoaded(true);
         setCalories(fillDays(from, to, results[0]));
         setWorkouts(fillDays(from, to, results[1]));
         setWeights(results[2]);
@@ -65,7 +65,7 @@ export default function Dashboard() {
       })
       .catch((error) => {
         console.error('[Dashboard.loadDashboard] load failed', from, to, error);
-        hideLoader();
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -79,6 +79,8 @@ export default function Dashboard() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
+        {loaded ? (
+          <View>
         <Text style={pageStyles.muted}>{TextCopy.dashboard.lastDays}</Text>
         <View style={styles.tiles}>
           <StatTile icon="flame-outline" label={TextCopy.dashboard.avgCalories} value={avgCalories > 0 ? String(avgCalories) : '-'} />
@@ -112,6 +114,10 @@ export default function Dashboard() {
             <EmptyState message={TextCopy.dashboard.noData} />
           )}
         </Card>
+          </View>
+        ) : (
+          <ScreenSkeleton variant="cards" />
+        )}
       </ScrollView>
     </View>
   );

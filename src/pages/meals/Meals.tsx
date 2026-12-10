@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
 import AppButton from '../../components/appButton/AppButton';
 import DateSwitcher from '../../components/dateSwitcher/DateSwitcher';
@@ -15,7 +16,6 @@ import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import HeroCard from '../../components/heroCard/HeroCard';
 import Fab from '../../components/fab/Fab';
 import PressableScale from '../../components/pressableScale/PressableScale';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
@@ -29,7 +29,6 @@ import makeStyles from './mealsStyles';
 
 export default function Meals() {
   const params = useLocalSearchParams<{ date?: string }>();
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -37,17 +36,18 @@ export default function Meals() {
   const [date, setDate] = useState(params.date ? params.date : todayKey());
   const [meals, setMeals] = useState<Meal[]>([]);
   const [toDelete, setToDelete] = useState<MealEntry | null>(null);
+  // false until the first load finishes: the screen shows a skeleton instead of a loader
+  const [loaded, setLoaded] = useState(false);
 
   const loadMeals = () => {
-    showLoader();
     getMealsForDayRequest(date)
       .then((rows) => {
-        hideLoader();
+        setLoaded(true);
         setMeals(rows);
       })
       .catch((error) => {
         console.error('[Meals.loadMeals] get meals failed', date, error);
-        hideLoader();
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -88,8 +88,9 @@ export default function Meals() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
-        <DateSwitcher date={date} onChange={setDate} />
-        <HeroCard
+        {loaded ? null : <ScreenSkeleton variant="day" />}
+        {loaded ? <DateSwitcher date={date} onChange={setDate} /> : null}
+        {loaded ? <HeroCard
           label={TextCopy.meals.heroLabel}
           value={String(Math.round(total))}
           unit={TextCopy.common.kcal}
@@ -98,8 +99,8 @@ export default function Meals() {
             { label: TextCopy.meals.itemsStat, value: String(foodCount) },
             { label: TextCopy.meals.lastStat, value: lastMeal },
           ]}
-        />
-        {meals.length === 0 ? (
+        /> : null}
+        {loaded && meals.length === 0 ? (
           <Card>
             <EmptyState icon="restaurant-outline" message={TextCopy.meals.empty} />
           </Card>

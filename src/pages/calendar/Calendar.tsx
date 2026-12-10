@@ -6,6 +6,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { motion } from '../../styles/theme';
+import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
 import Card from '../../components/card/Card';
 import AppButton from '../../components/appButton/AppButton';
 import EmptyState from '../../components/emptyState/EmptyState';
@@ -30,6 +31,8 @@ export default function Calendar() {
   const [month, setMonth] = useState(today);
   const [selected, setSelected] = useState(today);
   const [summaries, setSummaries] = useState<Record<string, DaySummary>>({});
+  // false until the first load finishes: the screen shows a skeleton instead of a loader
+  const [loaded, setLoaded] = useState(false);
 
   const loadMonth = () => {
     const range = monthRange(month);
@@ -40,9 +43,11 @@ export default function Calendar() {
           byDate[row.date] = row;
         });
         setSummaries(byDate);
+        setLoaded(true);
       })
       .catch((error) => {
         console.error('[Calendar.loadMonth] get summaries failed', month, error);
+        setLoaded(true);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -62,6 +67,8 @@ export default function Calendar() {
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
+        {loaded ? (
+          <View>
         <Card>
           <View style={styles.monthRow}>
             <Pressable style={styles.arrow} onPress={() => changeMonth(-1)} hitSlop={10}>
@@ -145,6 +152,10 @@ export default function Calendar() {
             </View>
           </View>
         </Animated.View>
+          </View>
+        ) : (
+          <ScreenSkeleton variant="calendar" />
+        )}
       </ScrollView>
     </View>
   );

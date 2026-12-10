@@ -5,7 +5,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import TextField from '../../components/textField/TextField';
 import AppButton from '../../components/appButton/AppButton';
 import ChipGroup from '../../components/chipGroup/ChipGroup';
-import { useLoader } from '../../contexts/LoaderContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { addWorkoutRequest } from '../../datastore/Datastore';
 import { workoutTypes } from '../../constants/data';
@@ -19,7 +18,6 @@ import makePageStyles from '../../styles/pageStyles';
 
 export default function AddWorkout() {
   const params = useLocalSearchParams<{ date?: string }>();
-  const { showLoader, hideLoader } = useLoader();
   const notify = useNotification();
   const pageStyles = useThemedStyles(makePageStyles);
   const [type, setType] = useState(workoutTypes[0].value);
@@ -36,16 +34,13 @@ export default function AddWorkout() {
     } else if (name.length === 0) {
       notify({ type: 'ERROR', message: TextCopy.addWorkout.invalidName, title: TextCopy.common.errorTitle });
     } else {
-      showLoader();
       addWorkoutRequest({ date: date, name: name, durationMin: duration, notes: notes.trim() })
         .then((message) => {
-          hideLoader();
           notify({ type: 'SUCCESS', message: name + ', ' + duration + ' ' + TextCopy.common.min, title: message });
           router.back();
         })
         .catch((error) => {
           console.error('[AddWorkout.save] add workout failed', name, error);
-          hideLoader();
           notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
         });
     }
