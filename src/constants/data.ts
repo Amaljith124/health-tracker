@@ -46,12 +46,13 @@ export const unitLabels: Record<string, string> = {
   cup: 'cup',
 };
 
-// Reminders scheduled by default when the person first turns them on (24-hour times).
+// Daily reminders (24-hour times). Meals are not fixed, so food reminders are plain "log your meals"
+// nudges at times the person picks. The ids are kept from version 1 so saved times carry over.
 export const defaultReminders = [
-  { id: 'breakfast', title: 'Breakfast', body: 'Log what you had for breakfast', hour: 9, minute: 30, kind: 'food' },
-  { id: 'lunch', title: 'Lunch', body: 'Log your lunch', hour: 14, minute: 0, kind: 'food' },
-  { id: 'dinner', title: 'Dinner', body: 'Log your dinner', hour: 21, minute: 0, kind: 'food' },
-  { id: 'workout', title: 'Workout', body: 'Did you work out today? Log it', hour: 19, minute: 0, kind: 'workout' },
+  { id: 'breakfast', title: 'Meal reminder 1', body: 'Ate something? Log your meal', hour: 9, minute: 30, kind: 'food' },
+  { id: 'lunch', title: 'Meal reminder 2', body: 'Ate something? Log your meal', hour: 14, minute: 0, kind: 'food' },
+  { id: 'dinner', title: 'Meal reminder 3', body: 'Ate something? Log your meal', hour: 21, minute: 0, kind: 'food' },
+  { id: 'workout', title: 'Workout reminder', body: 'Did you work out today? Log it', hour: 19, minute: 0, kind: 'workout' },
 ];
 
 export const dashboardDays = 30;

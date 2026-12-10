@@ -52,7 +52,12 @@ export default function Settings() {
   const loadSettings = () => {
     getSettingsRequest()
       .then((settings) => {
-        const saved: Reminder[] = settings.reminders ? JSON.parse(settings.reminders) : defaultReminders;
+        // Saved reminders keep only their times; titles and texts always come from the current defaults.
+        const savedTimes: Reminder[] = settings.reminders ? JSON.parse(settings.reminders) : [];
+        const saved: Reminder[] = defaultReminders.map((reminder) => {
+          const old = savedTimes.find((item) => item.id === reminder.id);
+          return old ? { ...reminder, hour: old.hour, minute: old.minute } : reminder;
+        });
         setReminders(saved);
         setRemindersOn(settings.remindersEnabled === 'true');
         const texts: Record<string, string> = {};
