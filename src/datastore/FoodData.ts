@@ -42,8 +42,8 @@ export const searchFoods = (foods: Food[], query: string): Food[] => {
   }
 };
 
-// A stable id for a new food from its name ("Masala Oats" -> "my-masala-oats").
+// An id for a new food from its name plus a time stamp, so two foods never share one ("my-masala-oats-lx3k2").
 export const makeFoodId = (name: string): string =>
-  'my-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  'my-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '-' + Date.now().toString(36);
 
 export const foodSourceNote: string = foodFile.about;

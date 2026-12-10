@@ -20,11 +20,11 @@ import TextCopy from '../../constants/Text';
 import makePageStyles from '../../styles/pageStyles';
 
 export default function EditFood() {
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<{ id?: string; name?: string }>();
   const notify = useNotification();
   const pageStyles = useThemedStyles(makePageStyles);
   const id = params.id ? params.id : '';
-  const [name, setName] = useState('');
+  const [name, setName] = useState(params.name ? params.name : '');
   const [unit, setUnit] = useState('g');
   const [perText, setPerText] = useState('100');
   const [caloriesText, setCaloriesText] = useState('');

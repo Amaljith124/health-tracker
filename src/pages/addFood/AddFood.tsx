@@ -1,9 +1,10 @@
 // Add food page (opened from a meal): search the food list (bundled + the person's own foods), pick a
 // food, type the amount eaten and see the calories before saving. Calories = amount / per x calories
-// (utils/Calories.ts).
-import React, { useEffect, useState } from 'react';
+// (utils/Calories.ts). A food that is missing can be created from here; it is saved to the person's
+// food list and appears in this search from then on.
+import React, { useCallback, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { motion } from '../../styles/theme';
@@ -43,14 +44,17 @@ export default function AddFood() {
   const amount = parseAmount(amountText);
   const calories = food && amount > 0 ? calculateCalories(amount, food.per, food.calories) : 0;
 
-  useEffect(() => {
+  const loadFoods = () => {
     getFoodsRequest()
       .then((rows) => setFoods(rows))
       .catch((error) => {
-        console.error('[AddFood.load] get foods failed', error);
+        console.error('[AddFood.loadFoods] get foods failed', error);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
-  }, []);
+  };
+
+  // Reloads when coming back from creating a food, so the new food is in the list straight away.
+  useFocusEffect(useCallback(() => { loadFoods(); }, []));
 
   const pickFood = (picked: Food) => {
     setFood(picked);
@@ -116,6 +120,17 @@ export default function AddFood() {
           keyExtractor={(item) => item.id}
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={<EmptyState message={TextCopy.addFood.noResults} />}
+          ListHeaderComponent={
+            <PressableScale style={styles.createRow} onPress={() => router.push({ pathname: '/edit-food', params: { name: query.trim() } })}>
+              <Ionicons name="add-circle-outline" size={24} color={colors.primary} />
+              <View style={pageStyles.flex}>
+                <Text style={styles.createTitle}>
+                  {query.trim() ? TextCopy.addFood.createNamed + ' "' + query.trim() + '"' : TextCopy.addFood.createFood}
+                </Text>
+                <Text style={pageStyles.muted}>{TextCopy.addFood.createHint}</Text>
+              </View>
+            </PressableScale>
+          }
           renderItem={({ item }) => (
             <View>
               <PressableScale style={styles.foodRow} onPress={() => pickFood(item)}>
