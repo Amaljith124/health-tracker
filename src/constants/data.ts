@@ -78,9 +78,10 @@ export const backupFileName = 'health-tracker-backup.json';
 export const backupVersion = 3;
 export const reminderChannelId = 'reminders';
 
-// Rest timer between sets: starting length and the step of the −/+ buttons (seconds).
-export const restSeconds = 90;
-export const restStepSeconds = 15;
+// Rest timer between sets until the person changes it in Settings: on, these durations (seconds), 90 s first.
+export const defaultRestTimer = { enabled: true, presets: [30, 60, 90, 120, 180], defaultSeconds: 90 };
+// The longest rest that can be added (10 minutes).
+export const maxRestSeconds = 600;
 
 // Strength exercise type in the exercise editor: lifted with weights, or done with body weight.
 export const loadOptions = [

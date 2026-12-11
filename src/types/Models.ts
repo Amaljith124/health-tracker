@@ -109,6 +109,13 @@ export type WorkoutTemplate = {
   createdAt: string;
 };
 
+// The person's rest timer choices: on/off, the durations offered on the timer (seconds) and the one it starts with.
+export type RestTimerSettings = {
+  enabled: boolean;
+  presets: number[];
+  defaultSeconds: number;
+};
+
 export type NewWorkout = Omit<Workout, 'id' | 'createdAt'>;
 
 export type Profile = {

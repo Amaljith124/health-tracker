@@ -13,12 +13,12 @@ import EmptyState from '../../components/emptyState/EmptyState';
 import Card from '../../components/card/Card';
 import { useNotification } from '../../contexts/NotificationContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { addWorkoutRequest, deleteWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getTemplateRequest } from '../../datastore/Datastore';
+import { addWorkoutRequest, deleteWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getRestTimerRequest, getTemplateRequest } from '../../datastore/Datastore';
 import { refreshTodayWidget } from '../../device/HomeWidget';
-import { restSeconds } from '../../constants/data';
+import { defaultRestTimer } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
-import { Exercise, NewWorkout, WorkoutTemplate } from '../../types/Models';
+import { Exercise, NewWorkout, RestTimerSettings, WorkoutTemplate } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
 
 export default function RunTemplate() {
@@ -36,14 +36,17 @@ export default function RunTemplate() {
   const [savedEntries, setSavedEntries] = useState<Record<string, number>>({});
   // when the rest timer ends (ms since 1970), or null when no rest is running
   const [restEndAt, setRestEndAt] = useState<number | null>(null);
+  // the person's rest timer choices (Settings › Rest timer)
+  const [restTimer, setRestTimer] = useState<RestTimerSettings>(defaultRestTimer);
 
   useEffect(() => {
-    Promise.all([getTemplateRequest(id), getExercisesRequest(), getLatestWeightRequest()])
+    Promise.all([getTemplateRequest(id), getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest()])
       .then((results) => {
         setLoaded(true);
         setTemplate(results[0]);
         setExercises(results[1]);
         setBodyWeight(results[2]);
+        setRestTimer(results[3]);
       })
       .catch((error) => {
         console.error('[RunTemplate.load] load failed', id, error);
@@ -52,7 +55,13 @@ export default function RunTemplate() {
       });
   }, [id]);
 
-  const startRest = () => setRestEndAt(Date.now() + restSeconds * 1000);
+  const startRest = () => {
+    if (restTimer.enabled) {
+      setRestEndAt(Date.now() + restTimer.defaultSeconds * 1000);
+    } else {
+      // the person switched the rest timer off
+    }
+  };
 
   const save = (workout: NewWorkout) => {
     addWorkoutRequest(workout)
@@ -123,7 +132,7 @@ export default function RunTemplate() {
           <ScreenSkeleton variant="cards" />
         )}
       </ScrollView>
-      <RestTimer endAt={restEndAt} onChange={setRestEndAt} />
+      <RestTimer endAt={restEndAt} presets={restTimer.presets} onChange={setRestEndAt} />
     </View>
   );
 }

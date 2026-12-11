@@ -250,6 +250,13 @@ export default function Settings() {
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </PressableScale>
         </Card>
+        <Card title={TextCopy.restTimer.title} subtitle={TextCopy.restTimer.hint}>
+          <PressableScale style={styles.linkRow} onPress={() => router.push('/rest-timer')}>
+            <Ionicons name="timer-outline" size={20} color={colors.primary} />
+            <Text style={[pageStyles.body, pageStyles.flex]}>{TextCopy.restTimer.open}</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </PressableScale>
+        </Card>
         <Card title={TextCopy.settings.fileTitle}>
           <View style={pageStyles.row}>
             <View style={pageStyles.flex}>

@@ -52,6 +52,7 @@ function ThemedStack() {
         <Stack.Screen name="edit-exercise" options={{ title: TextCopy.editExercise.newTitle }} />
         <Stack.Screen name="edit-template" options={{ title: TextCopy.templates.newTitle }} />
         <Stack.Screen name="run-template" options={{ title: TextCopy.templates.title }} />
+        <Stack.Screen name="rest-timer" options={{ title: TextCopy.restTimer.title }} />
         <Stack.Screen name="+not-found" options={{ title: TextCopy.notFound.title }} />
       </Stack>
     </>

@@ -17,14 +17,14 @@ import RestTimer from '../../components/restTimer/RestTimer';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest } from '../../datastore/Datastore';
+import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getRestTimerRequest } from '../../datastore/Datastore';
 import { muscleGroups, searchExercises } from '../../datastore/ExerciseData';
 import MuscleFilter from '../../components/muscleFilter/MuscleFilter';
-import { restSeconds } from '../../constants/data';
+import { defaultRestTimer } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
-import { Exercise, NewWorkout } from '../../types/Models';
+import { Exercise, NewWorkout, RestTimerSettings } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './addWorkoutStyles';
 
@@ -44,14 +44,17 @@ export default function AddWorkout() {
   const [exercise, setExercise] = useState<Exercise | null>(null);
   // when the rest timer ends (ms since 1970), or null when no rest is running
   const [restEndAt, setRestEndAt] = useState<number | null>(null);
+  // the person's rest timer choices (Settings › Rest timer)
+  const [restTimer, setRestTimer] = useState<RestTimerSettings>(defaultRestTimer);
   const date = params.date ? params.date : todayKey();
 
   const loadExercises = () => {
-    Promise.all([getExercisesRequest(), getLatestWeightRequest()])
+    Promise.all([getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest()])
       .then((results) => {
         setLoaded(true);
         setExercises(results[0]);
         setBodyWeight(results[1]);
+        setRestTimer(results[2]);
         if (exercise) {
           // came back from editing the picked exercise: show its new values
           const updated = results[0].find((item) => item.id === exercise.id);
@@ -69,6 +72,14 @@ export default function AddWorkout() {
 
   // Reloads when coming back from creating or editing an exercise.
   useFocusEffect(useCallback(() => { loadExercises(); }, [exercise ? exercise.id : '']));
+
+  const startRest = () => {
+    if (restTimer.enabled) {
+      setRestEndAt(Date.now() + restTimer.defaultSeconds * 1000);
+    } else {
+      // the person switched the rest timer off
+    }
+  };
 
   const save = (workout: NewWorkout) => {
     addWorkoutRequest(workout)
@@ -95,12 +106,12 @@ export default function AddWorkout() {
               saveLabel={TextCopy.common.save}
               onEdit={() => router.push({ pathname: '/edit-exercise', params: { id: exercise.id } })}
               onSave={save}
-              onSetDone={() => setRestEndAt(Date.now() + restSeconds * 1000)}
+              onSetDone={startRest}
             />
             <AppButton title={TextCopy.common.cancel} variant="ghost" onPress={() => setExercise(null)} />
           </Animated.View>
         </ScrollView>
-        <RestTimer endAt={restEndAt} onChange={setRestEndAt} />
+        <RestTimer endAt={restEndAt} presets={restTimer.presets} onChange={setRestEndAt} />
       </View>
     );
   } else {

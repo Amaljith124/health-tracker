@@ -20,11 +20,12 @@ import {
   NewWorkout,
   Profile,
   WeightEntry,
+  RestTimerSettings,
   Workout,
   WorkoutTemplate,
   Exercise,
 } from '../types/Models';
-import { backupVersion, topFoodsCount } from '../constants/data';
+import { backupVersion, defaultRestTimer, topFoodsCount } from '../constants/data';
 import { mergeFoods } from './FoodData';
 import { mergeExercises } from './ExerciseData';
 
@@ -1129,6 +1130,38 @@ export const getFoodsRequest = (): Promise<Food[]> => {
       .catch(function (err) {
         console.error('[Datastore.getFoodsRequest] failed', err);
         reject(err);
+      });
+  });
+};
+
+// ---------- rest timer (one JSON value in settings) ----------
+
+export const getRestTimerRequest = (): Promise<RestTimerSettings> => {
+  return new Promise(function (resolve, reject) {
+    getSettingsRequest()
+      .then(function (settings) {
+        if (settings.restTimer) {
+          resolve(JSON.parse(settings.restTimer));
+        } else {
+          resolve(defaultRestTimer);
+        }
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getRestTimerRequest] failed', err);
+        reject({ message: 'Could not load the rest timer settings' });
+      });
+  });
+};
+
+export const saveRestTimerRequest = (restTimer: RestTimerSettings): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    saveSettingRequest('restTimer', JSON.stringify(restTimer))
+      .then(function () {
+        resolve('Rest timer saved');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveRestTimerRequest] failed', err);
+        reject({ message: 'Could not save the rest timer settings' });
       });
   });
 };

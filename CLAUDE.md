@@ -30,7 +30,7 @@ src/
 ├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
 │   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
 │   ├── (tabs)/          bottom tabs: index (Meals), workouts, calendar, dashboard (Insights), profile
-│   ├── edit-meal, add-food, add-workout, edit-exercise, edit-template, run-template, settings, foods, edit-food, +not-found
+│   ├── edit-meal, add-food, add-workout, edit-exercise, edit-template, run-template, settings, rest-timer, foods, edit-food, +not-found
 ├── config/Config.ts     Google client id, Drive URLs, database name
 ├── datastore/           ⇐ replaces Webservice.js for local data
 │   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
@@ -93,7 +93,9 @@ everything → `contexts, constants, utils, styles, types`.
   columns summarise it as count, total reps, heaviest), minutes optional (else 2 per set); cardio = minutes +
   optional distance. Exercise list = `exercises.json` + `custom_exercises`, same override/hidden rules as foods.
 - Logging form = `components/exerciseForm` (shared by add-workout and run-template; the page saves). "Add set" and
-  saving in a template start `RestTimer` (page owns `restEndAt`; `restSeconds` in data.ts).
+  saving in a template start `RestTimer` (page owns `restEndAt`) when it is on. The person's choices live in settings
+  `restTimer` (`{ enabled, presets, defaultSeconds }`, `getRestTimerRequest`, defaults in data.ts), edited on the
+  `rest-timer` page (Settings › Rest timer); the running timer offers the presets as restart chips.
 - Templates = `workout_templates` (name + ordered exercise ids JSON), part of the backup. In a running template a
   saved exercise can be undone (entry deleted, form keeps its values).
 - Exercise pickers use `MuscleFilter` chips + `searchExercises(list, query, muscle)`.
