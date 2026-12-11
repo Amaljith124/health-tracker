@@ -8,6 +8,21 @@ This file adapts the owner's React-site CLAUDE.md to React Native + Expo. **The 
 surgical changes, goal-driven execution, follow the existing structure. Read AGENTS.md for Expo
 commands (`npx expo install`, `npx tsc --noEmit`).
 
+## Skills (owner's standing instruction)
+
+Use the installed skills for craft, never for code style:
+- Expo: `expo-animation`, `expo-design-system`, `expo-native-ui`, `expo-ui`, `expo-router`.
+- Motion and polish: `reanimated-*`, `native-feel`, `ui-motion`, `ui-interactions`, `ui-surfaces`,
+  `ui-typography`, `skia`, `lists`; `frontend-design` for theme work.
+- Do NOT apply the clean-code skills (`error-handling`, `clean-review`, `refactor`, `functions`,
+  `type-safety` export rules, `project`/monorepo) where they conflict with this file.
+- Target is Android: ignore iPhone-only `mobile-app-design` skills.
+
+**This file and the owner's React CLAUDE.md always win over any skill**: no try/catch, every `if` has an
+`else`, nested `.then`/`.catch` with unique logs, constants in data/Text/Colors, contexts, one component
+per file. When a skill suggests otherwise (try/catch, chained promises, springs and staggers, inline
+strings or colours), follow this file.
+
 ## 1. Folder structure
 
 ```
