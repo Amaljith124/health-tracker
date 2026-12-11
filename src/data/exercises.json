@@ -1,6 +1,6 @@
 {
- "about": "MET values are typical figures from the Compendium of Physical Activities (Ainsworth et al.). Calories burned = MET x body weight (kg) x hours; an estimate only.",
- "version": 2,
+ "about": "Exercises with muscle groups and MET values. MET values are typical figures from the Compendium of Physical Activities (Ainsworth et al.). Calories burned = MET x body weight (kg) x hours; an estimate only.",
+ "version": 4,
  "muscleGroups": [
   "chest",
   "back",
@@ -13,6 +13,7 @@
   "quads",
   "hamstrings",
   "calves",
+  "adductors",
   "full body",
   "cardio"
  ],
@@ -28,7 +29,11 @@
     "core"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "back squat",
+    "barbell squat"
+   ]
   },
   {
    "id": "front-squat",
@@ -40,7 +45,8 @@
     "core"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "goblet-squat",
@@ -51,7 +57,10 @@
     "glutes"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "dumbbell squat"
+   ]
   },
   {
    "id": "lunges",
@@ -63,7 +72,11 @@
     "hamstrings"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "walking lunge",
+    "lunge"
+   ]
   },
   {
    "id": "bulgarian-split-squat",
@@ -74,7 +87,11 @@
     "glutes"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "split squat",
+    "bss"
+   ]
   },
   {
    "id": "leg-press",
@@ -85,7 +102,10 @@
     "glutes"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "leg press machine"
+   ]
   },
   {
    "id": "leg-extension",
@@ -95,7 +115,11 @@
     "quads"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "quad extension",
+    "leg extension machine"
+   ]
   },
   {
    "id": "leg-curl",
@@ -105,7 +129,11 @@
     "hamstrings"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "hamstring curl",
+    "lying leg curl"
+   ]
   },
   {
    "id": "romanian-deadlift",
@@ -117,7 +145,11 @@
     "back"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "rdl",
+    "stiff leg deadlift"
+   ]
   },
   {
    "id": "deadlift",
@@ -130,7 +162,11 @@
     "forearms"
    ],
    "met": 6.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "conventional deadlift",
+    "dl"
+   ]
   },
   {
    "id": "hip-thrust",
@@ -141,7 +177,10 @@
     "hamstrings"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "barbell hip thrust"
+   ]
   },
   {
    "id": "glute-bridge",
@@ -152,7 +191,10 @@
     "hamstrings"
    ],
    "met": 3.5,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "bridge"
+   ]
   },
   {
    "id": "calf-raise",
@@ -162,7 +204,11 @@
     "calves"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "standing calf raise",
+    "calves"
+   ]
   },
   {
    "id": "bench-press",
@@ -174,7 +220,12 @@
     "shoulders"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "flat bench",
+    "barbell bench",
+    "chest press barbell"
+   ]
   },
   {
    "id": "incline-bench-press",
@@ -186,7 +237,10 @@
     "triceps"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "incline press"
+   ]
   },
   {
    "id": "dumbbell-press",
@@ -198,7 +252,11 @@
     "shoulders"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "dumbbell bench press",
+    "db press"
+   ]
   },
   {
    "id": "chest-fly",
@@ -208,7 +266,12 @@
     "chest"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "dumbbell fly",
+    "flyes",
+    "flys"
+   ]
   },
   {
    "id": "push-ups",
@@ -221,7 +284,11 @@
     "core"
    ],
    "met": 3.8,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "pushups",
+    "press ups"
+   ]
   },
   {
    "id": "dips",
@@ -233,7 +300,11 @@
     "shoulders"
    ],
    "met": 5.0,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "parallel bar dips",
+    "chest dips"
+   ]
   },
   {
    "id": "overhead-press",
@@ -244,7 +315,12 @@
     "triceps"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "ohp",
+    "military press",
+    "shoulder press barbell"
+   ]
   },
   {
    "id": "lateral-raise",
@@ -254,7 +330,12 @@
     "shoulders"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "side raise",
+    "side lateral raise",
+    "lat raise"
+   ]
   },
   {
    "id": "rear-delt-fly",
@@ -265,7 +346,11 @@
     "back"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "reverse fly",
+    "rear fly"
+   ]
   },
   {
    "id": "shrugs",
@@ -275,7 +360,11 @@
     "back"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "traps",
+    "barbell shrug"
+   ]
   },
   {
    "id": "pull-ups",
@@ -287,7 +376,10 @@
     "forearms"
    ],
    "met": 5.0,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "pullups"
+   ]
   },
   {
    "id": "chin-ups",
@@ -298,7 +390,10 @@
     "biceps"
    ],
    "met": 5.0,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "chinups"
+   ]
   },
   {
    "id": "lat-pulldown",
@@ -309,7 +404,11 @@
     "biceps"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "pulldown",
+    "lat pull down"
+   ]
   },
   {
    "id": "barbell-row",
@@ -320,7 +419,11 @@
     "biceps"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "bent over row",
+    "bb row"
+   ]
   },
   {
    "id": "dumbbell-row",
@@ -331,7 +434,11 @@
     "biceps"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "one arm row",
+    "db row"
+   ]
   },
   {
    "id": "seated-cable-row",
@@ -342,7 +449,12 @@
     "biceps"
    ],
    "met": 4.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "cable row",
+    "seated row",
+    "low row"
+   ]
   },
   {
    "id": "face-pull",
@@ -353,7 +465,10 @@
     "back"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "rope face pull"
+   ]
   },
   {
    "id": "bicep-curl",
@@ -364,7 +479,12 @@
     "forearms"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "biceps curl",
+    "curls",
+    "dumbbell curl"
+   ]
   },
   {
    "id": "hammer-curl",
@@ -375,7 +495,8 @@
     "forearms"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "tricep-pushdown",
@@ -385,7 +506,12 @@
     "triceps"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "triceps pushdown",
+    "pushdown",
+    "cable pushdown"
+   ]
   },
   {
    "id": "skull-crushers",
@@ -395,7 +521,11 @@
     "triceps"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "lying tricep extension",
+    "ez bar extension"
+   ]
   },
   {
    "id": "overhead-tricep-extension",
@@ -405,7 +535,11 @@
     "triceps"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "french press",
+    "tricep extension"
+   ]
   },
   {
    "id": "wrist-curl",
@@ -415,7 +549,10 @@
     "forearms"
    ],
    "met": 3.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "forearm curl"
+   ]
   },
   {
    "id": "plank",
@@ -426,7 +563,10 @@
     "shoulders"
    ],
    "met": 3.8,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "front plank"
+   ]
   },
   {
    "id": "crunches",
@@ -436,7 +576,11 @@
     "core"
    ],
    "met": 3.8,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "crunch",
+    "sit ups"
+   ]
   },
   {
    "id": "leg-raises",
@@ -446,7 +590,10 @@
     "core"
    ],
    "met": 3.8,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": [
+    "lying leg raise"
+   ]
   },
   {
    "id": "russian-twist",
@@ -456,7 +603,8 @@
     "core"
    ],
    "met": 3.8,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": []
   },
   {
    "id": "mountain-climbers",
@@ -468,7 +616,8 @@
     "cardio"
    ],
    "met": 8.0,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": []
   },
   {
    "id": "burpees",
@@ -479,7 +628,8 @@
     "cardio"
    ],
    "met": 8.0,
-   "bodyweight": true
+   "bodyweight": true,
+   "aliases": []
   },
   {
    "id": "kettlebell-swing",
@@ -492,7 +642,10 @@
     "cardio"
    ],
    "met": 9.8,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "kb swing"
+   ]
   },
   {
    "id": "clean-and-press",
@@ -502,7 +655,10 @@
     "full body"
    ],
    "met": 6.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "power clean"
+   ]
   },
   {
    "id": "farmer-carry",
@@ -514,7 +670,10 @@
     "core"
    ],
    "met": 6.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "farmers walk"
+   ]
   },
   {
    "id": "walking",
@@ -525,7 +684,10 @@
     "calves"
    ],
    "met": 3.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "walk"
+   ]
   },
   {
    "id": "brisk-walking",
@@ -536,7 +698,10 @@
     "calves"
    ],
    "met": 4.3,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "power walk"
+   ]
   },
   {
    "id": "jogging",
@@ -548,7 +713,10 @@
     "calves"
    ],
    "met": 7.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "jog"
+   ]
   },
   {
    "id": "running",
@@ -561,7 +729,11 @@
     "calves"
    ],
    "met": 9.8,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "run",
+    "treadmill run"
+   ]
   },
   {
    "id": "sprints",
@@ -574,7 +746,10 @@
     "glutes"
    ],
    "met": 12.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "sprint"
+   ]
   },
   {
    "id": "treadmill-incline-walk",
@@ -586,7 +761,11 @@
     "calves"
    ],
    "met": 6.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "incline walk",
+    "12 3 30"
+   ]
   },
   {
    "id": "cycling",
@@ -597,7 +776,11 @@
     "quads"
    ],
    "met": 7.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "bike",
+    "bicycle"
+   ]
   },
   {
    "id": "stationary-bike",
@@ -608,7 +791,12 @@
     "quads"
    ],
    "met": 6.8,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "exercise bike",
+    "spin bike",
+    "spinning"
+   ]
   },
   {
    "id": "swimming",
@@ -619,7 +807,10 @@
     "full body"
    ],
    "met": 7.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "swim"
+   ]
   },
   {
    "id": "jump-rope",
@@ -630,7 +821,11 @@
     "calves"
    ],
    "met": 11.8,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "skipping",
+    "skipping rope"
+   ]
   },
   {
    "id": "rowing-machine",
@@ -642,7 +837,11 @@
     "quads"
    ],
    "met": 7.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "rower",
+    "erg"
+   ]
   },
   {
    "id": "elliptical",
@@ -654,7 +853,10 @@
     "glutes"
    ],
    "met": 5.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "cross trainer"
+   ]
   },
   {
    "id": "stair-climber",
@@ -666,7 +868,12 @@
     "quads"
    ],
    "met": 9.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "stairmaster",
+    "stair master",
+    "stepmill"
+   ]
   },
   {
    "id": "hiking",
@@ -678,7 +885,10 @@
     "glutes"
    ],
    "met": 6.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "trek"
+   ]
   },
   {
    "id": "hiit",
@@ -689,7 +899,10 @@
     "full body"
    ],
    "met": 8.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "interval training"
+   ]
   },
   {
    "id": "dancing-zumba",
@@ -699,7 +912,11 @@
     "cardio"
    ],
    "met": 5.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "zumba",
+    "dance"
+   ]
   },
   {
    "id": "football",
@@ -711,7 +928,10 @@
     "hamstrings"
    ],
    "met": 7.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "soccer"
+   ]
   },
   {
    "id": "cricket",
@@ -721,7 +941,8 @@
     "cardio"
    ],
    "met": 4.8,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "badminton",
@@ -732,7 +953,8 @@
     "shoulders"
    ],
    "met": 5.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "basketball",
@@ -744,7 +966,8 @@
     "calves"
    ],
    "met": 6.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "tennis",
@@ -755,7 +978,8 @@
     "shoulders"
    ],
    "met": 7.3,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "yoga",
@@ -766,7 +990,8 @@
     "full body"
    ],
    "met": 2.5,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
   },
   {
    "id": "stretching",
@@ -776,7 +1001,10 @@
     "full body"
    ],
    "met": 2.3,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": [
+    "mobility"
+   ]
   },
   {
    "id": "pilates",
@@ -786,7 +1014,4139 @@
     "core"
    ],
    "met": 3.0,
-   "bodyweight": false
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "pec-deck",
+   "name": "Pec deck",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "pec dec",
+    "pec fly machine",
+    "butterfly",
+    "butterfly machine",
+    "machine fly"
+   ]
+  },
+  {
+   "id": "machine-chest-press",
+   "name": "Machine chest press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "chest press",
+    "seated chest press"
+   ]
+  },
+  {
+   "id": "incline-machine-press",
+   "name": "Incline machine press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "incline chest press machine"
+   ]
+  },
+  {
+   "id": "decline-bench-press",
+   "name": "Decline bench press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "decline press"
+   ]
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name": "Incline dumbbell press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "incline db press"
+   ]
+  },
+  {
+   "id": "incline-dumbbell-fly",
+   "name": "Incline dumbbell fly",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "incline fly"
+   ]
+  },
+  {
+   "id": "cable-crossover",
+   "name": "Cable crossover",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable fly",
+    "cable flyes",
+    "crossover"
+   ]
+  },
+  {
+   "id": "low-to-high-cable-fly",
+   "name": "Low to high cable fly",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "upward cable fly"
+   ]
+  },
+  {
+   "id": "smith-machine-bench-press",
+   "name": "Smith machine bench press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "smith bench"
+   ]
+  },
+  {
+   "id": "smith-machine-incline-press",
+   "name": "Smith machine incline press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "smith incline"
+   ]
+  },
+  {
+   "id": "dumbbell-pullover",
+   "name": "Dumbbell pullover",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "pullover"
+   ]
+  },
+  {
+   "id": "incline-push-ups",
+   "name": "Incline push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "incline pushups"
+   ]
+  },
+  {
+   "id": "decline-push-ups",
+   "name": "Decline push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "decline pushups",
+    "feet elevated push ups"
+   ]
+  },
+  {
+   "id": "diamond-push-ups",
+   "name": "Diamond push-ups",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "close grip push ups",
+    "triangle push ups"
+   ]
+  },
+  {
+   "id": "wide-push-ups",
+   "name": "Wide push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "wide grip push ups"
+   ]
+  },
+  {
+   "id": "knee-push-ups",
+   "name": "Knee push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "kneeling push ups"
+   ]
+  },
+  {
+   "id": "chest-dips-machine",
+   "name": "Chest dips machine",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "assisted dip",
+    "dip machine"
+   ]
+  },
+  {
+   "id": "floor-press",
+   "name": "Floor press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "landmine-press",
+   "name": "Landmine press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "assisted-pull-up-machine",
+   "name": "Assisted pull-up machine",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "assisted pull up",
+    "gravitron"
+   ]
+  },
+  {
+   "id": "close-grip-lat-pulldown",
+   "name": "Close grip lat pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "v bar pulldown",
+    "close grip pulldown"
+   ]
+  },
+  {
+   "id": "reverse-grip-lat-pulldown",
+   "name": "Reverse grip lat pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "underhand pulldown"
+   ]
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "name": "Straight arm pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "straight arm pushdown",
+    "lat pushdown"
+   ]
+  },
+  {
+   "id": "machine-row",
+   "name": "Machine row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "seated row machine",
+    "hammer strength row",
+    "chest supported row machine"
+   ]
+  },
+  {
+   "id": "t-bar-row",
+   "name": "T-bar row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "t bar row",
+    "landmine row"
+   ]
+  },
+  {
+   "id": "chest-supported-dumbbell-row",
+   "name": "Chest supported dumbbell row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "incline dumbbell row",
+    "seal row"
+   ]
+  },
+  {
+   "id": "pendlay-row",
+   "name": "Pendlay row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "single-arm-cable-row",
+   "name": "Single arm cable row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "one arm cable row"
+   ]
+  },
+  {
+   "id": "rack-pull",
+   "name": "Rack pull",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes",
+    "forearms"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": [
+    "block pull"
+   ]
+  },
+  {
+   "id": "back-extension",
+   "name": "Back extension",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "hyperextension",
+    "roman chair",
+    "45 degree back extension"
+   ]
+  },
+  {
+   "id": "good-morning",
+   "name": "Good morning",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "back",
+    "glutes"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "good mornings"
+   ]
+  },
+  {
+   "id": "inverted-row",
+   "name": "Inverted row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "australian pull up",
+    "body row"
+   ]
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "back raise"
+   ]
+  },
+  {
+   "id": "dumbbell-shrugs",
+   "name": "Dumbbell shrugs",
+   "kind": "strength",
+   "muscles": [
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "db shrug"
+   ]
+  },
+  {
+   "id": "cable-shrugs",
+   "name": "Cable shrugs",
+   "kind": "strength",
+   "muscles": [
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "muscle-up",
+   "name": "Muscle-up",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "chest",
+    "triceps",
+    "biceps"
+   ],
+   "met": 6.0,
+   "bodyweight": true,
+   "aliases": [
+    "muscle up"
+   ]
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "name": "Dumbbell shoulder press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "db shoulder press",
+    "seated dumbbell press"
+   ]
+  },
+  {
+   "id": "machine-shoulder-press",
+   "name": "Machine shoulder press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "shoulder press machine",
+    "seated shoulder press"
+   ]
+  },
+  {
+   "id": "arnold-press",
+   "name": "Arnold press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "smith-machine-shoulder-press",
+   "name": "Smith machine shoulder press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "smith overhead press"
+   ]
+  },
+  {
+   "id": "cable-lateral-raise",
+   "name": "Cable lateral raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable side raise"
+   ]
+  },
+  {
+   "id": "machine-lateral-raise",
+   "name": "Machine lateral raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "lateral raise machine"
+   ]
+  },
+  {
+   "id": "front-raise",
+   "name": "Front raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "dumbbell front raise",
+    "plate front raise"
+   ]
+  },
+  {
+   "id": "reverse-pec-deck",
+   "name": "Reverse pec deck",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "reverse pec dec",
+    "rear delt machine",
+    "reverse butterfly"
+   ]
+  },
+  {
+   "id": "cable-rear-delt-fly",
+   "name": "Cable rear delt fly",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable reverse fly"
+   ]
+  },
+  {
+   "id": "upright-row",
+   "name": "Upright row",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "barbell upright row",
+    "cable upright row"
+   ]
+  },
+  {
+   "id": "pike-push-ups",
+   "name": "Pike push-ups",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "pike pushups"
+   ]
+  },
+  {
+   "id": "handstand-push-ups",
+   "name": "Handstand push-ups",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": [
+    "hspu"
+   ]
+  },
+  {
+   "id": "barbell-curl",
+   "name": "Barbell curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "bb curl",
+    "straight bar curl"
+   ]
+  },
+  {
+   "id": "ez-bar-curl",
+   "name": "EZ bar curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "ez curl"
+   ]
+  },
+  {
+   "id": "preacher-curl",
+   "name": "Preacher curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "scott curl",
+    "preacher curl machine"
+   ]
+  },
+  {
+   "id": "cable-curl",
+   "name": "Cable curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable bicep curl"
+   ]
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name": "Incline dumbbell curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "incline curl"
+   ]
+  },
+  {
+   "id": "concentration-curl",
+   "name": "Concentration curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "machine-bicep-curl",
+   "name": "Machine bicep curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "bicep curl machine",
+    "arm curl machine"
+   ]
+  },
+  {
+   "id": "spider-curl",
+   "name": "Spider curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "rope-hammer-curl",
+   "name": "Rope hammer curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable hammer curl"
+   ]
+  },
+  {
+   "id": "reverse-curl",
+   "name": "Reverse curl",
+   "kind": "strength",
+   "muscles": [
+    "forearms",
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "reverse grip curl"
+   ]
+  },
+  {
+   "id": "rope-pushdown",
+   "name": "Rope tricep pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "rope tricep pushdown"
+   ]
+  },
+  {
+   "id": "overhead-cable-tricep-extension",
+   "name": "Overhead cable tricep extension",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "overhead rope extension"
+   ]
+  },
+  {
+   "id": "tricep-kickback",
+   "name": "Tricep kickback",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "kickbacks",
+    "dumbbell kickback"
+   ]
+  },
+  {
+   "id": "close-grip-bench-press",
+   "name": "Close grip bench press",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "cgbp"
+   ]
+  },
+  {
+   "id": "machine-tricep-extension",
+   "name": "Machine tricep extension",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "tricep machine",
+    "seated dip machine"
+   ]
+  },
+  {
+   "id": "bench-dips",
+   "name": "Bench dips",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "tricep dips",
+    "chair dips"
+   ]
+  },
+  {
+   "id": "reverse-wrist-curl",
+   "name": "Reverse wrist curl",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "dead-hang",
+   "name": "Dead hang",
+   "kind": "strength",
+   "muscles": [
+    "forearms",
+    "back"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "bar hang",
+    "hang"
+   ]
+  },
+  {
+   "id": "hack-squat",
+   "name": "Hack squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "hack squat machine"
+   ]
+  },
+  {
+   "id": "smith-machine-squat",
+   "name": "Smith machine squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "smith squat"
+   ]
+  },
+  {
+   "id": "pendulum-squat",
+   "name": "Pendulum squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "belt-squat",
+   "name": "Belt squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "sumo-squat",
+   "name": "Sumo squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "adductors"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "plie squat"
+   ]
+  },
+  {
+   "id": "bodyweight-squat",
+   "name": "Bodyweight squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "air squat",
+    "squats no weight"
+   ]
+  },
+  {
+   "id": "jump-squat",
+   "name": "Jump squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "calves",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": [
+    "squat jump"
+   ]
+  },
+  {
+   "id": "pistol-squat",
+   "name": "Pistol squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": [
+    "single leg squat"
+   ]
+  },
+  {
+   "id": "wall-sit",
+   "name": "Wall sit",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "wall squat"
+   ]
+  },
+  {
+   "id": "reverse-lunge",
+   "name": "Reverse lunge",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "back lunge"
+   ]
+  },
+  {
+   "id": "walking-lunges",
+   "name": "Walking lunges",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "walking lunge"
+   ]
+  },
+  {
+   "id": "step-ups",
+   "name": "Step-ups",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "step up",
+    "box step up"
+   ]
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Seated leg curl",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "seated hamstring curl"
+   ]
+  },
+  {
+   "id": "lying-leg-curl",
+   "name": "Lying leg curl",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "prone leg curl"
+   ]
+  },
+  {
+   "id": "nordic-hamstring-curl",
+   "name": "Nordic hamstring curl",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "nordic curl",
+    "nordics"
+   ]
+  },
+  {
+   "id": "sumo-deadlift",
+   "name": "Sumo deadlift",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "quads",
+    "adductors",
+    "back"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "sumo dl"
+   ]
+  },
+  {
+   "id": "trap-bar-deadlift",
+   "name": "Trap bar deadlift",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "back"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "hex bar deadlift"
+   ]
+  },
+  {
+   "id": "single-leg-romanian-deadlift",
+   "name": "Single leg Romanian deadlift",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "single leg rdl"
+   ]
+  },
+  {
+   "id": "hip-abductor-machine",
+   "name": "Hip abductor machine",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "abductor",
+    "hip abduction",
+    "outer thigh machine"
+   ]
+  },
+  {
+   "id": "hip-adductor-machine",
+   "name": "Hip adductor machine",
+   "kind": "strength",
+   "muscles": [
+    "adductors"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "adductor",
+    "hip adduction",
+    "inner thigh machine"
+   ]
+  },
+  {
+   "id": "cable-kickback",
+   "name": "Cable kickback",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "glute kickback",
+    "cable glute kickback"
+   ]
+  },
+  {
+   "id": "glute-kickback-machine",
+   "name": "Glute kickback machine",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "glute machine"
+   ]
+  },
+  {
+   "id": "smith-machine-hip-thrust",
+   "name": "Smith machine hip thrust",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "hip-thrust-machine",
+   "name": "Hip thrust machine",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "glute drive"
+   ]
+  },
+  {
+   "id": "seated-calf-raise",
+   "name": "Seated calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "seated calf machine"
+   ]
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "name": "Leg press calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "calf press"
+   ]
+  },
+  {
+   "id": "smith-machine-calf-raise",
+   "name": "Smith machine calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "donkey-calf-raise",
+   "name": "Donkey calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "copenhagen-plank",
+   "name": "Copenhagen plank",
+   "kind": "strength",
+   "muscles": [
+    "adductors",
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "adductor plank"
+   ]
+  },
+  {
+   "id": "box-jumps",
+   "name": "Box jumps",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "calves",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": [
+    "box jump"
+   ]
+  },
+  {
+   "id": "side-plank",
+   "name": "Side plank",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "hanging-leg-raise",
+   "name": "Hanging leg raise",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "forearms"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "hanging knee raise"
+   ]
+  },
+  {
+   "id": "captain-s-chair-leg-raise",
+   "name": "Captain's chair leg raise",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "captains chair",
+    "vertical knee raise"
+   ]
+  },
+  {
+   "id": "cable-crunch",
+   "name": "Cable crunch",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "kneeling cable crunch",
+    "rope crunch"
+   ]
+  },
+  {
+   "id": "ab-crunch-machine",
+   "name": "Ab crunch machine",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "ab machine",
+    "crunch machine"
+   ]
+  },
+  {
+   "id": "ab-wheel-rollout",
+   "name": "Ab wheel rollout",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "ab roller",
+    "ab wheel"
+   ]
+  },
+  {
+   "id": "bicycle-crunches",
+   "name": "Bicycle crunches",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "bicycle crunch"
+   ]
+  },
+  {
+   "id": "sit-ups",
+   "name": "Sit-ups",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "situps"
+   ]
+  },
+  {
+   "id": "decline-sit-ups",
+   "name": "Decline sit-ups",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "decline crunch"
+   ]
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead bug",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "hollow-hold",
+   "name": "Hollow hold",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "hollow body"
+   ]
+  },
+  {
+   "id": "flutter-kicks",
+   "name": "Flutter kicks",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "pallof-press",
+   "name": "Pallof press",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "anti rotation press"
+   ]
+  },
+  {
+   "id": "woodchopper",
+   "name": "Woodchopper",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "cable woodchop",
+    "wood chop"
+   ]
+  },
+  {
+   "id": "oblique-side-bend",
+   "name": "Oblique side bend",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "side bend",
+    "dumbbell side bend"
+   ]
+  },
+  {
+   "id": "v-ups",
+   "name": "V-ups",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "v up",
+    "jackknife"
+   ]
+  },
+  {
+   "id": "thrusters",
+   "name": "Thrusters",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "shoulders",
+    "full body"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "thruster"
+   ]
+  },
+  {
+   "id": "power-clean",
+   "name": "Power clean",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "hang clean"
+   ]
+  },
+  {
+   "id": "snatch",
+   "name": "Snatch",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "dumbbell snatch"
+   ]
+  },
+  {
+   "id": "turkish-get-up",
+   "name": "Turkish get-up",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "core",
+    "shoulders"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "tgu"
+   ]
+  },
+  {
+   "id": "wall-balls",
+   "name": "Wall balls",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "shoulders",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "wall ball"
+   ]
+  },
+  {
+   "id": "sled-push",
+   "name": "Sled push",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "calves",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "prowler push"
+   ]
+  },
+  {
+   "id": "battle-ropes",
+   "name": "Battle ropes",
+   "kind": "cardio",
+   "muscles": [
+    "shoulders",
+    "core",
+    "cardio"
+   ],
+   "met": 10.0,
+   "bodyweight": false,
+   "aliases": [
+    "battle rope"
+   ]
+  },
+  {
+   "id": "medicine-ball-slams",
+   "name": "Medicine ball slams",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "ball slams",
+    "slam ball"
+   ]
+  },
+  {
+   "id": "jumping-jacks",
+   "name": "Jumping jacks",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "calves"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "star jumps"
+   ]
+  },
+  {
+   "id": "high-knees",
+   "name": "High knees",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "bear-crawl",
+   "name": "Bear crawl",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "core"
+   ],
+   "met": 6.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "treadmill-running",
+   "name": "Treadmill running",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "hamstrings",
+    "calves"
+   ],
+   "met": 9.0,
+   "bodyweight": false,
+   "aliases": [
+    "treadmill"
+   ]
+  },
+  {
+   "id": "spin-class",
+   "name": "Spin class",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 8.5,
+   "bodyweight": false,
+   "aliases": [
+    "spinning class",
+    "indoor cycling"
+   ]
+  },
+  {
+   "id": "air-bike",
+   "name": "Air bike",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 10.0,
+   "bodyweight": false,
+   "aliases": [
+    "assault bike",
+    "echo bike",
+    "fan bike"
+   ]
+  },
+  {
+   "id": "recumbent-bike",
+   "name": "Recumbent bike",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "ski-erg",
+   "name": "Ski erg",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "back",
+    "shoulders"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "skierg"
+   ]
+  },
+  {
+   "id": "arc-trainer",
+   "name": "Arc trainer",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "glutes"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "stairs-climbing",
+   "name": "Stairs climbing",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "glutes",
+    "quads"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "stairs",
+    "climbing stairs"
+   ]
+  },
+  {
+   "id": "boxing",
+   "name": "Boxing",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders"
+   ],
+   "met": 7.8,
+   "bodyweight": false,
+   "aliases": [
+    "boxing bag",
+    "punching bag",
+    "kickboxing"
+   ]
+  },
+  {
+   "id": "martial-arts",
+   "name": "Martial arts",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 10.0,
+   "bodyweight": false,
+   "aliases": [
+    "karate",
+    "taekwondo",
+    "mma",
+    "judo"
+   ]
+  },
+  {
+   "id": "rock-climbing",
+   "name": "Rock climbing",
+   "kind": "cardio",
+   "muscles": [
+    "back",
+    "forearms",
+    "cardio"
+   ],
+   "met": 7.5,
+   "bodyweight": false,
+   "aliases": [
+    "bouldering",
+    "climbing"
+   ]
+  },
+  {
+   "id": "volleyball",
+   "name": "Volleyball",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "table-tennis",
+   "name": "Table tennis",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "ping pong"
+   ]
+  },
+  {
+   "id": "squash",
+   "name": "Squash",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 7.3,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "kabaddi",
+   "name": "Kabaddi",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "skating",
+   "name": "Skating",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "glutes"
+   ],
+   "met": 7.0,
+   "bodyweight": false,
+   "aliases": [
+    "roller skating",
+    "inline skating"
+   ]
+  },
+  {
+   "id": "walking-treadmill",
+   "name": "Walking (treadmill)",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "calves"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "treadmill walk"
+   ]
+  },
+  {
+   "id": "rucking",
+   "name": "Rucking",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "back",
+    "quads"
+   ],
+   "met": 6.5,
+   "bodyweight": false,
+   "aliases": [
+    "weighted walk",
+    "backpack walk"
+   ]
+  },
+  {
+   "id": "foam-rolling",
+   "name": "Foam rolling",
+   "kind": "other",
+   "muscles": [
+    "full body"
+   ],
+   "met": 2.0,
+   "bodyweight": false,
+   "aliases": [
+    "foam roller"
+   ]
+  },
+  {
+   "id": "surya-namaskar",
+   "name": "Surya namaskar",
+   "kind": "other",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 3.8,
+   "bodyweight": false,
+   "aliases": [
+    "sun salutation",
+    "suryanamaskar"
+   ]
+  },
+  {
+   "id": "tai-chi",
+   "name": "Tai chi",
+   "kind": "other",
+   "muscles": [
+    "full body"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "meditation-walk",
+   "name": "Meditation walk",
+   "kind": "other",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 2.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "straight-bar-pushdown",
+   "name": "Straight bar pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "bar pushdown",
+    "tricep bar pushdown"
+   ]
+  },
+  {
+   "id": "v-bar-pushdown",
+   "name": "V-bar pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "v bar tricep pushdown"
+   ]
+  },
+  {
+   "id": "single-arm-cable-pushdown",
+   "name": "Single arm cable pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "one arm pushdown"
+   ]
+  },
+  {
+   "id": "reverse-grip-pushdown",
+   "name": "Reverse grip pushdown",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "underhand pushdown"
+   ]
+  },
+  {
+   "id": "single-arm-overhead-dumbbell-extension",
+   "name": "Single arm overhead dumbbell extension",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "one arm overhead extension"
+   ]
+  },
+  {
+   "id": "seated-ez-bar-overhead-extension",
+   "name": "Seated EZ bar overhead extension",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "ez bar french press"
+   ]
+  },
+  {
+   "id": "dumbbell-skull-crusher",
+   "name": "Dumbbell skull crusher",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "db skull crusher"
+   ]
+  },
+  {
+   "id": "cable-tricep-kickback",
+   "name": "Cable tricep kickback",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "cable kickback triceps"
+   ]
+  },
+  {
+   "id": "jm-press",
+   "name": "JM press",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "tate-press",
+   "name": "Tate press",
+   "kind": "strength",
+   "muscles": [
+    "triceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "ring-dips",
+   "name": "Ring dips",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "met": 5.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "weighted-dips",
+   "name": "Weighted dips",
+   "kind": "strength",
+   "muscles": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "alternating-dumbbell-curl",
+   "name": "Alternating dumbbell curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "alternate curl"
+   ]
+  },
+  {
+   "id": "seated-dumbbell-curl",
+   "name": "Seated dumbbell curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "cross-body-hammer-curl",
+   "name": "Cross body hammer curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "crossbody curl"
+   ]
+  },
+  {
+   "id": "zottman-curl",
+   "name": "Zottman curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "drag-curl",
+   "name": "Drag curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "bayesian-cable-curl",
+   "name": "Bayesian cable curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "behind the body cable curl"
+   ]
+  },
+  {
+   "id": "high-cable-curl",
+   "name": "High cable curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "overhead cable curl"
+   ]
+  },
+  {
+   "id": "single-arm-preacher-curl",
+   "name": "Single arm preacher curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "one arm preacher curl"
+   ]
+  },
+  {
+   "id": "ez-bar-preacher-curl",
+   "name": "EZ bar preacher curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "21s-curl",
+   "name": "21s curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "21s",
+    "twenty ones"
+   ]
+  },
+  {
+   "id": "rope-cable-curl",
+   "name": "Rope cable curl",
+   "kind": "strength",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "rope curl"
+   ]
+  },
+  {
+   "id": "behind-the-back-wrist-curl",
+   "name": "Behind the back wrist curl",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "plate-pinch",
+   "name": "Plate pinch",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "pinch grip"
+   ]
+  },
+  {
+   "id": "wrist-roller",
+   "name": "Wrist roller",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "gripper",
+   "name": "Gripper",
+   "kind": "strength",
+   "muscles": [
+    "forearms"
+   ],
+   "met": 2.5,
+   "bodyweight": false,
+   "aliases": [
+    "hand gripper"
+   ]
+  },
+  {
+   "id": "decline-dumbbell-press",
+   "name": "Decline dumbbell press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "cable-chest-press",
+   "name": "Cable chest press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "standing cable press"
+   ]
+  },
+  {
+   "id": "single-arm-cable-fly",
+   "name": "Single arm cable fly",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "one arm cable fly"
+   ]
+  },
+  {
+   "id": "high-to-low-cable-fly",
+   "name": "High to low cable fly",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "downward cable fly"
+   ]
+  },
+  {
+   "id": "machine-decline-press",
+   "name": "Machine decline press",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "decline chest press machine"
+   ]
+  },
+  {
+   "id": "svend-press",
+   "name": "Svend press",
+   "kind": "strength",
+   "muscles": [
+    "chest"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "plate press"
+   ]
+  },
+  {
+   "id": "weighted-push-ups",
+   "name": "Weighted push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "plate push ups"
+   ]
+  },
+  {
+   "id": "deficit-push-ups",
+   "name": "Deficit push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "archer-push-ups",
+   "name": "Archer push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "clap-push-ups",
+   "name": "Clap push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "cardio"
+   ],
+   "met": 6.0,
+   "bodyweight": true,
+   "aliases": [
+    "plyo push ups",
+    "plyometric push ups"
+   ]
+  },
+  {
+   "id": "ring-push-ups",
+   "name": "Ring push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "triceps",
+    "core"
+   ],
+   "met": 4.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "hindu-push-ups",
+   "name": "Hindu push-ups",
+   "kind": "strength",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": true,
+   "aliases": [
+    "dive bomber push ups"
+   ]
+  },
+  {
+   "id": "wide-grip-pull-ups",
+   "name": "Wide grip pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": [
+    "wide pull ups"
+   ]
+  },
+  {
+   "id": "neutral-grip-pull-ups",
+   "name": "Neutral grip pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": [
+    "hammer grip pull ups"
+   ]
+  },
+  {
+   "id": "weighted-pull-ups",
+   "name": "Weighted pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "archer-pull-ups",
+   "name": "Archer pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 6.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "wide-grip-lat-pulldown",
+   "name": "Wide grip lat pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "wide pulldown"
+   ]
+  },
+  {
+   "id": "single-arm-lat-pulldown",
+   "name": "Single arm lat pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "one arm pulldown",
+    "kneeling single arm pulldown"
+   ]
+  },
+  {
+   "id": "machine-pulldown",
+   "name": "Machine pulldown",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "hammer strength pulldown",
+    "plate loaded pulldown"
+   ]
+  },
+  {
+   "id": "machine-high-row",
+   "name": "Machine high row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "high row machine"
+   ]
+  },
+  {
+   "id": "machine-low-row",
+   "name": "Machine low row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "low row machine"
+   ]
+  },
+  {
+   "id": "wide-grip-seated-cable-row",
+   "name": "Wide grip seated cable row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "wide cable row"
+   ]
+  },
+  {
+   "id": "meadows-row",
+   "name": "Meadows row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "kroc-row",
+   "name": "Kroc row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps",
+    "forearms"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "yates-row",
+   "name": "Yates row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "underhand barbell row"
+   ]
+  },
+  {
+   "id": "smith-machine-row",
+   "name": "Smith machine row",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "biceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "cable-pullover",
+   "name": "Cable pullover",
+   "kind": "strength",
+   "muscles": [
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "rope pullover"
+   ]
+  },
+  {
+   "id": "deficit-deadlift",
+   "name": "Deficit deadlift",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "snatch-grip-deadlift",
+   "name": "Snatch grip deadlift",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "stiff-leg-deadlift",
+   "name": "Stiff-leg deadlift",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "back"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "sldl"
+   ]
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian deadlift",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "db rdl"
+   ]
+  },
+  {
+   "id": "kettlebell-deadlift",
+   "name": "Kettlebell deadlift",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "back"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "kb deadlift"
+   ]
+  },
+  {
+   "id": "reverse-hyperextension",
+   "name": "Reverse hyperextension",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "reverse hyper"
+   ]
+  },
+  {
+   "id": "band-pull-apart",
+   "name": "Band pull-apart",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 2.8,
+   "bodyweight": false,
+   "aliases": [
+    "pull apart"
+   ]
+  },
+  {
+   "id": "seated-barbell-press",
+   "name": "Seated barbell press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "seated military press"
+   ]
+  },
+  {
+   "id": "push-press",
+   "name": "Push press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps",
+    "quads"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "z-press",
+   "name": "Z press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps",
+    "core"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "behind-the-neck-press",
+   "name": "Behind the neck press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "single-arm-landmine-press",
+   "name": "Single arm landmine press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "chest",
+    "core"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "seated-lateral-raise",
+   "name": "Seated lateral raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "leaning-cable-lateral-raise",
+   "name": "Leaning cable lateral raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "lean away lateral raise"
+   ]
+  },
+  {
+   "id": "lu-raise",
+   "name": "Lu raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "y-raise",
+   "name": "Y raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "incline y raise"
+   ]
+  },
+  {
+   "id": "cable-front-raise",
+   "name": "Cable front raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "bent-over-dumbbell-rear-delt-raise",
+   "name": "Bent over dumbbell rear delt raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "back"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "bent over reverse fly"
+   ]
+  },
+  {
+   "id": "cable-external-rotation",
+   "name": "Cable external rotation",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 2.8,
+   "bodyweight": false,
+   "aliases": [
+    "external rotation",
+    "rotator cuff"
+   ]
+  },
+  {
+   "id": "cable-internal-rotation",
+   "name": "Cable internal rotation",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 2.8,
+   "bodyweight": false,
+   "aliases": [
+    "internal rotation"
+   ]
+  },
+  {
+   "id": "cuban-press",
+   "name": "Cuban press",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "plate-front-raise",
+   "name": "Plate front raise",
+   "kind": "strength",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "box-squat",
+   "name": "Box squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "pause-squat",
+   "name": "Pause squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "paused squat"
+   ]
+  },
+  {
+   "id": "zercher-squat",
+   "name": "Zercher squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "safety-bar-squat",
+   "name": "Safety bar squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "back"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "ssb squat"
+   ]
+  },
+  {
+   "id": "overhead-squat",
+   "name": "Overhead squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "shoulders",
+    "core"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "landmine-squat",
+   "name": "Landmine squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "cossack-squat",
+   "name": "Cossack squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "adductors"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "sissy-squat",
+   "name": "Sissy squat",
+   "kind": "strength",
+   "muscles": [
+    "quads"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "reverse-hack-squat",
+   "name": "Reverse hack squat",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "single-leg-leg-press",
+   "name": "Single leg leg press",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "one leg press"
+   ]
+  },
+  {
+   "id": "curtsy-lunge",
+   "name": "Curtsy lunge",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "quads",
+    "adductors"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "lateral-lunge",
+   "name": "Lateral lunge",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "adductors"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "side lunge"
+   ]
+  },
+  {
+   "id": "jumping-lunges",
+   "name": "Jumping lunges",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": [
+    "jump lunges"
+   ]
+  },
+  {
+   "id": "smith-machine-lunge",
+   "name": "Smith machine lunge",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "smith-machine-split-squat",
+   "name": "Smith machine split squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "smith bulgarian split squat"
+   ]
+  },
+  {
+   "id": "dumbbell-lunges",
+   "name": "Dumbbell lunges",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "db lunge"
+   ]
+  },
+  {
+   "id": "standing-leg-curl",
+   "name": "Standing leg curl",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "single leg curl machine"
+   ]
+  },
+  {
+   "id": "glute-ham-raise",
+   "name": "Glute ham raise",
+   "kind": "strength",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "met": 4.5,
+   "bodyweight": false,
+   "aliases": [
+    "ghr"
+   ]
+  },
+  {
+   "id": "cable-pull-through",
+   "name": "Cable pull-through",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "pull through"
+   ]
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "name": "Single leg glute bridge",
+   "kind": "strength",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "one leg bridge"
+   ]
+  },
+  {
+   "id": "frog-pumps",
+   "name": "Frog pumps",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "banded-lateral-walk",
+   "name": "Banded lateral walk",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "band walk",
+    "monster walk"
+   ]
+  },
+  {
+   "id": "fire-hydrant",
+   "name": "Fire hydrant",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "fire hydrants"
+   ]
+  },
+  {
+   "id": "donkey-kicks",
+   "name": "Donkey kicks",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "donkey kick"
+   ]
+  },
+  {
+   "id": "cable-hip-abduction",
+   "name": "Cable hip abduction",
+   "kind": "strength",
+   "muscles": [
+    "glutes"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "standing cable abduction"
+   ]
+  },
+  {
+   "id": "cable-hip-adduction",
+   "name": "Cable hip adduction",
+   "kind": "strength",
+   "muscles": [
+    "adductors"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "standing cable adduction"
+   ]
+  },
+  {
+   "id": "single-leg-calf-raise",
+   "name": "Single leg calf raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 3.0,
+   "bodyweight": true,
+   "aliases": [
+    "one leg calf raise"
+   ]
+  },
+  {
+   "id": "tibialis-raise",
+   "name": "Tibialis raise",
+   "kind": "strength",
+   "muscles": [
+    "calves"
+   ],
+   "met": 2.8,
+   "bodyweight": true,
+   "aliases": [
+    "tib raise"
+   ]
+  },
+  {
+   "id": "skater-jumps",
+   "name": "Skater jumps",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "cardio"
+   ],
+   "met": 7.0,
+   "bodyweight": true,
+   "aliases": [
+    "skaters"
+   ]
+  },
+  {
+   "id": "broad-jumps",
+   "name": "Broad jumps",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": [
+    "standing long jump"
+   ]
+  },
+  {
+   "id": "tuck-jumps",
+   "name": "Tuck jumps",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "calves",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "weighted-plank",
+   "name": "Weighted plank",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "plank-shoulder-taps",
+   "name": "Plank shoulder taps",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "shoulder taps"
+   ]
+  },
+  {
+   "id": "reverse-crunch",
+   "name": "Reverse crunch",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "toe-touches",
+   "name": "Toe touches",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.8,
+   "bodyweight": true,
+   "aliases": [
+    "toe touch crunch"
+   ]
+  },
+  {
+   "id": "heel-taps",
+   "name": "Heel taps",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": [
+    "alternating heel touches"
+   ]
+  },
+  {
+   "id": "windshield-wipers",
+   "name": "Windshield wipers",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "l-sit",
+   "name": "L-sit",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "triceps"
+   ],
+   "met": 4.0,
+   "bodyweight": true,
+   "aliases": [
+    "l sit"
+   ]
+  },
+  {
+   "id": "dragon-flag",
+   "name": "Dragon flag",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "cable-oblique-crunch",
+   "name": "Cable oblique crunch",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": false,
+   "aliases": [
+    "standing cable side crunch"
+   ]
+  },
+  {
+   "id": "landmine-rotation",
+   "name": "Landmine rotation",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "shoulders"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": [
+    "landmine twist"
+   ]
+  },
+  {
+   "id": "stir-the-pot",
+   "name": "Stir the pot",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 3.5,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird dog",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "back"
+   ],
+   "met": 2.8,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "suitcase-carry",
+   "name": "Suitcase carry",
+   "kind": "strength",
+   "muscles": [
+    "core",
+    "forearms"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "overhead-carry",
+   "name": "Overhead carry",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "core"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "waiter walk"
+   ]
+  },
+  {
+   "id": "weighted-sit-ups",
+   "name": "Weighted sit-ups",
+   "kind": "strength",
+   "muscles": [
+    "core"
+   ],
+   "met": 4.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "clean-and-jerk",
+   "name": "Clean and jerk",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "push-jerk",
+   "name": "Push jerk",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "quads",
+    "triceps"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": [
+    "split jerk"
+   ]
+  },
+  {
+   "id": "hang-clean",
+   "name": "Hang clean",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "kettlebell-clean",
+   "name": "Kettlebell clean",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "kb clean"
+   ]
+  },
+  {
+   "id": "kettlebell-snatch",
+   "name": "Kettlebell snatch",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "kb snatch"
+   ]
+  },
+  {
+   "id": "kettlebell-goblet-squat",
+   "name": "Kettlebell goblet squat",
+   "kind": "strength",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "met": 5.0,
+   "bodyweight": false,
+   "aliases": [
+    "kb goblet squat"
+   ]
+  },
+  {
+   "id": "devil-press",
+   "name": "Devil press",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "man-maker",
+   "name": "Man maker",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "manmakers"
+   ]
+  },
+  {
+   "id": "sled-pull",
+   "name": "Sled pull",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "hamstrings",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "sled drag"
+   ]
+  },
+  {
+   "id": "tire-flip",
+   "name": "Tire flip",
+   "kind": "strength",
+   "muscles": [
+    "full body"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "sandbag-carry",
+   "name": "Sandbag carry",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "core"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "burpee-pull-ups",
+   "name": "Burpee pull-ups",
+   "kind": "strength",
+   "muscles": [
+    "full body",
+    "cardio"
+   ],
+   "met": 8.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "front-lever",
+   "name": "Front lever",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "core"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "back-lever",
+   "name": "Back lever",
+   "kind": "strength",
+   "muscles": [
+    "back",
+    "shoulders",
+    "core"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "planche-lean",
+   "name": "Planche lean",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "chest",
+    "core"
+   ],
+   "met": 4.5,
+   "bodyweight": true,
+   "aliases": [
+    "planche"
+   ]
+  },
+  {
+   "id": "pseudo-planche-push-ups",
+   "name": "Pseudo planche push-ups",
+   "kind": "strength",
+   "muscles": [
+    "shoulders",
+    "chest",
+    "triceps"
+   ],
+   "met": 5.0,
+   "bodyweight": true,
+   "aliases": []
+  },
+  {
+   "id": "hill-sprints",
+   "name": "Hill sprints",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "glutes"
+   ],
+   "met": 12.0,
+   "bodyweight": false,
+   "aliases": [
+    "uphill sprint"
+   ]
+  },
+  {
+   "id": "trail-running",
+   "name": "Trail running",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "calves"
+   ],
+   "met": 9.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "incline-treadmill-running",
+   "name": "Incline treadmill running",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "glutes",
+    "calves"
+   ],
+   "met": 10.0,
+   "bodyweight": false,
+   "aliases": [
+    "incline run"
+   ]
+  },
+  {
+   "id": "mountain-biking",
+   "name": "Mountain biking",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 8.5,
+   "bodyweight": false,
+   "aliases": [
+    "mtb"
+   ]
+  },
+  {
+   "id": "outdoor-rowing",
+   "name": "Outdoor rowing",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "back"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": [
+    "rowing boat",
+    "kayaking",
+    "canoeing"
+   ]
+  },
+  {
+   "id": "vertical-climber",
+   "name": "Vertical climber",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "versaclimber"
+   ]
+  },
+  {
+   "id": "shadow-boxing",
+   "name": "Shadow boxing",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders"
+   ],
+   "met": 6.0,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "aerobics",
+   "name": "Aerobics",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 6.5,
+   "bodyweight": false,
+   "aliases": [
+    "aerobic class"
+   ]
+  },
+  {
+   "id": "step-aerobics",
+   "name": "Step aerobics",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads",
+    "calves"
+   ],
+   "met": 7.0,
+   "bodyweight": false,
+   "aliases": [
+    "step class"
+   ]
+  },
+  {
+   "id": "freestyle-swimming",
+   "name": "Freestyle swimming",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders",
+    "back"
+   ],
+   "met": 8.3,
+   "bodyweight": false,
+   "aliases": [
+    "front crawl"
+   ]
+  },
+  {
+   "id": "breaststroke",
+   "name": "Breaststroke",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "chest",
+    "quads"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "breast stroke"
+   ]
+  },
+  {
+   "id": "backstroke",
+   "name": "Backstroke",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "back",
+    "shoulders"
+   ],
+   "met": 7.0,
+   "bodyweight": false,
+   "aliases": [
+    "back stroke"
+   ]
+  },
+  {
+   "id": "butterfly-stroke",
+   "name": "Butterfly stroke",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "shoulders",
+    "chest"
+   ],
+   "met": 11.0,
+   "bodyweight": false,
+   "aliases": [
+    "swimming butterfly"
+   ]
+  },
+  {
+   "id": "water-aerobics",
+   "name": "Water aerobics",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 5.5,
+   "bodyweight": false,
+   "aliases": [
+    "aqua aerobics"
+   ]
+  },
+  {
+   "id": "hockey",
+   "name": "Hockey",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "quads"
+   ],
+   "met": 8.0,
+   "bodyweight": false,
+   "aliases": [
+    "field hockey"
+   ]
+  },
+  {
+   "id": "rugby",
+   "name": "Rugby",
+   "kind": "cardio",
+   "muscles": [
+    "cardio",
+    "full body"
+   ],
+   "met": 8.3,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "golf",
+   "name": "Golf",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 4.8,
+   "bodyweight": false,
+   "aliases": []
+  },
+  {
+   "id": "frisbee",
+   "name": "Frisbee",
+   "kind": "cardio",
+   "muscles": [
+    "cardio"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "ultimate frisbee"
+   ]
+  },
+  {
+   "id": "dynamic-warm-up",
+   "name": "Dynamic warm-up",
+   "kind": "other",
+   "muscles": [
+    "full body"
+   ],
+   "met": 3.0,
+   "bodyweight": false,
+   "aliases": [
+    "warm up",
+    "warmup"
+   ]
+  },
+  {
+   "id": "cool-down-stretch",
+   "name": "Cool-down stretch",
+   "kind": "other",
+   "muscles": [
+    "full body"
+   ],
+   "met": 2.3,
+   "bodyweight": false,
+   "aliases": [
+    "cool down"
+   ]
+  },
+  {
+   "id": "hip-mobility",
+   "name": "Hip mobility",
+   "kind": "other",
+   "muscles": [
+    "glutes",
+    "adductors"
+   ],
+   "met": 2.3,
+   "bodyweight": false,
+   "aliases": [
+    "hip opener"
+   ]
+  },
+  {
+   "id": "shoulder-mobility",
+   "name": "Shoulder mobility",
+   "kind": "other",
+   "muscles": [
+    "shoulders"
+   ],
+   "met": 2.3,
+   "bodyweight": false,
+   "aliases": [
+    "shoulder dislocates"
+   ]
   }
  ]
 }

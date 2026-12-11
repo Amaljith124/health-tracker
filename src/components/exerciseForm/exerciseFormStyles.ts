@@ -12,5 +12,7 @@ export default (colors: Palette) =>
     fieldHint: { marginTop: spacing.xs, marginBottom: spacing.md },
     done: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
     doneText: { fontSize: fontSize.body, fontWeight: '700', color: colors.success },
+    undo: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, borderRadius: radius.pill, backgroundColor: colors.primarySoft, paddingHorizontal: spacing.md, minHeight: 36 },
+    undoText: { fontSize: fontSize.small, fontWeight: '700', color: colors.primary },
     hint: { fontSize: fontSize.small, color: colors.textMuted, marginTop: spacing.sm, textAlign: 'center' },
   });

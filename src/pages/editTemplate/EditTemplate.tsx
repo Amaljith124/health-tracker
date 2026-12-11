@@ -16,7 +16,8 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { deleteTemplateRequest, getExercisesRequest, getTemplateRequest, saveTemplateRequest } from '../../datastore/Datastore';
-import { searchExercises } from '../../datastore/ExerciseData';
+import { muscleGroups, searchExercises } from '../../datastore/ExerciseData';
+import MuscleFilter from '../../components/muscleFilter/MuscleFilter';
 import TextCopy from '../../constants/Text';
 import { Exercise } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
@@ -35,6 +36,8 @@ export default function EditTemplate() {
   const [name, setName] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [query, setQuery] = useState('');
+  // muscle group chip picked above the search results ('' = all)
+  const [muscle, setMuscle] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   useEffect(() => {
@@ -88,7 +91,7 @@ export default function EditTemplate() {
   const pickedExercises = picked
     .map((exerciseId) => exercises.find((item) => item.id === exerciseId))
     .filter((item): item is Exercise => item !== undefined);
-  const results = searchExercises(exercises.filter((item) => !picked.includes(item.id)), query);
+  const results = searchExercises(exercises.filter((item) => !picked.includes(item.id)), query, muscle);
 
   return (
     <View style={pageStyles.screen}>
@@ -116,6 +119,7 @@ export default function EditTemplate() {
             {id > 0 ? <AppButton title={TextCopy.templates.delete} icon="trash-outline" variant="danger" onPress={() => setConfirmOpen(true)} /> : null}
             <Card title={TextCopy.templates.pick}>
               <TextField label={TextCopy.templates.pick} value={query} onChangeText={setQuery} placeholder={TextCopy.templates.search} />
+              <MuscleFilter groups={muscleGroups} value={muscle} onChange={setMuscle} />
               {results.map((item) => (
                 <PressableScale key={item.id} style={styles.result} onPress={() => setPicked([...picked, item.id])}>
                   <View style={pageStyles.flex}>

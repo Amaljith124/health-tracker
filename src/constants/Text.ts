@@ -73,6 +73,9 @@ const Text = {
     deleteTitle: 'Delete exercise?',
     deleteMessage: 'This removes the exercise from the day.',
     deleted: 'Exercise deleted',
+    added: 'Exercise added',
+    undone: 'Save undone',
+    undoneMessage: 'Fix it and save again',
     sets: 'sets',
     reps: 'reps',
     km: 'km',
@@ -97,6 +100,7 @@ const Text = {
     weightHint: 'Add set copies the last set (and starts the rest timer), so just change the weight.',
     bodyweightHint: 'Leave weight empty to log it as bodyweight.',
     savedExercise: 'Saved',
+    undo: 'Undo',
     saveExercise: 'Save exercise',
     duration: 'Duration',
     durationOptional: 'Duration (optional)',
@@ -108,6 +112,9 @@ const Text = {
     invalidSets: 'Every set needs reps above 0 (and a weight of 0 or more, if typed)',
     invalidDuration: 'Enter a duration greater than 0',
     editExercise: 'Edit exercise',
+  },
+  muscleFilter: {
+    all: 'All',
   },
   restTimer: {
     rest: 'Rest',

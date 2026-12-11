@@ -3,6 +3,7 @@
 //   bodyweight exercises). "Add set" copies the last set and tells the page a set is done (rest timer).
 // - cardio / other: minutes, plus optional distance for cardio.
 // Calories burned are an estimate (utils/Calories.ts). The component builds the entry; the page saves it.
+// Once saved it collapses to a "Saved" row (with Undo when the page offers it) and keeps what was typed.
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,10 +33,11 @@ type Props = {
   saved?: boolean;
   onEdit?: () => void;
   onSave: (workout: NewWorkout) => void;
+  onUndo?: () => void;
   onSetDone?: () => void;
 };
 
-export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, onEdit, onSave, onSetDone }: Props) {
+export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, onEdit, onSave, onUndo, onSetDone }: Props) {
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -117,7 +119,13 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
         {header}
         <View style={styles.done}>
           <Ionicons name="checkmark-circle" size={20} color={colors.success} />
-          <Text style={styles.doneText}>{TextCopy.addWorkout.savedExercise}</Text>
+          <Text style={[styles.doneText, pageStyles.flex]}>{TextCopy.addWorkout.savedExercise}</Text>
+          {onUndo ? (
+            <PressableScale style={styles.undo} onPress={onUndo} accessibilityLabel={TextCopy.addWorkout.undo + ' ' + exercise.name}>
+              <Ionicons name="arrow-undo-outline" size={16} color={colors.primary} />
+              <Text style={styles.undoText}>{TextCopy.addWorkout.undo}</Text>
+            </PressableScale>
+          ) : null}
         </View>
       </Card>
     );

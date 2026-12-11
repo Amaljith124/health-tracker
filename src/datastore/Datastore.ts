@@ -599,7 +599,8 @@ export const getWorkoutsRequest = (date: string): Promise<Workout[]> => {
   });
 };
 
-export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
+// Logs one exercise and resolves its new id (a running template uses it to undo a save).
+export const addWorkoutRequest = (workout: NewWorkout): Promise<number> => {
   return new Promise(function (resolve, reject) {
     run(
       'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, bodyweight, notes, created_at) ' +
@@ -622,8 +623,8 @@ export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
         new Date().toISOString(),
       ],
     )
-      .then(function () {
-        resolve('Exercise added');
+      .then(function (result) {
+        resolve(result.lastInsertRowId);
       })
       .catch(function (err) {
         console.error('[Datastore.addWorkoutRequest] failed', workout.exerciseId, err);

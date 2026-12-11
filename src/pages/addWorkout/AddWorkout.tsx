@@ -1,5 +1,5 @@
 // Add exercise page (opened from Workouts): search the exercise list (bundled + the person's own) by
-// name or muscle group, pick one, then fill ExerciseForm (sets for strength, minutes for cardio).
+// name, nickname or muscle group (chips filter by muscle), pick one, then fill ExerciseForm (sets for strength, minutes for cardio).
 // "Add set" starts the rest timer. A missing exercise can be created from here (edit-exercise).
 import React, { useCallback, useState } from 'react';
 import { FlatList, ScrollView, Text, View } from 'react-native';
@@ -18,7 +18,8 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest } from '../../datastore/Datastore';
-import { searchExercises } from '../../datastore/ExerciseData';
+import { muscleGroups, searchExercises } from '../../datastore/ExerciseData';
+import MuscleFilter from '../../components/muscleFilter/MuscleFilter';
 import { restSeconds } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
@@ -38,6 +39,8 @@ export default function AddWorkout() {
   const [loaded, setLoaded] = useState(false);
   const [bodyWeight, setBodyWeight] = useState<number | null>(null);
   const [query, setQuery] = useState('');
+  // muscle group chip picked above the list ('' = all)
+  const [muscle, setMuscle] = useState('');
   const [exercise, setExercise] = useState<Exercise | null>(null);
   // when the rest timer ends (ms since 1970), or null when no rest is running
   const [restEndAt, setRestEndAt] = useState<number | null>(null);
@@ -69,9 +72,9 @@ export default function AddWorkout() {
 
   const save = (workout: NewWorkout) => {
     addWorkoutRequest(workout)
-      .then((message) => {
+      .then(() => {
         refreshTodayWidget();
-        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: message });
+        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
         router.back();
       })
       .catch((error) => {
@@ -101,10 +104,11 @@ export default function AddWorkout() {
       </View>
     );
   } else {
-    const results = searchExercises(exercises, query);
+    const results = searchExercises(exercises, query, muscle);
     return (
       <View style={[pageStyles.screen, styles.listScreen]}>
-        <TextField label={TextCopy.addWorkout.title} value={query} onChangeText={setQuery} placeholder={TextCopy.addWorkout.search} autoFocus />
+        <TextField label={TextCopy.addWorkout.title} value={query} onChangeText={setQuery} placeholder={TextCopy.addWorkout.search} />
+        <MuscleFilter groups={muscleGroups} value={muscle} onChange={setMuscle} />
         {loaded ? null : <ScreenSkeleton variant="list" />}
         <FlatList
           data={loaded ? results : []}

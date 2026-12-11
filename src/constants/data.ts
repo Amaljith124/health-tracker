@@ -90,3 +90,6 @@ export const loadOptions = [
 
 // Days in the weekly summary on Insights.
 export const summaryDays = 7;
+
+// Most exercises shown at once in a search or muscle filter.
+export const exerciseSearchLimit = 120;

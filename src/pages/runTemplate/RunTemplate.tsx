@@ -1,6 +1,7 @@
 // Running a template (started from Workouts in one tap): every exercise of the routine in order, each
 // with its own ExerciseForm. Saving one logs it for the day and starts the rest timer; "Add set" also
-// starts it. Exercises removed from the list since the template was made are skipped.
+// starts it. A saved exercise can be undone (its entry is deleted and the form comes back with the same
+// values to fix and save again). Exercises removed from the list since the template was made are skipped.
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -12,7 +13,7 @@ import EmptyState from '../../components/emptyState/EmptyState';
 import Card from '../../components/card/Card';
 import { useNotification } from '../../contexts/NotificationContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getTemplateRequest } from '../../datastore/Datastore';
+import { addWorkoutRequest, deleteWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getTemplateRequest } from '../../datastore/Datastore';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import { restSeconds } from '../../constants/data';
 import TextCopy from '../../constants/Text';
@@ -31,7 +32,8 @@ export default function RunTemplate() {
   const [bodyWeight, setBodyWeight] = useState<number | null>(null);
   // false until the template has loaded: the screen shows a skeleton meanwhile
   const [loaded, setLoaded] = useState(false);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+  // exercise id -> id of the entry it was logged as, for each exercise saved in this session
+  const [savedEntries, setSavedEntries] = useState<Record<string, number>>({});
   // when the rest timer ends (ms since 1970), or null when no rest is running
   const [restEndAt, setRestEndAt] = useState<number | null>(null);
 
@@ -54,14 +56,33 @@ export default function RunTemplate() {
 
   const save = (workout: NewWorkout) => {
     addWorkoutRequest(workout)
-      .then((message) => {
+      .then((entryId) => {
         refreshTodayWidget();
-        setSavedIds((ids) => [...ids, workout.exerciseId]);
+        setSavedEntries((entries) => ({ ...entries, [workout.exerciseId]: entryId }));
         startRest();
-        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: message });
+        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
       })
       .catch((error) => {
         console.error('[RunTemplate.save] add workout failed', id, workout.exerciseId, error);
+        notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+      });
+  };
+
+  // Removes the logged entry; the form reopens with what was typed.
+  const undo = (exerciseId: string) => {
+    const entryId = savedEntries[exerciseId];
+    deleteWorkoutRequest(entryId)
+      .then(() => {
+        refreshTodayWidget();
+        setSavedEntries((entries) => {
+          const next = { ...entries };
+          delete next[exerciseId];
+          return next;
+        });
+        notify({ type: 'INFO', message: TextCopy.workouts.undoneMessage, title: TextCopy.workouts.undone });
+      })
+      .catch((error) => {
+        console.error('[RunTemplate.undo] delete entry failed', id, exerciseId, entryId, error);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -73,7 +94,7 @@ export default function RunTemplate() {
   return (
     <View style={pageStyles.screen}>
       <Stack.Screen
-        options={{ title: template ? template.name + '  ·  ' + savedIds.length + '/' + routine.length + ' ' + TextCopy.templates.progress : TextCopy.templates.title }}
+        options={{ title: template ? template.name + '  ·  ' + Object.keys(savedEntries).length + '/' + routine.length + ' ' + TextCopy.templates.progress : TextCopy.templates.title }}
       />
       <ScrollView contentContainerStyle={pageStyles.content} keyboardShouldPersistTaps="handled">
         {loaded ? (
@@ -90,8 +111,9 @@ export default function RunTemplate() {
                 bodyWeight={bodyWeight}
                 date={date}
                 saveLabel={TextCopy.addWorkout.saveExercise}
-                saved={savedIds.includes(exercise.id)}
+                saved={savedEntries[exercise.id] !== undefined}
                 onSave={save}
+                onUndo={() => undo(exercise.id)}
                 onSetDone={startRest}
               />
             ))}
