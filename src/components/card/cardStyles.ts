@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Palette } from '../../constants/Colors';
-import { fontSize, radius, spacing } from '../../styles/theme';
+import { cardLift, fontSize, radius, spacing } from '../../styles/theme';
 
 export default (colors: Palette) =>
   StyleSheet.create({
@@ -11,11 +11,7 @@ export default (colors: Palette) =>
       marginBottom: spacing.md,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
-      shadowColor: colors.shadow,
-      shadowOpacity: 0.06,
-      shadowRadius: 12,
-      shadowOffset: { width: 0, height: 4 },
-      elevation: 1,
+      ...cardLift(colors.shadow),
     },
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.md },
     titles: { flex: 1 },

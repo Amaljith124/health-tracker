@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Palette } from '../../constants/Colors';
-import { fontSize, radius, spacing } from '../../styles/theme';
+import { fontSize, radius, spacing, tabularNumbers } from '../../styles/theme';
 
 export default (colors: Palette) =>
   StyleSheet.create({
@@ -17,7 +17,7 @@ export default (colors: Palette) =>
     dayNumber: { fontSize: fontSize.body, fontWeight: '600', color: colors.text },
     selectedText: { color: colors.onPrimary },
     future: { color: colors.border },
-    cellKcal: { fontSize: 9, color: colors.textMuted, marginTop: 1 },
+    cellKcal: { fontSize: 9, color: colors.textMuted, marginTop: 1, ...tabularNumbers },
     dots: { flexDirection: 'row', gap: 2, height: 5, marginTop: 1 },
     dot: { width: 5, height: 5, borderRadius: 3 },
     legend: { flexDirection: 'row', justifyContent: 'center', gap: spacing.lg, marginTop: spacing.sm },

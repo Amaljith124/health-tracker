@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated'
 import { motion } from '../../styles/theme';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makeStyles from './segmentedStyles';
+import { selectHaptic } from '../../device/Haptics';
 
 type Option = { value: string; label: string };
 
@@ -21,7 +22,16 @@ export default function Segmented({ options, value, onChange }: { options: Optio
     <View style={styles.track} onLayout={(event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width - 8)}>
       {width > 0 ? <Animated.View style={[styles.thumb, thumbStyle]} /> : null}
       {options.map((option) => (
-        <Pressable key={option.value} style={styles.segment} onPress={() => onChange(option.value)}>
+        <Pressable
+          key={option.value}
+          style={styles.segment}
+          accessibilityRole="button"
+          accessibilityState={{ selected: option.value === value }}
+          onPress={() => {
+            selectHaptic();
+            onChange(option.value);
+          }}
+        >
           <Text style={[styles.text, option.value === value ? styles.selectedText : null]}>{option.label}</Text>
         </Pressable>
       ))}

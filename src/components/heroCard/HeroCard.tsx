@@ -1,4 +1,4 @@
-// Gradient header card with a big number, an optional goal line with a progress bar, and up to three
+// Gradient header card (with a glass sheen and edge) with a big number, an optional goal line with a progress bar, and up to three
 // small stats underneath.
 import React from 'react';
 import { Text, View } from 'react-native';
@@ -6,7 +6,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
-import { motion } from '../../styles/theme';
+import { bigNumberFontScale, motion } from '../../styles/theme';
+import { clear } from '../../constants/Colors';
 import makeStyles from './heroCardStyles';
 
 type Stat = { label: string; value: string };
@@ -19,8 +20,9 @@ export default function HeroCard({ label, value, unit, stats, caption, progress,
   return (
     <Animated.View entering={FadeIn.duration(motion.enter)}>
       <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+        <LinearGradient colors={[colors.heroSheen, clear]} style={styles.sheen} pointerEvents="none" />
         <Text style={styles.label}>{label}</Text>
-        <Text style={styles.value}>
+        <Text style={styles.value} maxFontSizeMultiplier={bigNumberFontScale}>
           {value} <Text style={styles.unit}>{unit}</Text>
         </Text>
         {caption ? <Text style={styles.caption}>{caption}</Text> : null}

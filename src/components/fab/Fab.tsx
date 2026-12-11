@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { motion } from '../../styles/theme';
 import PressableScale from '../pressableScale/PressableScale';
+import { tapHaptic } from '../../device/Haptics';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { useTheme } from '../../contexts/ThemeContext';
 import makeStyles from './fabStyles';
@@ -16,7 +17,15 @@ export default function Fab({ label, icon, onPress }: { label: string; icon: Ico
   const { colors } = useTheme();
   return (
     <Animated.View entering={FadeIn.duration(motion.enter)} style={styles.wrap}>
-      <PressableScale onPress={onPress} style={styles.fab} scaleTo={0.93}>
+      <PressableScale
+        onPress={() => {
+          tapHaptic();
+          onPress();
+        }}
+        style={styles.fab}
+        onColor
+        accessibilityLabel={label}
+      >
         <Ionicons name={icon} size={22} color={colors.onPrimary} />
         <Text style={styles.label}>{label}</Text>
       </PressableScale>

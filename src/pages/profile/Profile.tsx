@@ -37,6 +37,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
 import { motion } from '../../styles/theme';
+import { clear } from '../../constants/Colors';
 import makeStyles from './profileStyles';
 
 export default function Profile() {
@@ -187,6 +188,7 @@ export default function Profile() {
           <View>
         <Animated.View entering={FadeIn.duration(motion.enter)}>
           <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+            <LinearGradient colors={[colors.heroSheen, clear]} style={styles.sheen} pointerEvents="none" />
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>{name.trim() ? name.trim().charAt(0).toUpperCase() : '?'}</Text>
             </View>

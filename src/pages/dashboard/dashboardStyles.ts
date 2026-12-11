@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Palette } from '../../constants/Colors';
-import { fontSize, radius, spacing } from '../../styles/theme';
+import { fontSize, radius, spacing, tabularNumbers } from '../../styles/theme';
 
 export default (colors: Palette) =>
   StyleSheet.create({
@@ -10,6 +10,6 @@ export default (colors: Palette) =>
     muscleName: { width: 84, fontSize: fontSize.small + 1, fontWeight: '600', color: colors.text },
     muscleTrack: { flex: 1, flexDirection: 'row', height: 8, borderRadius: radius.pill, backgroundColor: colors.surfaceAlt, overflow: 'hidden' },
     muscleFill: { borderRadius: radius.pill },
-    muscleDays: { width: 52, textAlign: 'right', fontSize: fontSize.small, color: colors.textMuted },
+    muscleDays: { width: 52, textAlign: 'right', fontSize: fontSize.small, color: colors.textMuted, ...tabularNumbers },
     foodName: { fontSize: fontSize.body, fontWeight: '500', color: colors.text, flex: 1 },
   });

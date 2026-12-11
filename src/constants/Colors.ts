@@ -29,6 +29,10 @@ export type Palette = {
   onHero: string;
   onHeroMuted: string;
   heroChip: string;
+  heroSheen: string;
+  heroEdge: string;
+  ripple: string;
+  rippleOnColor: string;
 };
 
 export const lightColors: Palette = {
@@ -58,6 +62,10 @@ export const lightColors: Palette = {
   onHero: '#FFFFFF',
   onHeroMuted: 'rgba(255, 255, 255, 0.82)',
   heroChip: 'rgba(255, 255, 255, 0.16)',
+  heroSheen: 'rgba(255, 255, 255, 0.16)',
+  heroEdge: 'rgba(255, 255, 255, 0.28)',
+  ripple: 'rgba(15, 23, 42, 0.10)',
+  rippleOnColor: 'rgba(255, 255, 255, 0.28)',
 };
 
 export const darkColors: Palette = {
@@ -87,10 +95,17 @@ export const darkColors: Palette = {
   onHero: '#FFFFFF',
   onHeroMuted: 'rgba(255, 255, 255, 0.8)',
   heroChip: 'rgba(255, 255, 255, 0.12)',
+  heroSheen: 'rgba(255, 255, 255, 0.10)',
+  heroEdge: 'rgba(255, 255, 255, 0.18)',
+  ripple: 'rgba(255, 255, 255, 0.12)',
+  rippleOnColor: 'rgba(255, 255, 255, 0.24)',
 };
 
 // Home screen widget "glass": a see-through dark tint with white text, the same in light and dark mode,
 // because it sits on the wallpaper, not on the app's background. (Widgets cannot blur what is behind them.)
+// Fully transparent end of the hero sheen gradient.
+export const clear = 'rgba(255, 255, 255, 0)';
+
 export const widgetGlass = {
   background: 'rgba(15, 23, 42, 0.36)',
   border: 'rgba(255, 255, 255, 0.28)',

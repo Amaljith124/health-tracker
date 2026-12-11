@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useReducer } from 'react';
 import Toast from '../components/toast/Toast';
 import { toastDurationMs } from '../constants/data';
+import { errorHaptic, successHaptic } from '../device/Haptics';
 
 export type NotificationType = 'SUCCESS' | 'ERROR' | 'INFO';
 export type NotificationInput = { type: NotificationType; title: string; message: string };
@@ -26,6 +27,14 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
   const notify = (input: NotificationInput) => {
     const id = nextId++;
+    // the result is felt as well as seen
+    if (input.type === 'SUCCESS') {
+      successHaptic();
+    } else if (input.type === 'ERROR') {
+      errorHaptic();
+    } else {
+      // info toasts stay silent
+    }
     dispatch({ type: 'ADD', item: { ...input, id } });
     setTimeout(() => dispatch({ type: 'REMOVE', id }), toastDurationMs);
   };

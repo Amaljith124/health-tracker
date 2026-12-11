@@ -13,6 +13,8 @@ const Text = {
     yesterday: 'Yesterday',
     min: 'min',
     kg: 'kg',
+    previousDay: 'Previous day',
+    nextDay: 'Next day',
   },
   tabs: {
     meals: 'Meals',

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Palette } from '../../constants/Colors';
-import { fontSize, radius, spacing } from '../../styles/theme';
+import { fontSize, radius, spacing, tabularNumbers } from '../../styles/theme';
 
 export default (colors: Palette) =>
   StyleSheet.create({
@@ -13,7 +13,7 @@ export default (colors: Palette) =>
     selectedName: { fontSize: fontSize.heading, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
     result: { backgroundColor: colors.primarySoft, borderRadius: radius.md, padding: spacing.lg, alignItems: 'center' },
     resultLabel: { fontSize: fontSize.small, fontWeight: '600', color: colors.primaryDark },
-    resultValue: { fontSize: fontSize.big, fontWeight: '800', color: colors.primaryDark, marginVertical: spacing.xs },
+    resultValue: { fontSize: fontSize.big, fontWeight: '800', color: colors.primaryDark, marginVertical: spacing.xs, ...tabularNumbers },
     fieldHint: { marginTop: spacing.xs, marginBottom: spacing.md },
     hint: { fontSize: fontSize.small, color: colors.textMuted, marginTop: spacing.sm, textAlign: 'center' },
   });

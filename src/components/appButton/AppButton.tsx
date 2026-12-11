@@ -17,7 +17,7 @@ export default function AppButton({ title, onPress, variant = 'primary', disable
   const { colors } = useTheme();
   const textColors = { primary: colors.onPrimary, secondary: colors.primaryDark, danger: colors.error, ghost: colors.primary };
   return (
-    <PressableScale onPress={onPress} disabled={disabled} style={[styles.button, styles[variant], disabled ? styles.disabled : null]}>
+    <PressableScale onPress={onPress} disabled={disabled} onColor={variant === 'primary'} accessibilityLabel={title} accessibilityState={{ disabled: disabled }} style={[styles.button, styles[variant], disabled ? styles.disabled : null]}>
       <View style={styles.inner}>
         {icon ? <Ionicons name={icon} size={18} color={textColors[variant]} /> : null}
         <Text style={[styles.text, { color: textColors[variant] }]}>{title}</Text>
