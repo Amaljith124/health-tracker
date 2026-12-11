@@ -53,10 +53,31 @@ jobs:
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk health-tracker.apk
 
+      # A smaller APK with only the 64-bit ARM code that almost every current phone uses
+      # (about a third of the size). Same signature and version, so either file updates the app.
+      - name: Build the smaller arm64 APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+
+      - name: Name the arm64 APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk health-tracker-arm64.apk
+
+      # Fails the build if either APK's signature is broken, and prints the signing certificate
+      # (SHA-1 must stay 5E:8F:16:06:...:F6:25 or the phone refuses the update).
+      - name: Verify the signatures
+        run: |
+          APKSIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          for apk in health-tracker.apk health-tracker-arm64.apk; do
+            "$APKSIGNER" verify --verbose --print-certs "$apk" | grep -E "Verified|SHA-1"
+            ls -l "$apk"
+          done
+
       - uses: actions/upload-artifact@v4
         with:
           name: health-tracker-apk
-          path: health-tracker.apk
+          path: |
+            health-tracker.apk
+            health-tracker-arm64.apk
 
       - name: Move the latest tag to this commit
         run: |
@@ -70,8 +91,11 @@ jobs:
           name: Health Tracker (latest build)
           body: |
             Built from ${{ github.sha }}.
-            Download health-tracker.apk on your Android phone and open it to install.
+            Download health-tracker-arm64.apk (smaller, for almost every current phone) or
+            health-tracker.apk (works on every phone) and open it to install.
           prerelease: false
           make_latest: true
-          files: health-tracker.apk
+          files: |
+            health-tracker.apk
+            health-tracker-arm64.apk
 
