@@ -1,4 +1,5 @@
 // Dashboard page: the last 30 days at a glance.
+// - this week (last 7 days): average calories, days on goal, muscle groups trained, weight change
 // - workout days and average calories as headline numbers
 // - weight trend (from the weight history on the Profile page)
 // - calories per day and the most eaten foods (food habits)
@@ -17,15 +18,17 @@ import { useNotification } from '../../contexts/NotificationContext';
 import {
   getDailyCaloriesRequest,
   getDailyWorkoutMinutesRequest,
+  getDaySummariesRequest,
   getTopFoodsRequest,
   getGoalRequest,
   getMuscleCountsRequest,
   getWeightTrendRequest,
 } from '../../datastore/Datastore';
-import { dashboardDays, muscleWeekDays } from '../../constants/data';
+import { dashboardDays, muscleWeekDays, summaryDays } from '../../constants/data';
+import { goalStatus } from '../../utils/Goal';
 import TextCopy from '../../constants/Text';
 import { addDays, daysBetween, todayKey } from '../../utils/Date';
-import { CalorieGoal, DayValue, FoodCount, MuscleCount } from '../../types/Models';
+import { CalorieGoal, DaySummary, DayValue, FoodCount, MuscleCount } from '../../types/Models';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
@@ -51,6 +54,7 @@ export default function Dashboard() {
   const [loaded, setLoaded] = useState(false);
   const [goal, setGoal] = useState<CalorieGoal | null>(null);
   const [muscleWeek, setMuscleWeek] = useState<MuscleCount[]>([]);
+  const [week, setWeek] = useState<DaySummary[]>([]);
 
   const loadDashboard = () => {
     const to = todayKey();
@@ -62,6 +66,7 @@ export default function Dashboard() {
       getTopFoodsRequest(from, to),
       getGoalRequest(),
       getMuscleCountsRequest(addDays(to, -(muscleWeekDays - 1)), to),
+      getDaySummariesRequest(addDays(to, -(summaryDays - 1)), to),
     ])
       .then((results) => {
         setLoaded(true);
@@ -71,6 +76,7 @@ export default function Dashboard() {
         setTopFoods(results[3]);
         setGoal(results[4]);
         setMuscleWeek(results[5]);
+        setWeek(results[6]);
       })
       .catch((error) => {
         console.error('[Dashboard.loadDashboard] load failed', from, to, error);
@@ -85,11 +91,38 @@ export default function Dashboard() {
   const avgCalories = loggedDays.length > 0 ? Math.round(loggedDays.reduce((sum, day) => sum + day.value, 0) / loggedDays.length) : 0;
   const workoutDays = workouts.filter((day) => day.value > 0).length;
 
+  // This week: days with food logged, how many met the goal, and the first-to-last weigh-in change.
+  const weekFoodDays = week.filter((day) => day.calories > 0);
+  const weekAvg = weekFoodDays.length > 0 ? Math.round(weekFoodDays.reduce((sum, day) => sum + day.calories, 0) / weekFoodDays.length) : 0;
+  const weekOnGoal = goal ? weekFoodDays.filter((day) => goalStatus(goal, day.calories).good).length : 0;
+  const weekWeights = week.filter((day) => day.weightKg !== null).sort((a, b) => a.date.localeCompare(b.date));
+  const weightChange =
+    weekWeights.length >= 2 ? Math.round(((weekWeights[weekWeights.length - 1].weightKg as number) - (weekWeights[0].weightKg as number)) * 10) / 10 : null;
+
   return (
     <View style={pageStyles.screen}>
       <ScrollView contentContainerStyle={pageStyles.content}>
         {loaded ? (
           <View>
+        <Card title={TextCopy.summary.title} subtitle={TextCopy.summary.subtitle}>
+          <View style={styles.summaryTiles}>
+            <StatTile icon="flame-outline" label={TextCopy.summary.avgCalories} value={weekAvg > 0 ? String(weekAvg) : '-'} />
+            <StatTile icon="flag-outline" label={TextCopy.summary.onGoal} value={goal ? weekOnGoal + ' / ' + summaryDays : '-'} />
+          </View>
+          <View style={styles.summaryTiles}>
+            <StatTile icon="body-outline" label={TextCopy.summary.muscles} value={String(muscleWeek.length)} />
+            <StatTile
+              icon="scale-outline"
+              label={TextCopy.summary.weightChange}
+              value={weightChange === null ? '-' : (weightChange > 0 ? '+' : '') + weightChange + ' ' + TextCopy.common.kg}
+            />
+          </View>
+          <Text style={pageStyles.muted}>
+            {muscleWeek.length > 0 ? muscleWeek.map((item) => item.muscle).join(' · ') : TextCopy.summary.noMuscles}
+            {goal ? '' : '  ·  ' + TextCopy.summary.noGoal}
+            {weightChange === null ? '  ·  ' + TextCopy.summary.noWeight : ''}
+          </Text>
+        </Card>
         <Text style={pageStyles.muted}>{TextCopy.dashboard.lastDays}</Text>
         <View style={styles.tiles}>
           <StatTile icon="flame-outline" label={TextCopy.dashboard.avgCalories} value={avgCalories > 0 ? String(avgCalories) : '-'} />

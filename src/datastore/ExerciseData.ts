@@ -10,6 +10,7 @@ const bundledExercises: Exercise[] = exerciseFile.exercises.map((item) => ({
   kind: item.kind as ExerciseKind,
   muscles: item.muscles,
   met: item.met,
+  bodyweight: item.bodyweight,
 }));
 
 export const muscleGroups: string[] = exerciseFile.muscleGroups;
@@ -30,7 +31,7 @@ export const mergeExercises = (custom: CustomExercise[]): Exercise[] => {
   const edited = bundledExercises
     .filter((item) => !(customById[item.id] && customById[item.id].hidden === 1))
     .map((item) => (customById[item.id] ? customById[item.id] : item));
-  return [...own, ...edited].map((item) => ({ id: item.id, name: item.name, kind: item.kind, muscles: item.muscles, met: item.met }));
+  return [...own, ...edited].map((item) => ({ id: item.id, name: item.name, kind: item.kind, muscles: item.muscles, met: item.met, bodyweight: item.bodyweight }));
 };
 
 // Matches every typed word against the name or a muscle group ("legs" finds nothing, "quads" finds squats).

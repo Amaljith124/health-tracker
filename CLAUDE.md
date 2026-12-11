@@ -30,7 +30,7 @@ src/
 ├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
 │   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
 │   ├── (tabs)/          bottom tabs: index (Meals), workouts, calendar, dashboard (Insights), profile
-│   ├── edit-meal, add-food, add-workout, edit-exercise, settings, foods, edit-food, +not-found
+│   ├── edit-meal, add-food, add-workout, edit-exercise, edit-template, run-template, settings, foods, edit-food, +not-found
 ├── config/Config.ts     Google client id, Drive URLs, database name
 ├── datastore/           ⇐ replaces Webservice.js for local data
 │   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
@@ -89,9 +89,12 @@ everything → `contexts, constants, utils, styles, types`.
 - Calorie goal = the person's own `{ mode: limit|deficit|surplus, target }` in settings. Suggestions
   (`utils/Goal.ts`, Mifflin-St Jeor) only prefill the field.
 - Workouts are exercises: each `workouts` row copies the exercise's name, kind and muscles. Strength =
-  one row per set in `set_list` (JSON: reps + weight each, weight optional, empty = bodyweight stored as 0; sets/reps/weight_kg
+  one row per set in `set_list` (JSON: reps + weight each, weight optional, empty = 0 kg, shown as "Bodyweight" only for exercises with `bodyweight: true`; sets/reps/weight_kg
   columns summarise it as count, total reps, heaviest), minutes optional (else 2 per set); cardio = minutes +
   optional distance. Exercise list = `exercises.json` + `custom_exercises`, same override/hidden rules as foods.
+- Logging form = `components/exerciseForm` (shared by add-workout and run-template; the page saves). "Add set" and
+  saving in a template start `RestTimer` (page owns `restEndAt`; `restSeconds` in data.ts).
+- Templates = `workout_templates` (name + ordered exercise ids JSON), part of the backup.
 - Calories burned = MET × latest weight (70 kg if none) × hours, an estimate shown with "≈", stored on the entry.
 - Calories are only computed in `utils/Calories.ts`: `amount / per x calories`. The result is stored on the
   entry, so editing `foods.json` never changes past days.
@@ -100,7 +103,7 @@ everything → `contexts, constants, utils, styles, types`.
 ## 4. Workflows
 
 - **Add an exercise:** add an object to `src/data/exercises.json` (`id`, `name`, `kind` strength|cardio|other,
-  `muscles` from `muscleGroups`, `met`).
+  `muscles` from `muscleGroups`, `met`, `bodyweight`).
 - **Add a food:** add an object to `src/data/foods.json` (`id`, `name`, `category`, `unit` g|ml|piece|tbsp|cup,
   `per`, `calories`, optional `unitNote`).
 - **Add a page:** page in `src/pages/<area>/`, route file in `src/app/`, copy in `Text.ts`, data access in `Datastore.ts`.

@@ -66,6 +66,8 @@ export type Exercise = {
   kind: ExerciseKind;
   muscles: string[];
   met: number;
+  // a move done with your own body weight (push-ups, plank): an empty weight shows "Bodyweight"
+  bodyweight: boolean;
 };
 
 // Stored like custom foods: same id as a bundled exercise overrides it; hidden = 1 removes it.
@@ -94,7 +96,16 @@ export type Workout = {
   weightKg: number | null;
   distanceKm: number | null;
   caloriesBurned: number;
+  bodyweight: boolean;
   notes: string;
+  createdAt: string;
+};
+
+// A saved routine ("Push Day"): its exercises in order, started from Workouts in one tap.
+export type WorkoutTemplate = {
+  id: number;
+  name: string;
+  exerciseIds: string[];
   createdAt: string;
 };
 
@@ -149,6 +160,7 @@ export type BackupData = {
   meals: (MealEntry & { mealType?: string })[];
   customFoods?: CustomFood[];
   customExercises?: CustomExercise[];
+  templates?: WorkoutTemplate[];
   workouts: (Partial<Workout> & { id: number; date: string; name: string; durationMin: number; notes: string; createdAt: string })[];
   weights: WeightEntry[];
   settings: Record<string, string>;

@@ -77,3 +77,16 @@ export const toastDurationMs = 3000;
 export const backupFileName = 'health-tracker-backup.json';
 export const backupVersion = 3;
 export const reminderChannelId = 'reminders';
+
+// Rest timer between sets: starting length and the step of the −/+ buttons (seconds).
+export const restSeconds = 90;
+export const restStepSeconds = 15;
+
+// Strength exercise type in the exercise editor: lifted with weights, or done with body weight.
+export const loadOptions = [
+  { value: 'weights', label: 'With weights' },
+  { value: 'bodyweight', label: 'Bodyweight' },
+];
+
+// Days in the weekly summary on Insights.
+export const summaryDays = 7;

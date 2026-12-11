@@ -1,4 +1,5 @@
-// One set of a strength exercise in the Add exercise form: set number, reps, weight and a remove icon.
+// One set of a strength exercise: set number, reps, weight (optional) and a remove icon.
+// The empty weight box hints "Bodyweight" only for bodyweight exercises.
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,11 +15,12 @@ type Props = {
   index: number;
   repsText: string;
   weightText: string;
+  bodyweight: boolean;
   onChange: (repsText: string, weightText: string) => void;
   onRemove?: () => void;
 };
 
-export default function SetRow({ index, repsText, weightText, onChange, onRemove }: Props) {
+export default function SetRow({ index, repsText, weightText, bodyweight, onChange, onRemove }: Props) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
@@ -28,7 +30,7 @@ export default function SetRow({ index, repsText, weightText, onChange, onRemove
         <TextField label={TextCopy.addWorkout.reps} value={repsText} onChangeText={(text) => onChange(text, weightText)} keyboardType="number-pad" />
       </View>
       <View style={styles.field}>
-        <TextField label={TextCopy.addWorkout.weight} value={weightText} onChangeText={(text) => onChange(repsText, text)} placeholder={TextCopy.addWorkout.bodyweightPlaceholder} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
+        <TextField label={TextCopy.addWorkout.weight} value={weightText} onChangeText={(text) => onChange(repsText, text)} placeholder={bodyweight ? TextCopy.addWorkout.bodyweightPlaceholder : undefined} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
       </View>
       <View style={styles.remove}>
         {onRemove ? (

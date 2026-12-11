@@ -21,6 +21,7 @@ import {
   Profile,
   WeightEntry,
   Workout,
+  WorkoutTemplate,
   Exercise,
 } from '../types/Models';
 import { backupVersion, topFoodsCount } from '../constants/data';
@@ -143,11 +144,28 @@ const migrationToV4 = `
   PRAGMA user_version = 4;
 `;
 
+// Version 5: bodyweight exercises are marked (an empty weight then reads "Bodyweight"), and workout
+// templates (saved routines) get their own table.
+const migrationToV5 = `
+  ALTER TABLE workouts ADD COLUMN bodyweight INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE custom_exercises ADD COLUMN bodyweight INTEGER NOT NULL DEFAULT 0;
+  UPDATE workouts SET bodyweight = 1 WHERE exercise_id IN ('push-ups', 'dips', 'pull-ups', 'chin-ups', 'plank', 'crunches',
+    'leg-raises', 'russian-twist', 'mountain-climbers', 'burpees', 'glute-bridge');
+  CREATE TABLE IF NOT EXISTS workout_templates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    exercise_ids TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
+  PRAGMA user_version = 5;
+`;
+
 // Every migration with the version it brings the database to, oldest first.
 const migrations = [
   { version: 2, source: migrationToV2 },
   { version: 3, source: migrationToV3 },
   { version: 4, source: migrationToV4 },
+  { version: 5, source: migrationToV5 },
 ];
 
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;
@@ -301,17 +319,25 @@ const mealRowColumns = 'id, date, time, name, created_at AS createdAt';
 const customFoodColumns = 'id, name, category, unit, per, calories, unit_note AS unitNote, hidden';
 const workoutColumns =
   'id, date, exercise_id AS exerciseId, name, kind, muscles, duration_min AS durationMin, set_list AS setList, sets, reps, weight_kg AS weightKg, ' +
-  'distance_km AS distanceKm, calories_burned AS caloriesBurned, notes, created_at AS createdAt';
-const customExerciseColumns = 'id, name, kind, muscles, met, hidden';
+  'distance_km AS distanceKm, calories_burned AS caloriesBurned, bodyweight, notes, created_at AS createdAt';
+const customExerciseColumns = 'id, name, kind, muscles, met, bodyweight, hidden';
+const templateColumns = 'id, name, exercise_ids AS exerciseIds, created_at AS createdAt';
 
 // Muscle groups are stored as one comma-separated text column ("quads,glutes").
 const splitMuscles = (text: string): string[] => (text ? text.split(',').filter((muscle) => muscle.length > 0) : []);
 
-type WorkoutRow = Omit<Workout, 'muscles' | 'setList'> & { muscles: string; setList: string };
-type CustomExerciseRow = Omit<CustomExercise, 'muscles'> & { muscles: string };
+type WorkoutRow = Omit<Workout, 'muscles' | 'setList' | 'bodyweight'> & { muscles: string; setList: string; bodyweight: number };
+type CustomExerciseRow = Omit<CustomExercise, 'muscles' | 'bodyweight'> & { muscles: string; bodyweight: number };
+type TemplateRow = Omit<WorkoutTemplate, 'exerciseIds'> & { exerciseIds: string };
 
-const toWorkout = (row: WorkoutRow): Workout => ({ ...row, muscles: splitMuscles(row.muscles), setList: row.setList ? JSON.parse(row.setList) : [] });
-const toCustomExercise = (row: CustomExerciseRow): CustomExercise => ({ ...row, muscles: splitMuscles(row.muscles) });
+const toWorkout = (row: WorkoutRow): Workout => ({
+  ...row,
+  muscles: splitMuscles(row.muscles),
+  setList: row.setList ? JSON.parse(row.setList) : [],
+  bodyweight: row.bodyweight === 1,
+});
+const toCustomExercise = (row: CustomExerciseRow): CustomExercise => ({ ...row, muscles: splitMuscles(row.muscles), bodyweight: row.bodyweight === 1 });
+const toTemplate = (row: TemplateRow): WorkoutTemplate => ({ ...row, exerciseIds: JSON.parse(row.exerciseIds) });
 
 // ---------- start-up ----------
 
@@ -576,8 +602,8 @@ export const getWorkoutsRequest = (date: string): Promise<Workout[]> => {
 export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
-        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO workouts (date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, bodyweight, notes, created_at) ' +
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         workout.date,
         workout.exerciseId,
@@ -591,6 +617,7 @@ export const addWorkoutRequest = (workout: NewWorkout): Promise<string> => {
         workout.weightKg,
         workout.distanceKm,
         workout.caloriesBurned,
+        workout.bodyweight ? 1 : 0,
         workout.notes,
         new Date().toISOString(),
       ],
@@ -648,6 +675,65 @@ export const getMuscleCountsRequest = (from: string, to: string): Promise<Muscle
   });
 };
 
+// ---------- workout templates (saved routines) ----------
+
+export const getTemplatesRequest = (): Promise<WorkoutTemplate[]> => {
+  return new Promise(function (resolve, reject) {
+    all<TemplateRow>('SELECT ' + templateColumns + ' FROM workout_templates ORDER BY name', [])
+      .then(function (rows) {
+        resolve(rows.map(toTemplate));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getTemplatesRequest] failed', err);
+        reject({ message: 'Could not load your templates' });
+      });
+  });
+};
+
+export const getTemplateRequest = (id: number): Promise<WorkoutTemplate | null> => {
+  return new Promise(function (resolve, reject) {
+    all<TemplateRow>('SELECT ' + templateColumns + ' FROM workout_templates WHERE id = ?', [id])
+      .then(function (rows) {
+        resolve(rows.length > 0 ? toTemplate(rows[0]) : null);
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getTemplateRequest] failed', id, err);
+        reject({ message: 'Could not load the template' });
+      });
+  });
+};
+
+// Creates a template (id 0) or updates an existing one.
+export const saveTemplateRequest = (id: number, name: string, exerciseIds: string[]): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    const step =
+      id > 0
+        ? run('UPDATE workout_templates SET name = ?, exercise_ids = ? WHERE id = ?', [name, JSON.stringify(exerciseIds), id])
+        : run('INSERT INTO workout_templates (name, exercise_ids, created_at) VALUES (?, ?, ?)', [name, JSON.stringify(exerciseIds), new Date().toISOString()]);
+    step
+      .then(function () {
+        resolve('Template saved');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveTemplateRequest] failed', id, name, err);
+        reject({ message: 'Could not save the template' });
+      });
+  });
+};
+
+export const deleteTemplateRequest = (id: number): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    run('DELETE FROM workout_templates WHERE id = ?', [id])
+      .then(function () {
+        resolve('Template deleted');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.deleteTemplateRequest] failed', id, err);
+        reject({ message: 'Could not delete the template' });
+      });
+  });
+};
+
 // ---------- exercise list (bundled exercises.json + the person's own) ----------
 
 export const getCustomExercisesRequest = (): Promise<CustomExercise[]> => {
@@ -681,9 +767,10 @@ export const getExercisesRequest = (): Promise<Exercise[]> => {
 export const saveCustomExerciseRequest = (exercise: Exercise, hidden: boolean): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO custom_exercises (id, name, kind, muscles, met, hidden) VALUES (?, ?, ?, ?, ?, ?) ' +
-        'ON CONFLICT(id) DO UPDATE SET name = excluded.name, kind = excluded.kind, muscles = excluded.muscles, met = excluded.met, hidden = excluded.hidden',
-      [exercise.id, exercise.name, exercise.kind, exercise.muscles.join(','), exercise.met, hidden ? 1 : 0],
+      'INSERT INTO custom_exercises (id, name, kind, muscles, met, bodyweight, hidden) VALUES (?, ?, ?, ?, ?, ?, ?) ' +
+        'ON CONFLICT(id) DO UPDATE SET name = excluded.name, kind = excluded.kind, muscles = excluded.muscles, met = excluded.met, ' +
+        'bodyweight = excluded.bodyweight, hidden = excluded.hidden',
+      [exercise.id, exercise.name, exercise.kind, exercise.muscles.join(','), exercise.met, exercise.bodyweight ? 1 : 0, hidden ? 1 : 0],
     )
       .then(function () {
         resolve(hidden ? 'Exercise removed' : 'Exercise saved');
@@ -910,6 +997,7 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
           db.getAllAsync<MealRow>('SELECT ' + mealRowColumns + ' FROM meals ORDER BY id'),
           db.getAllAsync<CustomFood>('SELECT ' + customFoodColumns + ' FROM custom_foods ORDER BY id'),
           db.getAllAsync<CustomExerciseRow>('SELECT ' + customExerciseColumns + ' FROM custom_exercises ORDER BY id'),
+          db.getAllAsync<TemplateRow>('SELECT ' + templateColumns + ' FROM workout_templates ORDER BY id'),
         ])
           .then(function (results) {
             const settings: Record<string, string> = {};
@@ -925,6 +1013,7 @@ export const exportAllDataRequest = (): Promise<BackupData> => {
               meals: results[0],
               customFoods: results[5],
               customExercises: results[6].map(toCustomExercise),
+              templates: results[7].map(toTemplate),
               workouts: results[1].map(toWorkout),
               weights: results[2],
               settings: settings,
@@ -950,7 +1039,7 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
         .then(function (db) {
           db.withTransactionAsync(async () => {
             await db.execAsync(
-              'DELETE FROM meal_entries; DELETE FROM meals; DELETE FROM custom_foods; DELETE FROM custom_exercises; DELETE FROM workouts; ' +
+              'DELETE FROM meal_entries; DELETE FROM meals; DELETE FROM custom_foods; DELETE FROM custom_exercises; DELETE FROM workout_templates; DELETE FROM workouts; ' +
                 'DELETE FROM weights; DELETE FROM settings;',
             );
             const mealList = backup.mealList ? backup.mealList : [];
@@ -981,23 +1070,29 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
             }
             const customExercises = backup.customExercises ? backup.customExercises : [];
             for (const e of customExercises) {
-              await db.runAsync('INSERT INTO custom_exercises (id, name, kind, muscles, met, hidden) VALUES (?, ?, ?, ?, ?, ?)', [
-                e.id, e.name, e.kind, e.muscles.join(','), e.met, e.hidden,
+              await db.runAsync('INSERT INTO custom_exercises (id, name, kind, muscles, met, bodyweight, hidden) VALUES (?, ?, ?, ?, ?, ?, ?)', [
+                e.id, e.name, e.kind, e.muscles.join(','), e.met, e.bodyweight ? 1 : 0, e.hidden,
               ]);
             }
             // fields added in version 3 are missing from older backups: defaults, then the old-name mapping
             for (const w of backup.workouts) {
               await db.runAsync(
-                'INSERT INTO workouts (id, date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, notes, created_at) ' +
-                  'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                'INSERT INTO workouts (id, date, exercise_id, name, kind, muscles, duration_min, set_list, sets, reps, weight_kg, distance_km, calories_burned, bodyweight, notes, created_at) ' +
+                  'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                   w.id, w.date, w.exerciseId ? w.exerciseId : '', w.name, w.kind ? w.kind : 'other', w.muscles ? w.muscles.join(',') : '',
                   w.durationMin, w.setList && w.setList.length > 0 ? JSON.stringify(w.setList) : '', w.sets ? w.sets : null, w.reps ? w.reps : null, w.weightKg !== undefined ? w.weightKg : null,
-                  w.distanceKm ? w.distanceKm : null, w.caloriesBurned ? w.caloriesBurned : 0, w.notes, w.createdAt,
+                  w.distanceKm ? w.distanceKm : null, w.caloriesBurned ? w.caloriesBurned : 0, w.bodyweight ? 1 : 0, w.notes, w.createdAt,
                 ],
               );
             }
             await db.execAsync(legacyWorkoutMapping);
+            const templates = backup.templates ? backup.templates : [];
+            for (const t of templates) {
+              await db.runAsync('INSERT INTO workout_templates (id, name, exercise_ids, created_at) VALUES (?, ?, ?, ?)', [
+                t.id, t.name, JSON.stringify(t.exerciseIds), t.createdAt,
+              ]);
+            }
             for (const w of backup.weights) {
               await db.runAsync('INSERT INTO weights (id, date, weight_kg) VALUES (?, ?, ?)', [w.id, w.date, w.weightKg]);
             }

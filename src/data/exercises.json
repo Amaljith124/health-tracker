@@ -1,6 +1,6 @@
 {
  "about": "MET values are typical figures from the Compendium of Physical Activities (Ainsworth et al.). Calories burned = MET x body weight (kg) x hours; an estimate only.",
- "version": 1,
+ "version": 2,
  "muscleGroups": [
   "chest",
   "back",
@@ -27,7 +27,8 @@
     "hamstrings",
     "core"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "front-squat",
@@ -38,7 +39,8 @@
     "glutes",
     "core"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "goblet-squat",
@@ -48,7 +50,8 @@
     "quads",
     "glutes"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "lunges",
@@ -59,7 +62,8 @@
     "glutes",
     "hamstrings"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "bulgarian-split-squat",
@@ -69,7 +73,8 @@
     "quads",
     "glutes"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "leg-press",
@@ -79,7 +84,8 @@
     "quads",
     "glutes"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "leg-extension",
@@ -88,7 +94,8 @@
    "muscles": [
     "quads"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "leg-curl",
@@ -97,7 +104,8 @@
    "muscles": [
     "hamstrings"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "romanian-deadlift",
@@ -108,7 +116,8 @@
     "glutes",
     "back"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "deadlift",
@@ -120,7 +129,8 @@
     "hamstrings",
     "forearms"
    ],
-   "met": 6.0
+   "met": 6.0,
+   "bodyweight": false
   },
   {
    "id": "hip-thrust",
@@ -130,7 +140,8 @@
     "glutes",
     "hamstrings"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "glute-bridge",
@@ -140,7 +151,8 @@
     "glutes",
     "hamstrings"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": true
   },
   {
    "id": "calf-raise",
@@ -149,7 +161,8 @@
    "muscles": [
     "calves"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "bench-press",
@@ -160,7 +173,8 @@
     "triceps",
     "shoulders"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "incline-bench-press",
@@ -171,7 +185,8 @@
     "shoulders",
     "triceps"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "dumbbell-press",
@@ -182,7 +197,8 @@
     "triceps",
     "shoulders"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "chest-fly",
@@ -191,7 +207,8 @@
    "muscles": [
     "chest"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "push-ups",
@@ -203,7 +220,8 @@
     "shoulders",
     "core"
    ],
-   "met": 3.8
+   "met": 3.8,
+   "bodyweight": true
   },
   {
    "id": "dips",
@@ -214,7 +232,8 @@
     "chest",
     "shoulders"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": true
   },
   {
    "id": "overhead-press",
@@ -224,7 +243,8 @@
     "shoulders",
     "triceps"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "lateral-raise",
@@ -233,7 +253,8 @@
    "muscles": [
     "shoulders"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "rear-delt-fly",
@@ -243,7 +264,8 @@
     "shoulders",
     "back"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "shrugs",
@@ -252,7 +274,8 @@
    "muscles": [
     "back"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "pull-ups",
@@ -263,7 +286,8 @@
     "biceps",
     "forearms"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": true
   },
   {
    "id": "chin-ups",
@@ -273,7 +297,8 @@
     "back",
     "biceps"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": true
   },
   {
    "id": "lat-pulldown",
@@ -283,7 +308,8 @@
     "back",
     "biceps"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "barbell-row",
@@ -293,7 +319,8 @@
     "back",
     "biceps"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "dumbbell-row",
@@ -303,7 +330,8 @@
     "back",
     "biceps"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "seated-cable-row",
@@ -313,7 +341,8 @@
     "back",
     "biceps"
    ],
-   "met": 4.0
+   "met": 4.0,
+   "bodyweight": false
   },
   {
    "id": "face-pull",
@@ -323,7 +352,8 @@
     "shoulders",
     "back"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "bicep-curl",
@@ -333,7 +363,8 @@
     "biceps",
     "forearms"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "hammer-curl",
@@ -343,7 +374,8 @@
     "biceps",
     "forearms"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "tricep-pushdown",
@@ -352,7 +384,8 @@
    "muscles": [
     "triceps"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "skull-crushers",
@@ -361,7 +394,8 @@
    "muscles": [
     "triceps"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "overhead-tricep-extension",
@@ -370,7 +404,8 @@
    "muscles": [
     "triceps"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "wrist-curl",
@@ -379,7 +414,8 @@
    "muscles": [
     "forearms"
    ],
-   "met": 3.0
+   "met": 3.0,
+   "bodyweight": false
   },
   {
    "id": "plank",
@@ -389,7 +425,8 @@
     "core",
     "shoulders"
    ],
-   "met": 3.8
+   "met": 3.8,
+   "bodyweight": true
   },
   {
    "id": "crunches",
@@ -398,7 +435,8 @@
    "muscles": [
     "core"
    ],
-   "met": 3.8
+   "met": 3.8,
+   "bodyweight": true
   },
   {
    "id": "leg-raises",
@@ -407,7 +445,8 @@
    "muscles": [
     "core"
    ],
-   "met": 3.8
+   "met": 3.8,
+   "bodyweight": true
   },
   {
    "id": "russian-twist",
@@ -416,7 +455,8 @@
    "muscles": [
     "core"
    ],
-   "met": 3.8
+   "met": 3.8,
+   "bodyweight": true
   },
   {
    "id": "mountain-climbers",
@@ -427,7 +467,8 @@
     "shoulders",
     "cardio"
    ],
-   "met": 8.0
+   "met": 8.0,
+   "bodyweight": true
   },
   {
    "id": "burpees",
@@ -437,7 +478,8 @@
     "full body",
     "cardio"
    ],
-   "met": 8.0
+   "met": 8.0,
+   "bodyweight": true
   },
   {
    "id": "kettlebell-swing",
@@ -449,7 +491,8 @@
     "back",
     "cardio"
    ],
-   "met": 9.8
+   "met": 9.8,
+   "bodyweight": false
   },
   {
    "id": "clean-and-press",
@@ -458,7 +501,8 @@
    "muscles": [
     "full body"
    ],
-   "met": 6.0
+   "met": 6.0,
+   "bodyweight": false
   },
   {
    "id": "farmer-carry",
@@ -469,7 +513,8 @@
     "back",
     "core"
    ],
-   "met": 6.0
+   "met": 6.0,
+   "bodyweight": false
   },
   {
    "id": "walking",
@@ -479,7 +524,8 @@
     "cardio",
     "calves"
    ],
-   "met": 3.5
+   "met": 3.5,
+   "bodyweight": false
   },
   {
    "id": "brisk-walking",
@@ -489,7 +535,8 @@
     "cardio",
     "calves"
    ],
-   "met": 4.3
+   "met": 4.3,
+   "bodyweight": false
   },
   {
    "id": "jogging",
@@ -500,7 +547,8 @@
     "quads",
     "calves"
    ],
-   "met": 7.0
+   "met": 7.0,
+   "bodyweight": false
   },
   {
    "id": "running",
@@ -512,7 +560,8 @@
     "hamstrings",
     "calves"
    ],
-   "met": 9.8
+   "met": 9.8,
+   "bodyweight": false
   },
   {
    "id": "sprints",
@@ -524,7 +573,8 @@
     "hamstrings",
     "glutes"
    ],
-   "met": 12.0
+   "met": 12.0,
+   "bodyweight": false
   },
   {
    "id": "treadmill-incline-walk",
@@ -535,7 +585,8 @@
     "glutes",
     "calves"
    ],
-   "met": 6.0
+   "met": 6.0,
+   "bodyweight": false
   },
   {
    "id": "cycling",
@@ -545,7 +596,8 @@
     "cardio",
     "quads"
    ],
-   "met": 7.5
+   "met": 7.5,
+   "bodyweight": false
   },
   {
    "id": "stationary-bike",
@@ -555,7 +607,8 @@
     "cardio",
     "quads"
    ],
-   "met": 6.8
+   "met": 6.8,
+   "bodyweight": false
   },
   {
    "id": "swimming",
@@ -565,7 +618,8 @@
     "cardio",
     "full body"
    ],
-   "met": 7.0
+   "met": 7.0,
+   "bodyweight": false
   },
   {
    "id": "jump-rope",
@@ -575,7 +629,8 @@
     "cardio",
     "calves"
    ],
-   "met": 11.8
+   "met": 11.8,
+   "bodyweight": false
   },
   {
    "id": "rowing-machine",
@@ -586,7 +641,8 @@
     "back",
     "quads"
    ],
-   "met": 7.0
+   "met": 7.0,
+   "bodyweight": false
   },
   {
    "id": "elliptical",
@@ -597,7 +653,8 @@
     "quads",
     "glutes"
    ],
-   "met": 5.0
+   "met": 5.0,
+   "bodyweight": false
   },
   {
    "id": "stair-climber",
@@ -608,7 +665,8 @@
     "glutes",
     "quads"
    ],
-   "met": 9.0
+   "met": 9.0,
+   "bodyweight": false
   },
   {
    "id": "hiking",
@@ -619,7 +677,8 @@
     "quads",
     "glutes"
    ],
-   "met": 6.0
+   "met": 6.0,
+   "bodyweight": false
   },
   {
    "id": "hiit",
@@ -629,7 +688,8 @@
     "cardio",
     "full body"
    ],
-   "met": 8.0
+   "met": 8.0,
+   "bodyweight": false
   },
   {
    "id": "dancing-zumba",
@@ -638,7 +698,8 @@
    "muscles": [
     "cardio"
    ],
-   "met": 5.5
+   "met": 5.5,
+   "bodyweight": false
   },
   {
    "id": "football",
@@ -649,7 +710,8 @@
     "quads",
     "hamstrings"
    ],
-   "met": 7.0
+   "met": 7.0,
+   "bodyweight": false
   },
   {
    "id": "cricket",
@@ -658,7 +720,8 @@
    "muscles": [
     "cardio"
    ],
-   "met": 4.8
+   "met": 4.8,
+   "bodyweight": false
   },
   {
    "id": "badminton",
@@ -668,7 +731,8 @@
     "cardio",
     "shoulders"
    ],
-   "met": 5.5
+   "met": 5.5,
+   "bodyweight": false
   },
   {
    "id": "basketball",
@@ -679,7 +743,8 @@
     "quads",
     "calves"
    ],
-   "met": 6.5
+   "met": 6.5,
+   "bodyweight": false
   },
   {
    "id": "tennis",
@@ -689,7 +754,8 @@
     "cardio",
     "shoulders"
    ],
-   "met": 7.3
+   "met": 7.3,
+   "bodyweight": false
   },
   {
    "id": "yoga",
@@ -699,7 +765,8 @@
     "core",
     "full body"
    ],
-   "met": 2.5
+   "met": 2.5,
+   "bodyweight": false
   },
   {
    "id": "stretching",
@@ -708,7 +775,8 @@
    "muscles": [
     "full body"
    ],
-   "met": 2.3
+   "met": 2.3,
+   "bodyweight": false
   },
   {
    "id": "pilates",
@@ -717,7 +785,8 @@
    "muscles": [
     "core"
    ],
-   "met": 3.0
+   "met": 3.0,
+   "bodyweight": false
   }
  ]
 }

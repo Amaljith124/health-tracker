@@ -4,6 +4,7 @@ import { fontSize, radius, spacing, tabularNumbers } from '../../styles/theme';
 
 export default (colors: Palette) =>
   StyleSheet.create({
+    summaryTiles: { flexDirection: 'row', gap: spacing.md, marginBottom: spacing.md },
     tiles: { flexDirection: 'row', gap: spacing.md, marginVertical: spacing.md },
     foodRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: spacing.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
     muscleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },

@@ -1,5 +1,6 @@
 // Workouts page: the exercises logged on the selected day, the muscle groups they worked, total
-// minutes and the estimated calories burned (each entry stores its own estimate).
+// minutes and the estimated calories burned (each entry stores its own estimate). Templates (saved
+// routines) start in one tap; tapping a template's name edits it.
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -13,11 +14,13 @@ import EmptyState from '../../components/emptyState/EmptyState';
 import SectionTitle from '../../components/sectionTitle/SectionTitle';
 import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import { useNotification } from '../../contexts/NotificationContext';
-import { deleteWorkoutRequest, getWorkoutsRequest } from '../../datastore/Datastore';
+import { deleteWorkoutRequest, getTemplatesRequest, getWorkoutsRequest } from '../../datastore/Datastore';
+import PressableScale from '../../components/pressableScale/PressableScale';
+import AppButton from '../../components/appButton/AppButton';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
-import { Workout } from '../../types/Models';
+import { Workout, WorkoutTemplate } from '../../types/Models';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './workoutsStyles';
@@ -30,15 +33,17 @@ export default function Workouts() {
   const styles = useThemedStyles(makeStyles);
   const [date, setDate] = useState(params.date ? params.date : todayKey());
   const [workouts, setWorkouts] = useState<Workout[]>([]);
+  const [templates, setTemplates] = useState<WorkoutTemplate[]>([]);
   const [toDelete, setToDelete] = useState<Workout | null>(null);
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
 
   const loadWorkouts = () => {
-    getWorkoutsRequest(date)
-      .then((rows) => {
+    Promise.all([getWorkoutsRequest(date), getTemplatesRequest()])
+      .then((results) => {
         setLoaded(true);
-        setWorkouts(rows);
+        setWorkouts(results[0]);
+        setTemplates(results[1]);
       })
       .catch((error) => {
         console.error('[Workouts.loadWorkouts] get workouts failed', date, error);
@@ -108,6 +113,25 @@ export default function Workouts() {
             </View>
           </Card>
         ) : null}
+        <Card title={TextCopy.templates.title} subtitle={templates.length === 0 ? TextCopy.templates.hint : undefined}>
+          {templates.map((template) => (
+            <View key={template.id} style={styles.templateRow}>
+              <PressableScale style={styles.templateName} onPress={() => router.push({ pathname: '/edit-template', params: { id: String(template.id) } })}>
+                <Text style={styles.templateTitle}>{template.name}</Text>
+                <Text style={pageStyles.muted}>{template.exerciseIds.length} {TextCopy.templates.exercises}</Text>
+              </PressableScale>
+              <PressableScale
+                style={styles.startButton}
+                onColor
+                accessibilityLabel={TextCopy.templates.start + ' ' + template.name}
+                onPress={() => router.push({ pathname: '/run-template', params: { id: String(template.id), date: date } })}
+              >
+                <Text style={styles.startText}>{TextCopy.templates.start}</Text>
+              </PressableScale>
+            </View>
+          ))}
+          <AppButton title={TextCopy.templates.add} icon="add" variant="ghost" onPress={() => router.push('/edit-template')} />
+        </Card>
         <Card>
           {workouts.length === 0 ? <EmptyState icon="barbell-outline" message={TextCopy.workouts.empty} /> : null}
           {workouts.map((workout) => (

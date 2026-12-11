@@ -1,4 +1,4 @@
-// New / edit exercise page. Same rules as foods: editing a bundled exercise saves the person's version
+// New / edit exercise page (name, type, weights or bodyweight for strength, muscle groups, MET). Same rules as foods: editing a bundled exercise saves the person's version
 // over it (it can be reset); removing a bundled one hides it; removing their own deletes it.
 // Exercises already logged keep their own name, muscles and calories.
 import React, { useEffect, useState } from 'react';
@@ -16,7 +16,7 @@ import useThemedStyles from '../../hooks/useThemedStyles';
 import { deleteCustomExerciseRequest, getCustomExercisesRequest, saveCustomExerciseRequest } from '../../datastore/Datastore';
 import { getBundledExercise, isBundledExercise, makeExerciseId, mergeExercises, muscleGroups } from '../../datastore/ExerciseData';
 import { parseAmount } from '../../utils/Calories';
-import { defaultMet, exerciseKinds } from '../../constants/data';
+import { defaultMet, exerciseKinds, loadOptions } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { ExerciseKind } from '../../types/Models';
 import makePageStyles from '../../styles/pageStyles';
@@ -29,6 +29,7 @@ export default function EditExercise() {
   const [name, setName] = useState(params.name ? params.name : '');
   const [kind, setKind] = useState<ExerciseKind>('strength');
   const [muscles, setMuscles] = useState<string[]>([]);
+  const [bodyweight, setBodyweight] = useState(false);
   const [metText, setMetText] = useState(String(defaultMet.strength));
   const [hasOverride, setHasOverride] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -44,6 +45,7 @@ export default function EditExercise() {
             setKind(exercise.kind);
             setMuscles(exercise.muscles);
             setMetText(String(exercise.met));
+            setBodyweight(exercise.bodyweight);
           } else {
             // unknown id: start empty
           }
@@ -72,7 +74,7 @@ export default function EditExercise() {
 
   const save = () => {
     if (name.trim().length > 0 && muscles.length > 0 && met > 0) {
-      const exercise = { id: id ? id : makeExerciseId(name), name: name.trim(), kind: kind, muscles: muscles, met: met };
+      const exercise = { id: id ? id : makeExerciseId(name), name: name.trim(), kind: kind, muscles: muscles, met: met, bodyweight: kind === 'strength' && bodyweight };
       saveCustomExerciseRequest(exercise, false)
         .then(() => {
           notify({ type: 'SUCCESS', message: exercise.name, title: TextCopy.editExercise.saved });
@@ -116,6 +118,12 @@ export default function EditExercise() {
           <TextField label={TextCopy.editExercise.name} value={name} onChangeText={setName} autoFocus={!id} />
           <SectionTitle title={TextCopy.editExercise.kind} />
           <ChipGroup options={exerciseKinds} value={kind} onChange={changeKind} />
+          {kind === 'strength' ? (
+            <View>
+              <SectionTitle title={TextCopy.editExercise.load} />
+              <ChipGroup options={loadOptions} value={bodyweight ? 'bodyweight' : 'weights'} onChange={(value) => setBodyweight(value === 'bodyweight')} />
+            </View>
+          ) : null}
           <SectionTitle title={TextCopy.editExercise.muscles} />
           <MultiChipGroup options={muscleGroups} values={muscles} onChange={setMuscles} />
           <TextField label={TextCopy.editExercise.met} value={metText} onChangeText={setMetText} keyboardType="decimal-pad" />
