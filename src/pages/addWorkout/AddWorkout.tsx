@@ -1,6 +1,6 @@
 // Add exercise page (opened from Workouts): search the exercise list (bundled + the person's own) by
 // name or muscle group, pick one, then fill the form for its kind:
-// - strength: one row per set with its own reps and weight (required; 0 = bodyweight). "Add set" copies
+// - strength: one row per set with its own reps and optional weight (empty = bodyweight, stored as 0). "Add set" copies
 //   the last set so a rising weight is one edit. Optional minutes (else 2 min per set)
 // - cardio / other: minutes, optional distance (cardio)
 // Calories burned are an estimate: MET x latest body weight x hours (utils/Calories.ts), stored on the
@@ -78,7 +78,7 @@ export default function AddWorkout() {
   useFocusEffect(useCallback(() => { loadExercises(); }, [exercise ? exercise.id : '']));
 
   const setList = setRows.map((row) => ({ reps: parseAmount(row.reps), weightKg: parseAmount(row.weight) }));
-  const setsValid = setRows.every((row) => parseAmount(row.reps) > 0 && row.weight.trim().length > 0 && parseAmount(row.weight) >= 0);
+  const setsValid = setRows.every((row) => parseAmount(row.reps) > 0 && parseAmount(row.weight) >= 0);
   const sets = setRows.length;
   const typedMinutes = parseAmount(durationText);
   const isStrength = exercise !== null && exercise.kind === 'strength';

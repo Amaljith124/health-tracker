@@ -89,7 +89,7 @@ everything → `contexts, constants, utils, styles, types`.
 - Calorie goal = the person's own `{ mode: limit|deficit|surplus, target }` in settings. Suggestions
   (`utils/Goal.ts`, Mifflin-St Jeor) only prefill the field.
 - Workouts are exercises: each `workouts` row copies the exercise's name, kind and muscles. Strength =
-  one row per set in `set_list` (JSON: reps + weight each, weight required, 0 = bodyweight; sets/reps/weight_kg
+  one row per set in `set_list` (JSON: reps + weight each, weight optional, empty = bodyweight stored as 0; sets/reps/weight_kg
   columns summarise it as count, total reps, heaviest), minutes optional (else 2 per set); cardio = minutes +
   optional distance. Exercise list = `exercises.json` + `custom_exercises`, same override/hidden rules as foods.
 - Calories burned = MET × latest weight (70 kg if none) × hours, an estimate shown with "≈", stored on the entry.

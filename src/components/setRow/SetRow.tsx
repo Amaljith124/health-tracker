@@ -28,7 +28,7 @@ export default function SetRow({ index, repsText, weightText, onChange, onRemove
         <TextField label={TextCopy.addWorkout.reps} value={repsText} onChangeText={(text) => onChange(text, weightText)} keyboardType="number-pad" />
       </View>
       <View style={styles.field}>
-        <TextField label={TextCopy.addWorkout.weight} value={weightText} onChangeText={(text) => onChange(repsText, text)} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
+        <TextField label={TextCopy.addWorkout.weight} value={weightText} onChangeText={(text) => onChange(repsText, text)} placeholder={TextCopy.addWorkout.bodyweightPlaceholder} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />
       </View>
       <View style={styles.remove}>
         {onRemove ? (
