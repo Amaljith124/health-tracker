@@ -1,0 +1,28 @@
+diff --git a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
+index 425e0e0..aaa8d63 100644
+--- a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
++++ b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
+@@ -22,13 +22,8 @@ public final class RNWidgetSizing {
+     private RNWidgetSizing() {}
+ 
+     static Point getSize(Context context, int id) {
+-        String profile = profile(context, id);
+-        SharedPreferences prefs = preferences(context);
+-        if (profile.equals(prefs.getString(id + ":profile", null))) {
+-            int width = prefs.getInt(id + ":width", 0);
+-            int height = prefs.getInt(id + ":height", 0);
+-            if (width > 0 && height > 0) return new Point(width, height);
+-        }
++        // health-tracker patch: sizes measured from tap bounds are ignored. Some launcher taps
++        // (Pixel) report the bounds wrongly and the widget got stuck in its 1-row layout until resized.
+         AppWidgetManager manager = AppWidgetManager.getInstance(context);
+         Point size = selectSize(manager.getAppWidgetOptions(id),
+             context.getResources().getConfiguration().orientation, Build.VERSION.SDK_INT >= 31);
+@@ -105,6 +100,7 @@ public final class RNWidgetSizing {
+     }
+ 
+     static boolean correct(Context context, int id, Intent intent) {
++        if (id > 0) return false; // health-tracker patch: never calibrate from taps (see getSize)
+         if (id <= 0 || !profile(context, id).equals(intent.getStringExtra(PROFILE))) return false;
+         Rect padding = intent.getParcelableExtra(PADDING);
+         Point pixels = inferSize(intent.getSourceBounds(), padding);

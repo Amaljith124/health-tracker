@@ -6,6 +6,15 @@
 export const calculateCalories = (amount: number, per: number, caloriesPerQuantity: number): number =>
   Math.round((amount / per) * caloriesPerQuantity);
 
+// Protein, carbs or fat eaten, the same way: amount / per x grams, to one decimal. null when the food
+// has no value for it (an own food saved without macros).
+// Example: chicken breast has 31 g protein per 100 g, so 150 g = 150 / 100 x 31 = 46.5 g.
+export const calculateMacro = (amount: number, per: number, gramsPerQuantity: number | null): number | null =>
+  gramsPerQuantity === null ? null : Math.round((amount / per) * gramsPerQuantity * 10) / 10;
+
+// Grams shown to the person: whole grams from 10 up, one decimal below.
+export const formatGrams = (grams: number): string => (grams >= 10 ? String(Math.round(grams)) : String(Math.round(grams * 10) / 10));
+
 // Parses a number typed by the person (accepts a comma as decimal separator). NaN when not a number.
 export const parseAmount = (text: string): number => Number(text.replace(',', '.').trim());
 

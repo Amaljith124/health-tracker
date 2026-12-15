@@ -1,15 +1,16 @@
 // Countdown between sets, floating at the bottom of the screen while it runs. The page owns the end
 // time (so it survives re-renders and the app going to the background); this shows what is left,
-// offers the person's own durations (Settings › Rest timer) to restart with, lets them skip, and buzzes
-// once when the rest is over.
+// offers the person's own durations (Settings › Rest timer) to restart with, lets them skip, and
+// vibrates like an alarm when the rest is over (the page also schedules an alarm notification for the
+// same moment, for when the app is in the background: device/RestAlarm.ts).
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, Vibration, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import PressableScale from '../pressableScale/PressableScale';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { motion } from '../../styles/theme';
 import TextCopy from '../../constants/Text';
-import { successHaptic } from '../../device/Haptics';
+import { restAlarmVibration } from '../../constants/data';
 import { durationLabel } from '../../utils/Duration';
 import makeStyles from './restTimerStyles';
 
@@ -36,7 +37,7 @@ export default function RestTimer({ endAt, presets, onChange }: Props) {
 
   useEffect(() => {
     if (endAt && remaining === 0) {
-      successHaptic();
+      Vibration.vibrate(restAlarmVibration);
       onChange(null);
     } else {
       // still resting, or no timer

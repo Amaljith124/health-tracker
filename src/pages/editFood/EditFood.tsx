@@ -1,6 +1,6 @@
 // New / edit food page. Editing a bundled food saves the person's version over it (it can be reset);
 // removing a bundled food hides it; removing their own food deletes it. Past meal entries are never
-// changed because each entry stores its own calories.
+// changed because each entry stores its own calories and macros. Macros are optional: empty = unknown.
 import React, { useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -28,6 +28,9 @@ export default function EditFood() {
   const [unit, setUnit] = useState('g');
   const [perText, setPerText] = useState('100');
   const [caloriesText, setCaloriesText] = useState('');
+  const [proteinText, setProteinText] = useState('');
+  const [carbsText, setCarbsText] = useState('');
+  const [fatText, setFatText] = useState('');
   const [note, setNote] = useState('');
   const [category, setCategory] = useState(customFoodCategory);
   const [hasOverride, setHasOverride] = useState(false);
@@ -44,6 +47,9 @@ export default function EditFood() {
             setUnit(food.unit);
             setPerText(String(food.per));
             setCaloriesText(String(food.calories));
+            setProteinText(food.protein !== null ? String(food.protein) : '');
+            setCarbsText(food.carbs !== null ? String(food.carbs) : '');
+            setFatText(food.fat !== null ? String(food.fat) : '');
             setNote(food.unitNote ? food.unitNote : '');
             setCategory(food.category);
           } else {
@@ -61,10 +67,25 @@ export default function EditFood() {
 
   const per = parseAmount(perText);
   const calories = parseAmount(caloriesText);
+  // an empty macro field means "unknown" (null); anything typed must be a number of 0 or more
+  const macroValue = (text: string): number | null => (text.trim().length > 0 ? parseAmount(text) : null);
+  const macros = [macroValue(proteinText), macroValue(carbsText), macroValue(fatText)];
+  const macrosValid = macros.every((value) => value === null || value >= 0);
 
   const save = () => {
-    if (name.trim().length > 0 && per > 0 && calories >= 0 && caloriesText.trim().length > 0) {
-      const food = { id: id ? id : makeFoodId(name), name: name.trim(), category: category, unit: unit, per: per, calories: calories, unitNote: note.trim() };
+    if (name.trim().length > 0 && per > 0 && calories >= 0 && caloriesText.trim().length > 0 && macrosValid) {
+      const food = {
+        id: id ? id : makeFoodId(name),
+        name: name.trim(),
+        category: category,
+        unit: unit,
+        per: per,
+        calories: calories,
+        protein: macros[0],
+        carbs: macros[1],
+        fat: macros[2],
+        unitNote: note.trim(),
+      };
       saveCustomFoodRequest(food, false)
         .then(() => {
           notify({ type: 'SUCCESS', message: food.name, title: TextCopy.editFood.saved });
@@ -118,6 +139,19 @@ export default function EditFood() {
               <TextField label={TextCopy.editFood.calories} value={caloriesText} onChangeText={setCaloriesText} keyboardType="decimal-pad" suffix={TextCopy.common.kcal} />
             </View>
           </View>
+          <SectionTitle title={TextCopy.editFood.macros} />
+          <View style={pageStyles.row}>
+            <View style={pageStyles.flex}>
+              <TextField label={TextCopy.macros.protein} value={proteinText} onChangeText={setProteinText} keyboardType="decimal-pad" suffix={TextCopy.macros.g} />
+            </View>
+            <View style={pageStyles.flex}>
+              <TextField label={TextCopy.macros.carbs} value={carbsText} onChangeText={setCarbsText} keyboardType="decimal-pad" suffix={TextCopy.macros.g} />
+            </View>
+            <View style={pageStyles.flex}>
+              <TextField label={TextCopy.macros.fat} value={fatText} onChangeText={setFatText} keyboardType="decimal-pad" suffix={TextCopy.macros.g} />
+            </View>
+          </View>
+          <Text style={pageStyles.muted}>{TextCopy.editFood.macrosHint}</Text>
           <TextField label={TextCopy.editFood.note} value={note} onChangeText={setNote} />
           {per > 0 && calories >= 0 && caloriesText ? (
             <Text style={pageStyles.muted}>

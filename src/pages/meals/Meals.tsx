@@ -1,5 +1,6 @@
 // Meals page (home tab): every meal eaten on the selected day, in time order, with the day's
-// calorie total. A meal is any eating occasion: a time, an optional name and the foods eaten then;
+// calorie total and, right under it, protein against the person's protein target (plus carbs and fat).
+// A meal is any eating occasion: a time, an optional name and the foods eaten then;
 // there can be as many as needed in a day. Calories were worked out when each food was saved
 // (amount / per x calories) and are stored with it, so editing the food list never changes past days.
 import React, { useCallback, useEffect, useState } from 'react';
@@ -16,10 +17,12 @@ import ConfirmDialog from '../../components/confirmDialog/ConfirmDialog';
 import HeroCard from '../../components/heroCard/HeroCard';
 import Fab from '../../components/fab/Fab';
 import PressableScale from '../../components/pressableScale/PressableScale';
+import ProteinCard from '../../components/proteinCard/ProteinCard';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { deleteMealEntryRequest, getGoalRequest, getMealsForDayRequest } from '../../datastore/Datastore';
+import { deleteMealEntryRequest, getGoalRequest, getMealsForDayRequest, getProteinTargetRequest } from '../../datastore/Datastore';
+import { formatGrams } from '../../utils/Calories';
 import { goalStatus } from '../../utils/Goal';
 import { unitLabels } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
@@ -41,14 +44,16 @@ export default function Meals() {
   // false until the first load finishes: the screen shows a skeleton instead of a loader
   const [loaded, setLoaded] = useState(false);
   const [goal, setGoal] = useState<CalorieGoal | null>(null);
+  const [proteinTarget, setProteinTarget] = useState<number | null>(null);
 
   const loadMeals = () => {
     getMealsForDayRequest(date)
       .then((rows) => {
         setMeals(rows);
-        getGoalRequest()
+        Promise.all([getGoalRequest(), getProteinTargetRequest()])
           .then((saved) => {
-            setGoal(saved);
+            setGoal(saved[0]);
+            setProteinTarget(saved[1]);
             setLoaded(true);
           })
           .catch((error) => {
@@ -95,6 +100,8 @@ export default function Meals() {
 
   const total = meals.reduce((sum, meal) => sum + meal.calories, 0);
   const foodCount = meals.reduce((sum, meal) => sum + meal.entries.length, 0);
+  const allEntries = meals.reduce<MealEntry[]>((list, meal) => [...list, ...meal.entries], []);
+  const macroTotal = (key: 'protein' | 'carbs' | 'fat'): number => allEntries.reduce((sum, entry) => sum + (entry[key] ? Number(entry[key]) : 0), 0);
   const status = goal ? goalStatus(goal, total) : null;
   let caption = '';
   if (goal && status) {
@@ -127,6 +134,16 @@ export default function Meals() {
             { label: TextCopy.meals.lastStat, value: lastMeal },
           ]}
         /> : null}
+        {loaded ? (
+          <ProteinCard
+            protein={macroTotal('protein')}
+            carbs={macroTotal('carbs')}
+            fat={macroTotal('fat')}
+            target={proteinTarget}
+            missing={allEntries.some((entry) => entry.protein === null)}
+            onSetTarget={() => router.push('/profile')}
+          />
+        ) : null}
         {loaded && meals.length === 0 ? (
           <Card>
             <EmptyState icon="restaurant-outline" message={TextCopy.meals.empty} />
@@ -152,7 +169,10 @@ export default function Meals() {
               <EntryRow
                 key={entry.id}
                 title={entry.foodName}
-                detail={entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit)}
+                detail={
+                  entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit) +
+                  (entry.protein !== null ? '  ·  ' + formatGrams(entry.protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort : '')
+                }
                 value={Math.round(entry.calories) + ' ' + TextCopy.common.kcal}
                 onDelete={() => setToDelete(entry)}
               />

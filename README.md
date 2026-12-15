@@ -2,15 +2,15 @@
 
 Personal Android app to log what you eat and your workouts.
 
-- **Meals:** as many meals a day as you like, each with the time you ate. Search 345 bundled foods, enter the amount, calories = amount / per × calories (plain maths, no AI, works offline).
+- **Meals:** as many meals a day as you like, each with the time you ate. Search 345 bundled foods, enter the amount, calories = amount / per × calories (plain maths, no AI, works offline). Protein, carbs and fat the same way; protein is shown up front against your own daily protein target.
 - **Food list:** add your own foods or correct calories; export/import the list as JSON; it's included in the Google Drive backup.
 - **Calendar:** month view with calories, workouts and weigh-ins per day.
 - **Light / dark mode:** follow the phone or pick one.
 - **Calorie goal:** your own daily target as a limit, deficit or surplus (with an optional suggestion from your profile); calories left/over shown on Meals, Insights and the widget.
-- **Home screen widget:** glass style, resizable from a 1×1 tile or 1-row strip up to a large card; shows today's calories, goal progress and an "Add meal" button (long-press the home screen › Widgets › Health Tracker).
-- **Workouts:** 373 bundled exercises (machines, cables, free weights, bodyweight, cardio; searchable by nickname and filterable by muscle) plus your own, with muscle groups. Strength = sets × reps × weight (0 = bodyweight); cardio = minutes + optional distance. Estimated calories burned (MET × weight × time). Per-set reps and weight (empty = bodyweight). Templates like "Push Day" start in one tap, with a rest timer between sets.
+- **Home screen widget:** glass style, resizable from a 1×1 tile or 1-row strip up to a large card; shows today's calories, protein, goal progress and an "Add meal" button (long-press the home screen › Widgets › Health Tracker).
+- **Workouts:** 373 bundled exercises (machines, cables, free weights, bodyweight, cardio; searchable by nickname and filterable by muscle) plus your own, with muscle groups. Strength = sets × reps × weight (0 = bodyweight); cardio = minutes + optional distance. Estimated calories burned (MET × weight × time). Per-set reps and weight (empty = bodyweight). Templates like "Push Day" start in one tap, with a rest timer between sets; swap, remove or add exercises for that session without changing the template. The rest end rings like an alarm (sound + vibration, also in the background), and an ongoing notification shows the countdown and the current / next exercise on the lock screen and, on Android 16 (Live Updates), the always-on display.
 - **Profile:** name, sex, age, height, and a weight history (one entry per day).
-- **Dashboard:** this week (average calories, days on goal, muscle groups, weight change), then the last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days, muscles trained this week.
+- **Dashboard:** this week (average calories, average protein, days on goal, muscle groups, weight change), then the last 30 days: weight trend, calories per day, most eaten foods, workout minutes per day, workout days, muscles trained this week.
 - **Reminders:** three daily meal reminders and a workout reminder (times editable).
 - **Backup:** export/import a file (works everywhere) and Google Drive backup (installed app only, needs setup below).
 

@@ -1,0 +1,7 @@
+{
+  "name": "workout-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ongoing workout notification (Android Live Update): rest countdown, current and next exercise, progress. Shows on the lock screen and always-on display.",
+  "main": "index.ts"
+}

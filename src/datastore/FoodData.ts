@@ -6,9 +6,23 @@ import { foodSearchLimit } from '../constants/data';
 
 const bundledFoods: Food[] = foodFile.foods;
 
+// Bundled foods with their macros always present (every bundled food has them); used to fill old entries.
+export const bundledFoodList: (Food & { protein: number; carbs: number; fat: number })[] = foodFile.foods;
+
 export const isBundledFood = (id: string): boolean => bundledFoods.some((food) => food.id === id);
 
 export const getBundledFood = (id: string): Food | undefined => bundledFoods.find((food) => food.id === id);
+
+// A macro of an edited bundled food: the person's value, or the bundled one when they left it empty.
+const macroOf = (own: number | null, bundled: Food | undefined, key: 'protein' | 'carbs' | 'fat'): number | null => {
+  if (own !== null && own !== undefined) {
+    return own;
+  } else if (bundled) {
+    return bundled[key];
+  } else {
+    return null;
+  }
+};
 
 // The list the app uses: the person's own new foods first, then bundled foods with their edits
 // applied, without the ones they removed.
@@ -28,6 +42,9 @@ export const mergeFoods = (custom: CustomFood[]): Food[] => {
     unit: food.unit,
     per: food.per,
     calories: food.calories,
+    protein: macroOf(food.protein, getBundledFood(food.id), 'protein'),
+    carbs: macroOf(food.carbs, getBundledFood(food.id), 'carbs'),
+    fat: macroOf(food.fat, getBundledFood(food.id), 'fat'),
     unitNote: food.unitNote ? food.unitNote : undefined,
   }));
 };

@@ -1,6 +1,6 @@
 // Add food page (opened from a meal): search the food list (bundled + the person's own foods), pick a
-// food, type the amount eaten and see the calories before saving. Calories = amount / per x calories
-// (utils/Calories.ts). A food that is missing can be created from here; it is saved to the person's
+// food, type the amount eaten and see the calories and macros before saving. Calories = amount / per x
+// calories, and the same for protein, carbs and fat (utils/Calories.ts). A food that is missing can be created from here; it is saved to the person's
 // food list and appears in this search from then on.
 import React, { useCallback, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
@@ -19,7 +19,8 @@ import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { addMealEntryRequest, getFoodsRequest } from '../../datastore/Datastore';
 import { searchFoods } from '../../datastore/FoodData';
-import { calculateCalories, parseAmount } from '../../utils/Calories';
+import { calculateCalories, calculateMacro, formatGrams, parseAmount } from '../../utils/Calories';
+import MacroRow from '../../components/macroRow/MacroRow';
 import { unitLabels } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
@@ -45,6 +46,9 @@ export default function AddFood() {
 
   const amount = parseAmount(amountText);
   const calories = food && amount > 0 ? calculateCalories(amount, food.per, food.calories) : 0;
+  const protein = food ? calculateMacro(amount > 0 ? amount : 0, food.per, food.protein) : null;
+  const carbs = food ? calculateMacro(amount > 0 ? amount : 0, food.per, food.carbs) : null;
+  const fat = food ? calculateMacro(amount > 0 ? amount : 0, food.per, food.fat) : null;
 
   const loadFoods = () => {
     getFoodsRequest()
@@ -69,10 +73,14 @@ export default function AddFood() {
 
   const save = () => {
     if (food && amount > 0) {
-      addMealEntryRequest({ mealId: mealId, date: date, foodId: food.id, foodName: food.name, amount: amount, unit: food.unit, calories: calories })
+      addMealEntryRequest({ mealId: mealId, date: date, foodId: food.id, foodName: food.name, amount: amount, unit: food.unit, calories: calories, protein: protein, carbs: carbs, fat: fat })
         .then((message) => {
           refreshTodayWidget();
-          notify({ type: 'SUCCESS', message: food.name + ', ' + calories + ' ' + TextCopy.common.kcal, title: message });
+          notify({
+            type: 'SUCCESS',
+            message: food.name + ', ' + calories + ' ' + TextCopy.common.kcal + (protein !== null ? ', ' + formatGrams(protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort : ''),
+            title: message,
+          });
           router.back();
         })
         .catch((error) => {
@@ -94,7 +102,8 @@ export default function AddFood() {
           <Card>
             <Text style={styles.selectedName}>{food.name}</Text>
             <Text style={pageStyles.muted}>
-              {food.calories} {TextCopy.common.kcal} {TextCopy.addFood.per} {food.per} {unit}
+              {food.calories} {TextCopy.common.kcal}
+              {food.protein !== null ? ' · ' + formatGrams(food.protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort : ''} {TextCopy.addFood.per} {food.per} {unit}
               {food.unitNote ? ' · ' + food.unitNote : ''}
             </Text>
             <View style={pageStyles.spacer} />
@@ -108,6 +117,8 @@ export default function AddFood() {
                 {amount > 0 ? amount : 0} ÷ {food.per} × {food.calories}
               </Text>
             </View>
+            <MacroRow protein={protein} carbs={carbs} fat={fat} />
+            {food.protein === null ? <Text style={[pageStyles.muted, styles.macroNote]}>{TextCopy.macros.noMacros}</Text> : null}
           </Card>
           <AppButton title={TextCopy.common.save} icon="checkmark" onPress={save} />
           <AppButton title={TextCopy.common.cancel} variant="ghost" onPress={() => setFood(null)} />
@@ -142,7 +153,9 @@ export default function AddFood() {
                 <View style={pageStyles.flex}>
                   <Text style={styles.foodName}>{item.name}</Text>
                   <Text style={pageStyles.muted} numberOfLines={1}>
-                    {item.calories} {TextCopy.common.kcal} / {item.per} {unitLabels[item.unit] ? unitLabels[item.unit] : item.unit}
+                    {item.calories} {TextCopy.common.kcal}
+                    {item.protein !== null ? ' · ' + formatGrams(item.protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort : ''} / {item.per}{' '}
+                    {unitLabels[item.unit] ? unitLabels[item.unit] : item.unit}
                     {item.unitNote ? ' · ' + item.unitNote : ''}
                   </Text>
                 </View>

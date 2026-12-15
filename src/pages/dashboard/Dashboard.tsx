@@ -1,5 +1,5 @@
 // Dashboard page: the last 30 days at a glance.
-// - this week (last 7 days): average calories, days on goal, muscle groups trained, weight change
+// - this week (last 7 days): average calories, average protein, days on goal, muscle groups trained, weight change
 // - workout days and average calories as headline numbers
 // - weight trend (from the weight history on the Profile page)
 // - calories per day and the most eaten foods (food habits)
@@ -94,6 +94,7 @@ export default function Dashboard() {
   // This week: days with food logged, how many met the goal, and the first-to-last weigh-in change.
   const weekFoodDays = week.filter((day) => day.calories > 0);
   const weekAvg = weekFoodDays.length > 0 ? Math.round(weekFoodDays.reduce((sum, day) => sum + day.calories, 0) / weekFoodDays.length) : 0;
+  const weekProtein = weekFoodDays.length > 0 ? Math.round(weekFoodDays.reduce((sum, day) => sum + day.protein, 0) / weekFoodDays.length) : 0;
   const weekOnGoal = goal ? weekFoodDays.filter((day) => goalStatus(goal, day.calories).good).length : 0;
   const weekWeights = week.filter((day) => day.weightKg !== null).sort((a, b) => a.date.localeCompare(b.date));
   const weightChange =
@@ -108,6 +109,9 @@ export default function Dashboard() {
           <View style={styles.summaryTiles}>
             <StatTile icon="flame-outline" label={TextCopy.summary.avgCalories} value={weekAvg > 0 ? String(weekAvg) : '-'} />
             <StatTile icon="flag-outline" label={TextCopy.summary.onGoal} value={goal ? weekOnGoal + ' / ' + summaryDays : '-'} />
+          </View>
+          <View style={styles.summaryTiles}>
+            <StatTile icon="egg-outline" label={TextCopy.summary.avgProtein} value={weekProtein > 0 ? weekProtein + ' ' + TextCopy.macros.g : '-'} />
           </View>
           <View style={styles.summaryTiles}>
             <StatTile icon="body-outline" label={TextCopy.summary.muscles} value={String(muscleWeek.length)} />
