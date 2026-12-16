@@ -103,3 +103,6 @@ export const restAlarmChannelId = 'rest-alarm';
 export const restAlarmId = 'rest-alarm';
 // Vibration when the rest ends, in ms: wait, buzz, pause, buzz... (about 2.5 s, like an alarm)
 export const restAlarmVibration = [0, 600, 250, 600, 250, 800];
+
+// Lock screen / always-on display features, all on until the person turns one off.
+export const defaultAodSettings = { workout: true, today: true, restAlarm: true };

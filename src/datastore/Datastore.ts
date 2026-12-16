@@ -21,11 +21,12 @@ import {
   Profile,
   WeightEntry,
   RestTimerSettings,
+  AodSettings,
   Workout,
   WorkoutTemplate,
   Exercise,
 } from '../types/Models';
-import { backupVersion, defaultRestTimer, topFoodsCount } from '../constants/data';
+import { backupVersion, defaultAodSettings, defaultRestTimer, topFoodsCount } from '../constants/data';
 import { bundledFoodList, mergeFoods } from './FoodData';
 import { mergeExercises } from './ExerciseData';
 
@@ -1273,6 +1274,37 @@ export const saveProteinTargetRequest = (grams: number | null): Promise<string> 
       .catch(function (err) {
         console.error('[Datastore.saveProteinTargetRequest] failed', grams, err);
         reject({ message: 'Could not save your protein target' });
+      });
+  });
+};
+
+// Lock screen / always-on display switches; missing keys (older saves) count as on.
+export const getAodSettingsRequest = (): Promise<AodSettings> => {
+  return new Promise(function (resolve, reject) {
+    getSettingsRequest()
+      .then(function (settings) {
+        if (settings.aod) {
+          resolve({ ...defaultAodSettings, ...JSON.parse(settings.aod) });
+        } else {
+          resolve(defaultAodSettings);
+        }
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getAodSettingsRequest] failed', err);
+        reject({ message: 'Could not load the lock screen settings' });
+      });
+  });
+};
+
+export const saveAodSettingsRequest = (aod: AodSettings): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    saveSettingRequest('aod', JSON.stringify(aod))
+      .then(function () {
+        resolve('Saved');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveAodSettingsRequest] failed', err);
+        reject({ message: 'Could not save the lock screen settings' });
       });
   });
 };

@@ -1,9 +1,11 @@
 // The ongoing workout notification (native module modules/workout-live): rest countdown, current and
 // next exercise and progress. Android 16 promotes it to a Live Update, so it shows in the status bar
-// chip, on the lock screen and on the always-on display. Does nothing in Expo Go or off Android.
+// chip, on the lock screen and on the always-on display. Does nothing in Expo Go or off Android, or when
+// the person turned it off in Settings › Lock screen.
 import { Platform } from 'react-native';
 import WorkoutLiveModule from '../../modules/workout-live';
 import TextCopy from '../constants/Text';
+import { getAodSettingsRequest } from '../datastore/Datastore';
 
 export type WorkoutLiveState = {
   // e.g. "Rest · Next: Incline bench press" or "Now: Squat"
@@ -17,7 +19,16 @@ export type WorkoutLiveState = {
 
 export const showWorkoutLive = (state: WorkoutLiveState): void => {
   if (Platform.OS === 'android' && WorkoutLiveModule) {
-    WorkoutLiveModule.show(state.title, state.text, state.restEndAt ? state.restEndAt : 0, state.done, state.total, TextCopy.live.channel);
+    const module = WorkoutLiveModule;
+    getAodSettingsRequest()
+      .then((aod) => {
+        if (aod.workout) {
+          module.show(state.title, state.text, state.restEndAt ? state.restEndAt : 0, state.done, state.total, TextCopy.live.channel);
+        } else {
+          module.hide();
+        }
+      })
+      .catch((error) => console.error('[WorkoutLive.showWorkoutLive] load settings failed', error));
   } else {
     // no native module (Expo Go): the in-app timer is all there is
   }

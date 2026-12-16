@@ -5,6 +5,8 @@ import { requireOptionalNativeModule } from 'expo';
 type WorkoutLiveModule = {
   show(title: string, text: string, endAt: number, done: number, total: number, channelName: string): void;
   hide(): void;
+  showToday(title: string, text: string, percent: number, channelName: string): void;
+  hideToday(): void;
 };
 
 export default requireOptionalNativeModule<WorkoutLiveModule>('WorkoutLive');

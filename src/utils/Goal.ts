@@ -1,6 +1,7 @@
 // Calorie goal maths: plain arithmetic, no estimation beyond the published formula below.
 import { CalorieGoal, Profile } from '../types/Models';
 import { suggestedDeficit, suggestedSurplus, suggestionActivityFactor } from '../constants/data';
+import TextCopy from '../constants/Text';
 
 // Mifflin-St Jeor resting energy (kcal/day): 10 x kg + 6.25 x cm - 5 x age + 5 (male) / -161 (female).
 // "Other" uses the midpoint of the two. Times a light-activity factor gives a maintenance estimate.
@@ -35,5 +36,20 @@ export const goalStatus = (goal: CalorieGoal, eaten: number): { difference: numb
     return { difference: difference, good: difference <= 0, progress: progress };
   } else {
     return { difference: difference, good: difference >= 0, progress: progress };
+  }
+};
+
+// The short goal line the widget and the lock screen show: "593 kcal left", "120 kcal over", "300 kcal
+// to go", "goal reached", or "No goal set".
+export const goalLine = (goal: CalorieGoal | null, eaten: number): string => {
+  if (goal) {
+    const status = goalStatus(goal, eaten);
+    if (goal.mode === 'surplus') {
+      return status.difference > 0 ? status.difference + ' ' + TextCopy.common.kcal + ' ' + TextCopy.goal.toGo : TextCopy.goal.reached;
+    } else {
+      return Math.abs(status.difference) + ' ' + TextCopy.common.kcal + ' ' + (status.difference >= 0 ? TextCopy.goal.left : TextCopy.goal.over);
+    }
+  } else {
+    return TextCopy.widget.noGoal;
   }
 };
