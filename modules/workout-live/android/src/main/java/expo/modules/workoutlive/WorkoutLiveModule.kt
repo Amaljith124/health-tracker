@@ -62,8 +62,10 @@ class WorkoutLiveModule : Module() {
 
     // Android's page where the person allows Live updates for this app (its notification page before Android 16).
     Function("openLiveUpdateSettings") {
-      val promoted = Intent(if (Build.VERSION.SDK_INT >= 36) Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-      val intent = if (promoted.resolveActivity(context.packageManager) != null) promoted else Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+      // The constant is not in the public SDK stubs, so its value is spelled out (Settings.java, Android 16).
+      val actions = if (Build.VERSION.SDK_INT >= 36) listOf(PROMOTION_SETTINGS_ACTION) else listOf()
+      val promoted = actions.map { Intent(it) }.firstOrNull { it.resolveActivity(context.packageManager) != null }
+      val intent = promoted ?: Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
       intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       context.startActivity(intent)
@@ -167,5 +169,6 @@ class WorkoutLiveModule : Module() {
     private const val TODAY_CHANNEL_ID = "today-summary-2"
     private const val OLD_TODAY_CHANNEL_ID = "today-summary"
     private const val TODAY_NOTIFICATION_ID = 4712
+    private const val PROMOTION_SETTINGS_ACTION = "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS"
   }
 }
