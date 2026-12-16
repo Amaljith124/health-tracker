@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -45,15 +46,49 @@ class WorkoutLiveModule : Module() {
     Function("hideToday") {
       manager.cancel(TODAY_NOTIFICATION_ID)
     }
+
+    // What stands between the app and the always-on display, for the Lock screen settings page.
+    Function("status") {
+      val promotedSupported = Build.VERSION.SDK_INT >= 36
+      val today = manager.activeNotifications.firstOrNull { it.id == TODAY_NOTIFICATION_ID }
+      mapOf(
+        "notifications" to manager.areNotificationsEnabled(),
+        "liveUpdatesSupported" to promotedSupported,
+        "liveUpdates" to (promotedSupported && manager.canPostPromotedNotifications()),
+        "todayShown" to (today != null),
+        "todayPromoted" to (today != null && promotedSupported && (today.notification.flags and Notification.FLAG_PROMOTED_ONGOING) != 0)
+      )
+    }
+
+    // Android's page where the person allows Live updates for this app (its notification page before Android 16).
+    Function("openLiveUpdateSettings") {
+      val promoted = Intent(if (Build.VERSION.SDK_INT >= 36) Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+      val intent = if (promoted.resolveActivity(context.packageManager) != null) promoted else Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+      intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      context.startActivity(intent)
+    }
   }
 
-  // LOW: no sound or buzz on every update; Live Updates only need it above MIN.
-  private fun ensureChannel(id: String, name: String) {
+  // DEFAULT importance with no sound and no vibration. LOW made the notifications "silent", and Pixel hides
+  // silent notifications on the lock screen and always-on display by default (v1.8.0 bug). A channel's
+  // importance cannot be raised once created, so the channels got new ids and the old ones are deleted.
+  private fun ensureChannel(id: String, oldId: String, name: String) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      if (manager.getNotificationChannel(oldId) != null) {
+        manager.deleteNotificationChannel(oldId)
+      } else {
+        // already moved to the new channel
+      }
       if (manager.getNotificationChannel(id) == null) {
-        val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_LOW)
+        val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT)
+        channel.setSound(null, null)
+        channel.enableVibration(false)
         channel.setShowBadge(false)
+        channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         manager.createNotificationChannel(channel)
+      } else {
+        // exists; the person may have changed it in Android settings, which we keep
       }
     }
   }
@@ -86,7 +121,7 @@ class WorkoutLiveModule : Module() {
   }
 
   private fun showToday(title: String, text: String, percent: Int, channelName: String) {
-    ensureChannel(TODAY_CHANNEL_ID, channelName)
+    ensureChannel(TODAY_CHANNEL_ID, OLD_TODAY_CHANNEL_ID, channelName)
     val builder = baseBuilder(TODAY_CHANNEL_ID, title, text).setShowWhen(false)
     if (percent >= 0) {
       val value = percent.coerceIn(0, 100)
@@ -100,7 +135,7 @@ class WorkoutLiveModule : Module() {
   }
 
   private fun show(title: String, text: String, endAt: Long, done: Int, total: Int, channelName: String) {
-    ensureChannel(CHANNEL_ID, channelName)
+    ensureChannel(CHANNEL_ID, OLD_CHANNEL_ID, channelName)
     val builder = baseBuilder(CHANNEL_ID, title, text)
 
     if (endAt > System.currentTimeMillis()) {
@@ -126,9 +161,11 @@ class WorkoutLiveModule : Module() {
   }
 
   companion object {
-    private const val CHANNEL_ID = "workout-live"
+    private const val CHANNEL_ID = "workout-live-2"
+    private const val OLD_CHANNEL_ID = "workout-live"
     private const val NOTIFICATION_ID = 4711
-    private const val TODAY_CHANNEL_ID = "today-summary"
+    private const val TODAY_CHANNEL_ID = "today-summary-2"
+    private const val OLD_TODAY_CHANNEL_ID = "today-summary"
     private const val TODAY_NOTIFICATION_ID = 4712
   }
 }

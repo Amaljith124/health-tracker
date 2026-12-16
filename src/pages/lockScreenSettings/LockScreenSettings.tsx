@@ -1,12 +1,18 @@
 // Lock screen & always-on display settings (from Settings): an on/off switch for each thing the app
 // shows outside the app: the workout notification, today's calories and protein, and the rest alarm.
 // Each change saves at once and applies straight away (today's notification appears or goes).
+// A "Phone check" card shows what Android allows (notifications, Live updates, whether today's summary is
+// posted and promoted), re-read when the person comes back from Android settings, with a button to fix it.
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { AppState, ScrollView, Text, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import Card from '../../components/card/Card';
 import Segmented from '../../components/segmented/Segmented';
 import ScreenSkeleton from '../../components/screenSkeleton/ScreenSkeleton';
+import StatusRow from '../../components/statusRow/StatusRow';
+import AppButton from '../../components/appButton/AppButton';
+import { getLiveStatus, openLiveUpdateSettings } from '../../device/LiveStatus';
+import { LiveStatus } from '../../../modules/workout-live';
 import { useNotification } from '../../contexts/NotificationContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { getAodSettingsRequest, saveAodSettingsRequest } from '../../datastore/Datastore';
@@ -21,6 +27,8 @@ import makeStyles from './lockScreenSettingsStyles';
 
 type SwitchKey = keyof AodSettings;
 
+const STATUS_DELAY_MS = 600;
+
 const switches: { key: SwitchKey; title: string; hint: string }[] = [
   { key: 'workout', title: TextCopy.lockScreen.workout, hint: TextCopy.lockScreen.workoutHint },
   { key: 'today', title: TextCopy.lockScreen.today, hint: TextCopy.lockScreen.todayHint },
@@ -34,6 +42,20 @@ export default function LockScreenSettings() {
   const [aod, setAod] = useState<AodSettings>(defaultAodSettings);
   // false until the saved settings have loaded
   const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState<LiveStatus | null>(null);
+
+  // Re-read when the app comes back to the front (the person may have changed Android settings).
+  useEffect(() => {
+    setStatus(getLiveStatus());
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        setStatus(getLiveStatus());
+      } else {
+        // in the background: nothing to read
+      }
+    });
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     getAodSettingsRequest()
@@ -69,6 +91,8 @@ export default function LockScreenSettings() {
           }
         })
         .catch((error) => console.error('[LockScreenSettings.applyChange] permission failed', key, error));
+      // the notification is posted a moment after the save; read the check list again after that
+      setTimeout(() => setStatus(getLiveStatus()), STATUS_DELAY_MS);
     } else {
       // turned off: no permission needed
     }
@@ -105,6 +129,23 @@ export default function LockScreenSettings() {
                 />
               </Card>
             ))}
+            {status ? (
+              <Card title={TextCopy.lockScreen.statusTitle} subtitle={TextCopy.lockScreen.statusHint}>
+                <StatusRow label={TextCopy.lockScreen.statusNotifications} ok={status.notifications} />
+                <StatusRow
+                  label={status.liveUpdatesSupported ? TextCopy.lockScreen.statusLiveUpdates : TextCopy.lockScreen.statusLiveUnsupported}
+                  ok={status.liveUpdates}
+                />
+                <StatusRow label={aod.today ? TextCopy.lockScreen.statusTodayShown : TextCopy.lockScreen.statusOff} ok={status.todayShown} />
+                <StatusRow label={TextCopy.lockScreen.statusTodayPromoted} ok={status.todayPromoted} />
+                <View style={styles.action}>
+                  <AppButton title={TextCopy.lockScreen.allowLive} icon="settings-outline" variant="secondary" onPress={openLiveUpdateSettings} />
+                </View>
+              </Card>
+            ) : (
+              // Expo Go or not Android: no native check
+              null
+            )}
             <Text style={pageStyles.muted}>{TextCopy.lockScreen.liveHint}</Text>
           </View>
         ) : (

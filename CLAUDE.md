@@ -116,7 +116,9 @@ everything → `contexts, constants, utils, styles, types`.
   session only (`sessionIds` state, `ExercisePicker`); it never saves the template.
 - Lock screen / always-on display: settings key `aod` (`{ workout, today, restAlarm }`, `getAodSettingsRequest`,
   defaults in data.ts), edited on the `lock-screen` page (Settings › Lock screen & always-on display). Each feature
-  checks its own switch. `refreshTodayWidget()` also refreshes the "today" Live Update (`refreshTodayLive`).
+  checks its own switch. The page's "Phone check" card reads `device/LiveStatus.ts` (notifications, Live updates
+  allowed, today posted/promoted). Ongoing channels are IMPORTANCE_DEFAULT with no sound: LOW counts as silent and
+  Pixel hides silent notifications on the lock screen / AOD. `refreshTodayWidget()` also refreshes the "today" Live Update (`refreshTodayLive`).
 - Never log tokens.
 
 ## 4. Workflows
