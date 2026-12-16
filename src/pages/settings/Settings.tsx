@@ -257,6 +257,13 @@ export default function Settings() {
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </PressableScale>
         </Card>
+        <Card title={TextCopy.lockScreen.title} subtitle={TextCopy.lockScreen.hint}>
+          <PressableScale style={styles.linkRow} onPress={() => router.push('/lock-screen')}>
+            <Ionicons name="phone-portrait-outline" size={20} color={colors.primary} />
+            <Text style={[pageStyles.body, pageStyles.flex]}>{TextCopy.lockScreen.open}</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </PressableScale>
+        </Card>
         <Card title={TextCopy.settings.fileTitle}>
           <View style={pageStyles.row}>
             <View style={pageStyles.flex}>

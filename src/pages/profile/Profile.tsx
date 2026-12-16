@@ -168,6 +168,7 @@ export default function Profile() {
       saveProteinTargetRequest(target)
         .then((message) => {
           notify({ type: 'SUCCESS', message: target + ' ' + TextCopy.macros.g, title: message });
+          refreshTodayWidget();
         })
         .catch((error) => {
           console.error('[Profile.saveProteinTarget] save failed', target, error);
@@ -183,6 +184,7 @@ export default function Profile() {
       .then((message) => {
         setProteinText('');
         notify({ type: 'SUCCESS', message: message, title: TextCopy.proteinGoal.title });
+        refreshTodayWidget();
       })
       .catch((error) => {
         console.error('[Profile.clearProteinTarget] remove failed', error);

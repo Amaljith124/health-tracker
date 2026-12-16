@@ -30,7 +30,7 @@ src/
 ├── app/                 Expo Router routes (the App.js of the web sites). Each file only renders a page.
 │   ├── _layout.tsx      providers (Loader → Notification) + the Stack of every route
 │   ├── (tabs)/          bottom tabs: index (Meals), workouts, calendar, dashboard (Insights), profile
-│   ├── edit-meal, add-food, add-workout, edit-exercise, edit-template, run-template, settings, rest-timer, foods, edit-food, +not-found
+│   ├── edit-meal, add-food, add-workout, edit-exercise, edit-template, run-template, settings, rest-timer, lock-screen, foods, edit-food, +not-found
 ├── config/Config.ts     Google client id, Drive URLs, database name
 ├── datastore/           ⇐ replaces Webservice.js for local data
 │   ├── Datastore.ts     the ONLY file that touches SQLite; one exported <action>Request per operation
@@ -39,7 +39,8 @@ src/
 ├── webservices/Webservice.ts   the ONLY file that calls a server (Google Drive appDataFolder)
 ├── session/User.ts      Google sign-in session (the stand-in for localStorage token/user)
 ├── device/              phone features: Reminders.ts (notifications), BackupFile.ts (export/import), HomeWidget.ts (refresh widget),
-│                        RestAlarm.ts (rest-end alarm), WorkoutLive.ts (ongoing workout notification), NotificationHandler.ts
+│                        RestAlarm.ts (rest-end alarm), WorkoutLive.ts (ongoing workout notification),
+│                        TodayLive.ts (today's calories/protein as a Live Update), NotificationHandler.ts
 ├── widget/              home screen widget: TodayWidget.tsx (layout), renderTodayWidget.tsx (data → widget),
 │                        widgetTaskHandler.tsx (headless entry Android calls); registered in /index.ts
 ├── contexts/            ThemeContext (light/dark/system), LoaderContext, NotificationContext (toasts)
@@ -113,6 +114,9 @@ everything → `contexts, constants, utils, styles, types`.
 - Workout pages use `useRestTimer` (alarm notification at rest end, exact `alarmClock` delivery) and
   `showWorkoutLive`/`hideWorkoutLive` while open. A running template can swap/remove/add exercises for the
   session only (`sessionIds` state, `ExercisePicker`); it never saves the template.
+- Lock screen / always-on display: settings key `aod` (`{ workout, today, restAlarm }`, `getAodSettingsRequest`,
+  defaults in data.ts), edited on the `lock-screen` page (Settings › Lock screen & always-on display). Each feature
+  checks its own switch. `refreshTodayWidget()` also refreshes the "today" Live Update (`refreshTodayLive`).
 - Never log tokens.
 
 ## 4. Workflows

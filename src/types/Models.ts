@@ -182,3 +182,13 @@ export type BackupData = {
   weights: WeightEntry[];
   settings: Record<string, string>;
 };
+
+// What may show on the lock screen / always-on display (Settings › Lock screen), each on its own switch.
+export type AodSettings = {
+  // the ongoing workout notification (rest countdown, current and next exercise)
+  workout: boolean;
+  // today's calories, goal and protein as an ongoing notification (the widget's numbers)
+  today: boolean;
+  // the alarm notification when a rest ends (sound + vibration)
+  restAlarm: boolean;
+};

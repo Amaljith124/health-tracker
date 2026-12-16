@@ -16,6 +16,8 @@ import expo.modules.kotlin.modules.ModuleDefinition
 // counting with the app in the background), the current and next exercise, and progress through the
 // routine. It asks Android 16+ to promote it to a Live Update, which is what shows it in the status bar
 // chip, on the lock screen and on the always-on display. Older Android shows a normal notification.
+// A second, separate notification ("today") shows the day's calories, goal and protein the same way,
+// for the person who wants their home screen widget's numbers on the always-on display too.
 class WorkoutLiveModule : Module() {
   private val context: Context
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -34,19 +36,31 @@ class WorkoutLiveModule : Module() {
     Function("hide") {
       manager.cancel(NOTIFICATION_ID)
     }
+
+    // percent: progress to the calorie goal, 0-100, or -1 for no bar.
+    Function("showToday") { title: String, text: String, percent: Int, channelName: String ->
+      showToday(title, text, percent, channelName)
+    }
+
+    Function("hideToday") {
+      manager.cancel(TODAY_NOTIFICATION_ID)
+    }
   }
 
-  private fun show(title: String, text: String, endAt: Long, done: Int, total: Int, channelName: String) {
+  // LOW: no sound or buzz on every update; Live Updates only need it above MIN.
+  private fun ensureChannel(id: String, name: String) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-        // LOW: no sound or buzz on every update; Live Updates only need it above MIN.
-        val channel = NotificationChannel(CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_LOW)
+      if (manager.getNotificationChannel(id) == null) {
+        val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_LOW)
         channel.setShowBadge(false)
         manager.createNotificationChannel(channel)
       }
     }
+  }
+
+  private fun baseBuilder(channelId: String, title: String, text: String): Notification.Builder {
     val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      Notification.Builder(context, CHANNEL_ID)
+      Notification.Builder(context, channelId)
     } else {
       @Suppress("DEPRECATION")
       Notification.Builder(context)
@@ -59,12 +73,35 @@ class WorkoutLiveModule : Module() {
       .setOnlyAlertOnce(true)
       .setCategory(Notification.CATEGORY_PROGRESS)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
-
     val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
     if (launch != null) {
       launch.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
       builder.setContentIntent(PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
     }
+    // Notification.EXTRA_REQUEST_PROMOTED_ONGOING (Android 16): request a Live Update. Ignored by older versions.
+    val extras = Bundle()
+    extras.putBoolean("android.requestPromotedOngoing", true)
+    builder.addExtras(extras)
+    return builder
+  }
+
+  private fun showToday(title: String, text: String, percent: Int, channelName: String) {
+    ensureChannel(TODAY_CHANNEL_ID, channelName)
+    val builder = baseBuilder(TODAY_CHANNEL_ID, title, text).setShowWhen(false)
+    if (percent >= 0) {
+      val value = percent.coerceIn(0, 100)
+      if (Build.VERSION.SDK_INT >= 36) {
+        builder.setStyle(Notification.ProgressStyle().setProgressSegments(listOf(Notification.ProgressStyle.Segment(100))).setProgress(value))
+      } else {
+        builder.setProgress(100, value, false)
+      }
+    }
+    manager.notify(TODAY_NOTIFICATION_ID, builder.build())
+  }
+
+  private fun show(title: String, text: String, endAt: Long, done: Int, total: Int, channelName: String) {
+    ensureChannel(CHANNEL_ID, channelName)
+    val builder = baseBuilder(CHANNEL_ID, title, text)
 
     if (endAt > System.currentTimeMillis()) {
       builder.setWhen(endAt).setShowWhen(true).setUsesChronometer(true)
@@ -85,16 +122,13 @@ class WorkoutLiveModule : Module() {
       }
     }
 
-    // Notification.EXTRA_REQUEST_PROMOTED_ONGOING (Android 16): request a Live Update. Ignored by older versions.
-    val extras = Bundle()
-    extras.putBoolean("android.requestPromotedOngoing", true)
-    builder.addExtras(extras)
-
     manager.notify(NOTIFICATION_ID, builder.build())
   }
 
   companion object {
     private const val CHANNEL_ID = "workout-live"
     private const val NOTIFICATION_ID = 4711
+    private const val TODAY_CHANNEL_ID = "today-summary"
+    private const val TODAY_NOTIFICATION_ID = 4712
   }
 }
