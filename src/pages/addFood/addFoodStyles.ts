@@ -12,5 +12,6 @@ export default (colors: Palette) =>
     selectedName: { fontSize: fontSize.heading, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
     result: { backgroundColor: colors.primarySoft, borderRadius: radius.md, padding: spacing.lg, alignItems: 'center' },
     resultLabel: { fontSize: fontSize.small, fontWeight: '600', color: colors.primaryDark },
+    macroNote: { marginTop: spacing.sm, textAlign: 'center' },
     resultValue: { fontSize: fontSize.big, fontWeight: '800', color: colors.primaryDark, marginVertical: spacing.xs, ...tabularNumbers },
   });

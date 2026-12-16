@@ -1,4 +1,5 @@
-// Profile page: personal details (name, sex, age, height), the daily calorie goal, and the weight history.
+// Profile page: personal details (name, sex, age, height), the daily calorie goal, the daily protein target,
+// and the weight history.
 // The goal is the person's own number; a suggestion from the profile can fill it in, but is never forced.
 // Weight is logged once per day; logging again on the same day replaces that day's value.
 import React, { useCallback, useState } from 'react';
@@ -19,15 +20,17 @@ import {
   deleteWeightRequest,
   getGoalRequest,
   getProfileRequest,
+  getProteinTargetRequest,
   getWeightsRequest,
   saveGoalRequest,
   saveProfileRequest,
+  saveProteinTargetRequest,
   saveWeightRequest,
 } from '../../datastore/Datastore';
 import Segmented from '../../components/segmented/Segmented';
 import { suggestMaintenance, suggestTarget } from '../../utils/Goal';
 import { refreshTodayWidget } from '../../device/HomeWidget';
-import { goalModes, sexOptions } from '../../constants/data';
+import { goalModes, proteinPerKgSuggestion, sexOptions } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { parseAmount } from '../../utils/Calories';
 import { dateToShow, todayKey } from '../../utils/Date';
@@ -56,6 +59,7 @@ export default function Profile() {
   const [loaded, setLoaded] = useState(false);
   const [goalMode, setGoalMode] = useState<CalorieGoal['mode']>('limit');
   const [goalText, setGoalText] = useState('');
+  const [proteinText, setProteinText] = useState('');
 
   const loadProfile = () => {
     getProfileRequest()
@@ -67,9 +71,11 @@ export default function Profile() {
         getWeightsRequest()
           .then((rows) => {
             setWeights(rows);
-            getGoalRequest()
-              .then((goal) => {
+            Promise.all([getGoalRequest(), getProteinTargetRequest()])
+              .then((saved) => {
+                const goal = saved[0];
                 setLoaded(true);
+                setProteinText(saved[1] ? String(saved[1]) : '');
                 if (goal) {
                   setGoalMode(goal.mode);
                   setGoalText(String(goal.target));
@@ -156,6 +162,34 @@ export default function Profile() {
       });
   };
 
+  const saveProteinTarget = () => {
+    const target = Math.round(parseAmount(proteinText));
+    if (target > 0) {
+      saveProteinTargetRequest(target)
+        .then((message) => {
+          notify({ type: 'SUCCESS', message: target + ' ' + TextCopy.macros.g, title: message });
+        })
+        .catch((error) => {
+          console.error('[Profile.saveProteinTarget] save failed', target, error);
+          notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+        });
+    } else {
+      notify({ type: 'ERROR', message: TextCopy.proteinGoal.invalid, title: TextCopy.common.errorTitle });
+    }
+  };
+
+  const clearProteinTarget = () => {
+    saveProteinTargetRequest(null)
+      .then((message) => {
+        setProteinText('');
+        notify({ type: 'SUCCESS', message: message, title: TextCopy.proteinGoal.title });
+      })
+      .catch((error) => {
+        console.error('[Profile.clearProteinTarget] remove failed', error);
+        notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+      });
+  };
+
   const confirmDelete = () => {
     if (toDelete) {
       const id = toDelete.id;
@@ -180,6 +214,7 @@ export default function Profile() {
     weights.length > 0 ? weights[0].weightKg : null,
   );
   const suggestion = maintenance ? suggestTarget(goalMode, maintenance) : null;
+  const proteinSuggestion = weights.length > 0 ? Math.round(weights[0].weightKg * proteinPerKgSuggestion) : null;
 
   return (
     <View style={pageStyles.screen}>
@@ -237,6 +272,23 @@ export default function Profile() {
           )}
           <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveGoal} />
           {goalText ? <AppButton title={TextCopy.goal.clear} variant="ghost" onPress={clearGoal} /> : null}
+        </Card>
+        <Card title={TextCopy.proteinGoal.title} subtitle={TextCopy.proteinGoal.hint}>
+          <TextField label={TextCopy.proteinGoal.target} value={proteinText} onChangeText={setProteinText} keyboardType="number-pad" suffix={TextCopy.macros.g} />
+          {proteinSuggestion ? (
+            <View style={styles.suggestion}>
+              <View style={pageStyles.flex}>
+                <Text style={pageStyles.body}>
+                  {TextCopy.proteinGoal.suggestion}: {proteinSuggestion} {TextCopy.macros.g}
+                </Text>
+              </View>
+              <AppButton title={TextCopy.proteinGoal.suggest} variant="ghost" onPress={() => setProteinText(String(proteinSuggestion))} />
+            </View>
+          ) : (
+            <Text style={pageStyles.muted}>{TextCopy.proteinGoal.needWeight}</Text>
+          )}
+          <AppButton title={TextCopy.common.save} icon="checkmark" onPress={saveProteinTarget} />
+          {proteinText ? <AppButton title={TextCopy.proteinGoal.clear} variant="ghost" onPress={clearProteinTarget} /> : null}
         </Card>
         <Card title={TextCopy.profile.weightTitle}>
           <TextField label={TextCopy.profile.weight} value={weightText} onChangeText={setWeightText} keyboardType="decimal-pad" suffix={TextCopy.common.kg} />

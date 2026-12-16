@@ -3,16 +3,8 @@ import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { Reminder } from '../types/Models';
 import { reminderChannelId } from '../constants/data';
-
-// Show reminders as a banner even when the app is open.
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+// shows reminders as a banner even when the app is open
+import './NotificationHandler';
 
 // Android needs a channel before anything is shown, and permission (Android 13+).
 const preparePermission = (): Promise<boolean> => {

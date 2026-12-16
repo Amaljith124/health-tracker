@@ -4,6 +4,7 @@
 // - cardio / other: minutes, plus optional distance for cardio.
 // Calories burned are an estimate (utils/Calories.ts). The component builds the entry; the page saves it.
 // Once saved it collapses to a "Saved" row (with Undo when the page offers it) and keeps what was typed.
+// In a running template the header also offers Swap and Remove (for that session only).
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -35,9 +36,12 @@ type Props = {
   onSave: (workout: NewWorkout) => void;
   onUndo?: () => void;
   onSetDone?: () => void;
+  // a running template offers these for the session only (not shown once saved)
+  onSwap?: () => void;
+  onRemove?: () => void;
 };
 
-export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, onEdit, onSave, onUndo, onSetDone }: Props) {
+export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, onEdit, onSave, onUndo, onSetDone, onSwap, onRemove }: Props) {
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -108,6 +112,16 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
       {onEdit && !saved ? (
         <PressableScale onPress={onEdit} hitSlop={12} accessibilityLabel={TextCopy.addWorkout.editExercise}>
           <Ionicons name="create-outline" size={22} color={colors.textMuted} />
+        </PressableScale>
+      ) : null}
+      {onSwap && !saved ? (
+        <PressableScale onPress={onSwap} hitSlop={12} accessibilityLabel={TextCopy.templates.swap + ' ' + exercise.name}>
+          <Ionicons name="swap-horizontal" size={22} color={colors.textMuted} />
+        </PressableScale>
+      ) : null}
+      {onRemove && !saved ? (
+        <PressableScale onPress={onRemove} hitSlop={12} accessibilityLabel={TextCopy.templates.remove + ': ' + exercise.name}>
+          <Ionicons name="close-circle-outline" size={22} color={colors.textMuted} />
         </PressableScale>
       ) : null}
     </View>

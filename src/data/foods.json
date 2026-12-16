@@ -1,6 +1,6 @@
 {
- "about": "Approximate calories. Values are typical figures for generic foods based on USDA FoodData Central (https://fdc.nal.usda.gov) and, for Indian foods and dishes, the Indian Food Composition Tables 2017 (NIN, ICMR) and common recipe estimates. They were compiled without row-by-row verification against those sources; home recipes vary, so edit any value you know better. Calories for an entry = amount / per x calories.",
- "version": 1,
+ "about": "Approximate calories and macros (protein, carbs, fat in grams for the same \"per\" quantity). Values are typical figures for generic foods based on USDA FoodData Central (https://fdc.nal.usda.gov) and, for Indian foods and dishes, the Indian Food Composition Tables 2017 (NIN, ICMR) and common recipe estimates. They were compiled without row-by-row verification against those sources; home recipes vary, so edit any value you know better. For an entry: calories = amount / per x calories, and the same for protein, carbs and fat.",
+ "version": 2,
  "foods": [
   {
    "id": "white-rice-cooked",
@@ -8,7 +8,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 2.7,
+   "carbs": 28,
+   "fat": 0.3
   },
   {
    "id": "brown-rice-cooked",
@@ -16,7 +19,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 112
+   "calories": 112,
+   "protein": 2.3,
+   "carbs": 24,
+   "fat": 0.8
   },
   {
    "id": "basmati-rice-cooked",
@@ -24,7 +30,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 121
+   "calories": 121,
+   "protein": 3,
+   "carbs": 26,
+   "fat": 0.4
   },
   {
    "id": "jeera-rice",
@@ -32,7 +41,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 3,
+   "carbs": 27,
+   "fat": 4.5
   },
   {
    "id": "veg-biryani",
@@ -40,7 +52,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 3.5,
+   "carbs": 24,
+   "fat": 5.5
   },
   {
    "id": "chicken-biryani",
@@ -48,7 +63,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 9,
+   "carbs": 20,
+   "fat": 7
   },
   {
    "id": "mutton-biryani",
@@ -56,7 +74,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 200
+   "calories": 200,
+   "protein": 9,
+   "carbs": 20,
+   "fat": 9
   },
   {
    "id": "egg-biryani",
@@ -64,7 +85,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 175
+   "calories": 175,
+   "protein": 7,
+   "carbs": 21,
+   "fat": 7
   },
   {
    "id": "veg-pulao",
@@ -72,7 +96,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 3,
+   "carbs": 23,
+   "fat": 5
   },
   {
    "id": "khichdi",
@@ -80,7 +107,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 4.5,
+   "carbs": 19,
+   "fat": 3
   },
   {
    "id": "curd-rice",
@@ -88,7 +118,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 3.5,
+   "carbs": 20,
+   "fat": 5
   },
   {
    "id": "lemon-rice",
@@ -96,7 +129,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 170
+   "calories": 170,
+   "protein": 3,
+   "carbs": 26,
+   "fat": 6
   },
   {
    "id": "tamarind-rice-puliyogare",
@@ -104,7 +140,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 3,
+   "carbs": 27,
+   "fat": 7
   },
   {
    "id": "poha",
@@ -112,7 +151,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 158
+   "calories": 158,
+   "protein": 3,
+   "carbs": 27,
+   "fat": 4.5
   },
   {
    "id": "upma",
@@ -120,7 +162,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 3.5,
+   "carbs": 22,
+   "fat": 5.5
   },
   {
    "id": "rava-kesari",
@@ -128,7 +173,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 290
+   "calories": 290,
+   "protein": 3,
+   "carbs": 45,
+   "fat": 11
   },
   {
    "id": "oats-cooked-in-water",
@@ -136,7 +184,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 71
+   "calories": 71,
+   "protein": 2.5,
+   "carbs": 12,
+   "fat": 1.5
   },
   {
    "id": "oats-raw",
@@ -144,7 +195,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 389
+   "calories": 389,
+   "protein": 13,
+   "carbs": 66,
+   "fat": 7
   },
   {
    "id": "corn-flakes",
@@ -152,7 +206,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 357
+   "calories": 357,
+   "protein": 7,
+   "carbs": 84,
+   "fat": 0.9
   },
   {
    "id": "muesli",
@@ -160,7 +217,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 370
+   "calories": 370,
+   "protein": 10,
+   "carbs": 66,
+   "fat": 6
   },
   {
    "id": "pasta-cooked",
@@ -168,7 +228,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 158
+   "calories": 158,
+   "protein": 5.8,
+   "carbs": 31,
+   "fat": 0.9
   },
   {
    "id": "noodles-cooked",
@@ -176,7 +239,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 138
+   "calories": 138,
+   "protein": 4.5,
+   "carbs": 25,
+   "fat": 2
   },
   {
    "id": "quinoa-cooked",
@@ -184,7 +250,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 4.4,
+   "carbs": 21,
+   "fat": 1.9
   },
   {
    "id": "wheat-flour-atta-raw",
@@ -192,7 +261,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 340
+   "calories": 340,
+   "protein": 12,
+   "carbs": 69,
+   "fat": 1.7
   },
   {
    "id": "semolina-rava-raw",
@@ -200,7 +272,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 360
+   "calories": 360,
+   "protein": 12.7,
+   "carbs": 73,
+   "fat": 1
   },
   {
    "id": "ragi-flour-raw",
@@ -208,7 +283,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 328
+   "calories": 328,
+   "protein": 7.3,
+   "carbs": 72,
+   "fat": 1.3
   },
   {
    "id": "ragi-mudde-ragi-ball",
@@ -216,7 +294,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 115
+   "calories": 115,
+   "protein": 2.5,
+   "carbs": 24,
+   "fat": 0.5
   },
   {
    "id": "vermicelli-semiya-cooked",
@@ -224,7 +305,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 3.5,
+   "carbs": 24,
+   "fat": 1
   },
   {
    "id": "daliya-broken-wheat-cooked",
@@ -232,7 +316,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 110
+   "calories": 110,
+   "protein": 3.5,
+   "carbs": 22,
+   "fat": 0.5
   },
   {
    "id": "sabudana-khichdi",
@@ -240,7 +327,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 190
+   "calories": 190,
+   "protein": 2,
+   "carbs": 30,
+   "fat": 7
   },
   {
    "id": "fried-rice",
@@ -248,7 +338,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 170
+   "calories": 170,
+   "protein": 4,
+   "carbs": 25,
+   "fat": 6
   },
   {
    "id": "hakka-noodles",
@@ -256,7 +349,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 4,
+   "carbs": 24,
+   "fat": 5.5
   },
   {
    "id": "puttu",
@@ -264,7 +360,10 @@
    "category": "Rice & grains",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 3,
+   "carbs": 33,
+   "fat": 1.5
   },
   {
    "id": "chapati-roti",
@@ -273,6 +372,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 3.5,
+   "carbs": 20,
+   "fat": 3,
    "unitNote": "1 medium, about 40 g"
   },
   {
@@ -282,6 +384,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 85,
+   "protein": 2.8,
+   "carbs": 17,
+   "fat": 0.5,
    "unitNote": "1 small, about 30 g"
   },
   {
@@ -291,6 +396,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 180,
+   "protein": 4,
+   "carbs": 26,
+   "fat": 7,
    "unitNote": "1 medium, about 60 g"
   },
   {
@@ -300,6 +408,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 290,
+   "protein": 6,
+   "carbs": 40,
+   "fat": 11,
    "unitNote": "1 medium, about 100 g"
   },
   {
@@ -309,6 +420,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 300,
+   "protein": 11,
+   "carbs": 33,
+   "fat": 14,
    "unitNote": "1 medium, about 100 g"
   },
   {
@@ -318,6 +432,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 260,
+   "protein": 6,
+   "carbs": 38,
+   "fat": 9,
    "unitNote": "1 medium, about 100 g"
   },
   {
@@ -327,6 +444,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 100,
+   "protein": 2,
+   "carbs": 11,
+   "fat": 5.5,
    "unitNote": "1 small, about 25 g"
   },
   {
@@ -336,6 +456,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 260,
+   "protein": 8,
+   "carbs": 45,
+   "fat": 5,
    "unitNote": "1 piece, about 90 g"
   },
   {
@@ -345,6 +468,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 310,
+   "protein": 8,
+   "carbs": 46,
+   "fat": 9,
    "unitNote": "1 piece, about 100 g"
   },
   {
@@ -354,6 +480,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 300,
+   "protein": 8,
+   "carbs": 46,
+   "fat": 8,
    "unitNote": "1 piece, about 100 g"
   },
   {
@@ -363,6 +492,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 250,
+   "protein": 7,
+   "carbs": 44,
+   "fat": 5,
    "unitNote": "1 piece, about 90 g"
   },
   {
@@ -372,6 +504,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 300,
+   "protein": 6,
+   "carbs": 38,
+   "fat": 14,
    "unitNote": "1 piece, about 80 g"
   },
   {
@@ -381,6 +516,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 3,
+   "carbs": 17,
+   "fat": 4.5,
    "unitNote": "1 piece, about 40 g"
   },
   {
@@ -390,6 +528,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 5.5,
+   "carbs": 22,
+   "fat": 4,
    "unitNote": "1 piece, about 50 g"
   },
   {
@@ -399,6 +540,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 180,
+   "protein": 3.5,
+   "carbs": 30,
+   "fat": 5,
    "unitNote": "1 piece, about 60 g"
   },
   {
@@ -408,6 +552,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 4.5,
+   "carbs": 25,
+   "fat": 3.5,
    "unitNote": "1 piece, about 50 g"
   },
   {
@@ -417,6 +564,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 110,
+   "protein": 3.5,
+   "carbs": 22,
+   "fat": 1,
    "unitNote": "1 piece, about 45 g"
   },
   {
@@ -426,6 +576,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 290,
+   "protein": 6,
+   "carbs": 40,
+   "fat": 11,
    "unitNote": "1 piece, about 90 g"
   },
   {
@@ -435,6 +588,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 2,
+   "carbs": 23,
+   "fat": 2,
    "unitNote": "1 piece, about 50 g"
   },
   {
@@ -444,6 +600,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 170,
+   "protein": 4,
+   "carbs": 27,
+   "fat": 5,
    "unitNote": "1 medium, about 80 g"
   },
   {
@@ -453,6 +612,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 300,
+   "protein": 6,
+   "carbs": 42,
+   "fat": 12,
    "unitNote": "1 piece, about 150 g"
   },
   {
@@ -462,6 +624,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 180,
+   "protein": 4,
+   "carbs": 27,
+   "fat": 7,
    "unitNote": "1 piece"
   },
   {
@@ -471,6 +636,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 3,
+   "carbs": 22,
+   "fat": 2.5,
    "unitNote": "1 piece"
   },
   {
@@ -480,6 +648,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 70,
+   "protein": 1.2,
+   "carbs": 15,
+   "fat": 0.5,
    "unitNote": "1 piece"
   },
   {
@@ -489,6 +660,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 200,
+   "protein": 5.5,
+   "carbs": 32,
+   "fat": 5.5,
    "unitNote": "1 piece, about 100 g"
   },
   {
@@ -498,6 +672,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 8,
+   "carbs": 20,
+   "fat": 4,
    "unitNote": "1 piece"
   },
   {
@@ -507,6 +684,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 58,
+   "protein": 2,
+   "carbs": 12,
+   "fat": 0.2,
    "unitNote": "1 piece, about 40 g"
   },
   {
@@ -516,6 +696,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 5,
+   "carbs": 15,
+   "fat": 8,
    "unitNote": "1 piece, about 50 g"
   },
   {
@@ -525,6 +708,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 90,
+   "protein": 1.5,
+   "carbs": 20,
+   "fat": 0.2,
    "unitNote": "1 piece, about 50 g"
   },
   {
@@ -534,6 +720,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 66,
+   "protein": 2,
+   "carbs": 12.5,
+   "fat": 0.8,
    "unitNote": "1 slice, about 25 g"
   },
   {
@@ -543,6 +732,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 62,
+   "protein": 2.5,
+   "carbs": 11,
+   "fat": 0.9,
    "unitNote": "1 slice, about 25 g"
   },
   {
@@ -552,6 +744,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 69,
+   "protein": 3,
+   "carbs": 11.5,
+   "fat": 1.1,
    "unitNote": "1 slice, about 26 g"
   },
   {
@@ -561,6 +756,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 140,
+   "protein": 4.5,
+   "carbs": 26,
+   "fat": 2,
    "unitNote": "1 pav, about 50 g"
   },
   {
@@ -570,6 +768,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 5,
+   "carbs": 27,
+   "fat": 2.5,
    "unitNote": "1 bun"
   },
   {
@@ -579,6 +780,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 140,
+   "protein": 4,
+   "carbs": 23,
+   "fat": 3.5,
    "unitNote": "1 wrap, about 45 g"
   },
   {
@@ -588,6 +792,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 310,
+   "protein": 6.5,
+   "carbs": 42,
+   "fat": 13,
    "unitNote": "1 pack, about 70 g dry"
   },
   {
@@ -596,7 +803,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 6,
+   "carbs": 14,
+   "fat": 4.5
   },
   {
    "id": "dal-fry",
@@ -604,7 +814,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 6,
+   "carbs": 15,
+   "fat": 5
   },
   {
    "id": "dal-makhani",
@@ -612,7 +825,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 6.5,
+   "carbs": 16,
+   "fat": 7.5
   },
   {
    "id": "moong-dal-cooked",
@@ -620,7 +836,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 105
+   "calories": 105,
+   "protein": 7,
+   "carbs": 19,
+   "fat": 0.4
   },
   {
    "id": "toor-dal-cooked",
@@ -628,7 +847,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 116
+   "calories": 116,
+   "protein": 7,
+   "carbs": 20,
+   "fat": 0.4
   },
   {
    "id": "masoor-dal-cooked",
@@ -636,7 +858,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 116
+   "calories": 116,
+   "protein": 9,
+   "carbs": 20,
+   "fat": 0.4
   },
   {
    "id": "chana-masala",
@@ -644,7 +869,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 7,
+   "carbs": 20,
+   "fat": 6
   },
   {
    "id": "chole",
@@ -652,7 +880,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 7,
+   "carbs": 20,
+   "fat": 6
   },
   {
    "id": "rajma-masala",
@@ -660,7 +891,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 6,
+   "carbs": 18,
+   "fat": 4.5
   },
   {
    "id": "sambar",
@@ -668,7 +902,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 65
+   "calories": 65,
+   "protein": 3,
+   "carbs": 9,
+   "fat": 2
   },
   {
    "id": "rasam",
@@ -676,7 +913,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 30
+   "calories": 30,
+   "protein": 1,
+   "carbs": 4,
+   "fat": 1.2
   },
   {
    "id": "kadhi",
@@ -684,7 +924,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 90
+   "calories": 90,
+   "protein": 3,
+   "carbs": 8,
+   "fat": 5
   },
   {
    "id": "palak-paneer",
@@ -692,7 +935,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 170
+   "calories": 170,
+   "protein": 8,
+   "carbs": 6,
+   "fat": 13
   },
   {
    "id": "paneer-butter-masala",
@@ -700,7 +946,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 230
+   "calories": 230,
+   "protein": 9,
+   "carbs": 8,
+   "fat": 18
   },
   {
    "id": "matar-paneer",
@@ -708,7 +957,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 8,
+   "carbs": 9,
+   "fat": 12
   },
   {
    "id": "shahi-paneer",
@@ -716,7 +968,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 240
+   "calories": 240,
+   "protein": 9,
+   "carbs": 8,
+   "fat": 19
   },
   {
    "id": "kadai-paneer",
@@ -724,7 +979,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 200
+   "calories": 200,
+   "protein": 9,
+   "carbs": 7,
+   "fat": 15
   },
   {
    "id": "paneer-bhurji",
@@ -732,7 +990,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 250
+   "calories": 250,
+   "protein": 13,
+   "carbs": 6,
+   "fat": 19
   },
   {
    "id": "aloo-gobi",
@@ -740,7 +1001,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 110
+   "calories": 110,
+   "protein": 2.5,
+   "carbs": 13,
+   "fat": 5.5
   },
   {
    "id": "aloo-matar",
@@ -748,7 +1012,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 3,
+   "carbs": 15,
+   "fat": 5.5
   },
   {
    "id": "jeera-aloo",
@@ -756,7 +1023,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 2,
+   "carbs": 18,
+   "fat": 8
   },
   {
    "id": "bhindi-masala",
@@ -764,7 +1034,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 2.5,
+   "carbs": 10,
+   "fat": 8
   },
   {
    "id": "baingan-bharta",
@@ -772,7 +1045,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 100
+   "calories": 100,
+   "protein": 2,
+   "carbs": 9,
+   "fat": 6.5
   },
   {
    "id": "mixed-veg-curry",
@@ -780,7 +1056,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 100
+   "calories": 100,
+   "protein": 2.5,
+   "carbs": 10,
+   "fat": 5.5
   },
   {
    "id": "veg-kurma",
@@ -788,7 +1067,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 3,
+   "carbs": 11,
+   "fat": 8.5
   },
   {
    "id": "avial",
@@ -796,7 +1078,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 110
+   "calories": 110,
+   "protein": 2.5,
+   "carbs": 9,
+   "fat": 7.5
   },
   {
    "id": "thoran",
@@ -804,7 +1089,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 2.5,
+   "carbs": 9,
+   "fat": 8.5
   },
   {
    "id": "poriyal",
@@ -812,7 +1100,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 100
+   "calories": 100,
+   "protein": 2.5,
+   "carbs": 9,
+   "fat": 6.5
   },
   {
    "id": "undhiyu",
@@ -820,7 +1111,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 4,
+   "carbs": 15,
+   "fat": 8.5
   },
   {
    "id": "malai-kofta",
@@ -828,7 +1122,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 220
+   "calories": 220,
+   "protein": 5,
+   "carbs": 14,
+   "fat": 16
   },
   {
    "id": "butter-chicken",
@@ -836,7 +1133,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 220
+   "calories": 220,
+   "protein": 14,
+   "carbs": 6,
+   "fat": 15
   },
   {
    "id": "chicken-curry",
@@ -844,7 +1144,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 14,
+   "carbs": 4,
+   "fat": 10
   },
   {
    "id": "chicken-tikka-masala",
@@ -852,7 +1155,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 190
+   "calories": 190,
+   "protein": 14,
+   "carbs": 6,
+   "fat": 12
   },
   {
    "id": "kadai-chicken",
@@ -860,7 +1166,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 15,
+   "carbs": 5,
+   "fat": 11
   },
   {
    "id": "chicken-chettinad",
@@ -868,7 +1177,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 190
+   "calories": 190,
+   "protein": 15,
+   "carbs": 5,
+   "fat": 12
   },
   {
    "id": "mutton-curry",
@@ -876,7 +1188,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 200
+   "calories": 200,
+   "protein": 15,
+   "carbs": 4,
+   "fat": 14
   },
   {
    "id": "mutton-rogan-josh",
@@ -884,7 +1199,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 210
+   "calories": 210,
+   "protein": 15,
+   "carbs": 4,
+   "fat": 15
   },
   {
    "id": "keema",
@@ -892,7 +1210,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 220
+   "calories": 220,
+   "protein": 16,
+   "carbs": 4,
+   "fat": 15.5
   },
   {
    "id": "fish-curry",
@@ -900,7 +1221,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 14,
+   "carbs": 4,
+   "fat": 7.5
   },
   {
    "id": "egg-curry",
@@ -908,7 +1232,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 9,
+   "carbs": 5,
+   "fat": 10.5
   },
   {
    "id": "prawn-curry",
@@ -916,7 +1243,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 15,
+   "carbs": 4,
+   "fat": 8
   },
   {
    "id": "kerala-beef-fry",
@@ -924,7 +1254,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 250
+   "calories": 250,
+   "protein": 22,
+   "carbs": 4,
+   "fat": 16
   },
   {
    "id": "soya-chunk-curry",
@@ -932,7 +1265,10 @@
    "category": "Dals & curries",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 12,
+   "carbs": 8,
+   "fat": 5.5
   },
   {
    "id": "chicken-breast-cooked",
@@ -940,7 +1276,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 165
+   "calories": 165,
+   "protein": 31,
+   "carbs": 0,
+   "fat": 3.6
   },
   {
    "id": "chicken-thigh-cooked",
@@ -948,7 +1287,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 209
+   "calories": 209,
+   "protein": 26,
+   "carbs": 0,
+   "fat": 10.9
   },
   {
    "id": "chicken-breast-raw",
@@ -956,7 +1298,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 120
+   "calories": 120,
+   "protein": 22.5,
+   "carbs": 0,
+   "fat": 2.6
   },
   {
    "id": "tandoori-chicken",
@@ -964,7 +1309,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 25,
+   "carbs": 2,
+   "fat": 5
   },
   {
    "id": "chicken-tikka",
@@ -972,7 +1320,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 25,
+   "carbs": 2,
+   "fat": 5
   },
   {
    "id": "chicken-65",
@@ -980,7 +1331,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 270
+   "calories": 270,
+   "protein": 19,
+   "carbs": 12,
+   "fat": 15
   },
   {
    "id": "chilli-chicken",
@@ -988,7 +1342,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 230
+   "calories": 230,
+   "protein": 16,
+   "carbs": 10,
+   "fat": 13
   },
   {
    "id": "grilled-chicken",
@@ -996,7 +1353,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 165
+   "calories": 165,
+   "protein": 31,
+   "carbs": 0,
+   "fat": 3.6
   },
   {
    "id": "mutton-cooked",
@@ -1004,7 +1364,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 294
+   "calories": 294,
+   "protein": 25,
+   "carbs": 0,
+   "fat": 21
   },
   {
    "id": "fish-cooked-rohu-general",
@@ -1012,7 +1375,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 22,
+   "carbs": 0,
+   "fat": 4.5
   },
   {
    "id": "fish-fry",
@@ -1020,7 +1386,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 220
+   "calories": 220,
+   "protein": 20,
+   "carbs": 6,
+   "fat": 12.5
   },
   {
    "id": "salmon-cooked",
@@ -1028,7 +1397,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 206
+   "calories": 206,
+   "protein": 22,
+   "carbs": 0,
+   "fat": 12
   },
   {
    "id": "tuna-canned-in-water",
@@ -1036,7 +1408,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 116
+   "calories": 116,
+   "protein": 26,
+   "carbs": 0,
+   "fat": 1
   },
   {
    "id": "prawns-cooked",
@@ -1044,7 +1419,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 99
+   "calories": 99,
+   "protein": 24,
+   "carbs": 0.2,
+   "fat": 0.3
   },
   {
    "id": "beef-cooked",
@@ -1052,7 +1430,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 250
+   "calories": 250,
+   "protein": 26,
+   "carbs": 0,
+   "fat": 15
   },
   {
    "id": "pork-cooked",
@@ -1060,7 +1441,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 242
+   "calories": 242,
+   "protein": 27,
+   "carbs": 0,
+   "fat": 14
   },
   {
    "id": "chicken-sausage",
@@ -1068,7 +1452,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 230
+   "calories": 230,
+   "protein": 14,
+   "carbs": 4,
+   "fat": 17
   },
   {
    "id": "ham",
@@ -1076,7 +1463,10 @@
    "category": "Meat, fish & eggs",
    "unit": "g",
    "per": 100,
-   "calories": 145
+   "calories": 145,
+   "protein": 21,
+   "carbs": 1.5,
+   "fat": 6
   },
   {
    "id": "egg-boiled",
@@ -1085,6 +1475,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 78,
+   "protein": 6.3,
+   "carbs": 0.6,
+   "fat": 5.3,
    "unitNote": "1 large egg"
   },
   {
@@ -1094,6 +1487,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 17,
+   "protein": 3.6,
+   "carbs": 0.2,
+   "fat": 0.1,
    "unitNote": "1 large egg white"
   },
   {
@@ -1103,6 +1499,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 90,
+   "protein": 6.3,
+   "carbs": 0.4,
+   "fat": 7,
    "unitNote": "1 egg"
   },
   {
@@ -1112,6 +1511,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 95,
+   "protein": 6.5,
+   "carbs": 0.8,
+   "fat": 7.5,
    "unitNote": "1 egg with a little oil"
   },
   {
@@ -1121,6 +1523,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 200,
+   "protein": 13,
+   "carbs": 4,
+   "fat": 14.5,
    "unitNote": "2 eggs"
   },
   {
@@ -1130,6 +1535,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 210,
+   "protein": 13,
+   "carbs": 4,
+   "fat": 15.5,
    "unitNote": "2 eggs"
   },
   {
@@ -1139,6 +1547,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 48,
+   "protein": 2.5,
+   "carbs": 3,
+   "fat": 3,
    "unitNote": "1 piece"
   },
   {
@@ -1148,6 +1559,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 250,
+   "protein": 19,
+   "carbs": 8,
+   "fat": 15.5,
    "unitNote": "1 drumstick or thigh"
   },
   {
@@ -1157,6 +1571,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 9,
+   "carbs": 2,
+   "fat": 8.5,
    "unitNote": "1 piece"
   },
   {
@@ -1165,7 +1582,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 164
+   "calories": 164,
+   "protein": 8.9,
+   "carbs": 27,
+   "fat": 2.6
   },
   {
    "id": "kidney-beans-rajma-boiled",
@@ -1173,7 +1593,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 127
+   "calories": 127,
+   "protein": 8.7,
+   "carbs": 23,
+   "fat": 0.5
   },
   {
    "id": "black-chana-boiled",
@@ -1181,7 +1604,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 8.5,
+   "carbs": 23,
+   "fat": 2.5
   },
   {
    "id": "moong-sprouts",
@@ -1189,7 +1615,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 30
+   "calories": 30,
+   "protein": 3,
+   "carbs": 6,
+   "fat": 0.2
   },
   {
    "id": "soya-chunks-dry",
@@ -1197,7 +1626,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 345
+   "calories": 345,
+   "protein": 52,
+   "carbs": 33,
+   "fat": 0.5
   },
   {
    "id": "tofu",
@@ -1205,7 +1637,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 76
+   "calories": 76,
+   "protein": 8,
+   "carbs": 1.9,
+   "fat": 4.8
   },
   {
    "id": "roasted-chana",
@@ -1213,7 +1648,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 364
+   "calories": 364,
+   "protein": 19,
+   "carbs": 58,
+   "fat": 6
   },
   {
    "id": "green-peas-boiled",
@@ -1221,7 +1659,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 81
+   "calories": 81,
+   "protein": 5.4,
+   "carbs": 15.6,
+   "fat": 0.2
   },
   {
    "id": "lobia-black-eyed-peas-boiled",
@@ -1229,7 +1670,10 @@
    "category": "Pulses, soy & legumes",
    "unit": "g",
    "per": 100,
-   "calories": 116
+   "calories": 116,
+   "protein": 7.7,
+   "carbs": 21,
+   "fat": 0.5
   },
   {
    "id": "potato-boiled",
@@ -1237,7 +1681,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 87
+   "calories": 87,
+   "protein": 1.9,
+   "carbs": 20,
+   "fat": 0.1
   },
   {
    "id": "sweet-potato-boiled",
@@ -1245,7 +1692,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 86
+   "calories": 86,
+   "protein": 1.6,
+   "carbs": 20,
+   "fat": 0.1
   },
   {
    "id": "onion",
@@ -1253,7 +1703,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 40
+   "calories": 40,
+   "protein": 1.1,
+   "carbs": 9.3,
+   "fat": 0.1
   },
   {
    "id": "tomato",
@@ -1261,7 +1714,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 18
+   "calories": 18,
+   "protein": 0.9,
+   "carbs": 3.9,
+   "fat": 0.2
   },
   {
    "id": "cucumber",
@@ -1269,7 +1725,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 15
+   "calories": 15,
+   "protein": 0.7,
+   "carbs": 3.6,
+   "fat": 0.1
   },
   {
    "id": "carrot",
@@ -1277,7 +1736,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 41
+   "calories": 41,
+   "protein": 0.9,
+   "carbs": 9.6,
+   "fat": 0.2
   },
   {
    "id": "spinach-palak",
@@ -1285,7 +1747,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 23
+   "calories": 23,
+   "protein": 2.9,
+   "carbs": 3.6,
+   "fat": 0.4
   },
   {
    "id": "cabbage",
@@ -1293,7 +1758,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 25
+   "calories": 25,
+   "protein": 1.3,
+   "carbs": 5.8,
+   "fat": 0.1
   },
   {
    "id": "cauliflower",
@@ -1301,7 +1769,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 25
+   "calories": 25,
+   "protein": 1.9,
+   "carbs": 5,
+   "fat": 0.3
   },
   {
    "id": "broccoli",
@@ -1309,7 +1780,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 34
+   "calories": 34,
+   "protein": 2.8,
+   "carbs": 6.6,
+   "fat": 0.4
   },
   {
    "id": "french-beans",
@@ -1317,7 +1791,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 31
+   "calories": 31,
+   "protein": 1.8,
+   "carbs": 7,
+   "fat": 0.2
   },
   {
    "id": "capsicum",
@@ -1325,7 +1802,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 20
+   "calories": 20,
+   "protein": 0.9,
+   "carbs": 4.6,
+   "fat": 0.2
   },
   {
    "id": "brinjal",
@@ -1333,7 +1813,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 25
+   "calories": 25,
+   "protein": 1,
+   "carbs": 5.9,
+   "fat": 0.2
   },
   {
    "id": "okra-bhindi",
@@ -1341,7 +1824,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 33
+   "calories": 33,
+   "protein": 1.9,
+   "carbs": 7.5,
+   "fat": 0.2
   },
   {
    "id": "bottle-gourd-lauki",
@@ -1349,7 +1835,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 15
+   "calories": 15,
+   "protein": 0.6,
+   "carbs": 3.4,
+   "fat": 0
   },
   {
    "id": "bitter-gourd-karela",
@@ -1357,7 +1846,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 17
+   "calories": 17,
+   "protein": 1,
+   "carbs": 3.7,
+   "fat": 0.2
   },
   {
    "id": "pumpkin",
@@ -1365,7 +1857,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 26
+   "calories": 26,
+   "protein": 1,
+   "carbs": 6.5,
+   "fat": 0.1
   },
   {
    "id": "beetroot",
@@ -1373,7 +1868,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 43
+   "calories": 43,
+   "protein": 1.6,
+   "carbs": 9.6,
+   "fat": 0.2
   },
   {
    "id": "mushroom",
@@ -1381,7 +1879,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 22
+   "calories": 22,
+   "protein": 3.1,
+   "carbs": 3.3,
+   "fat": 0.3
   },
   {
    "id": "sweet-corn",
@@ -1389,7 +1890,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 86
+   "calories": 86,
+   "protein": 3.3,
+   "carbs": 19,
+   "fat": 1.4
   },
   {
    "id": "lettuce",
@@ -1397,7 +1901,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 15
+   "calories": 15,
+   "protein": 1.4,
+   "carbs": 2.9,
+   "fat": 0.2
   },
   {
    "id": "radish",
@@ -1405,7 +1912,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 16
+   "calories": 16,
+   "protein": 0.7,
+   "carbs": 3.4,
+   "fat": 0.1
   },
   {
    "id": "drumstick",
@@ -1413,7 +1923,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 37
+   "calories": 37,
+   "protein": 2.1,
+   "carbs": 8.5,
+   "fat": 0.2
   },
   {
    "id": "coconut-fresh",
@@ -1421,7 +1934,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 354
+   "calories": 354,
+   "protein": 3.3,
+   "carbs": 15,
+   "fat": 33
   },
   {
    "id": "green-salad-mixed",
@@ -1429,7 +1945,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 20
+   "calories": 20,
+   "protein": 1.2,
+   "carbs": 3.5,
+   "fat": 0.2
   },
   {
    "id": "raw-papaya",
@@ -1437,7 +1956,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 39
+   "calories": 39,
+   "protein": 0.6,
+   "carbs": 9,
+   "fat": 0.1
   },
   {
    "id": "ash-gourd",
@@ -1445,7 +1967,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 13
+   "calories": 13,
+   "protein": 0.4,
+   "carbs": 3,
+   "fat": 0.2
   },
   {
    "id": "ridge-gourd",
@@ -1453,7 +1978,10 @@
    "category": "Vegetables",
    "unit": "g",
    "per": 100,
-   "calories": 20
+   "calories": 20,
+   "protein": 0.5,
+   "carbs": 4.3,
+   "fat": 0.1
   },
   {
    "id": "banana",
@@ -1462,6 +1990,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 105,
+   "protein": 1.3,
+   "carbs": 27,
+   "fat": 0.4,
    "unitNote": "1 medium, about 118 g"
   },
   {
@@ -1471,6 +2002,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 95,
+   "protein": 0.5,
+   "carbs": 25,
+   "fat": 0.3,
    "unitNote": "1 medium, about 182 g"
   },
   {
@@ -1480,6 +2014,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 62,
+   "protein": 1.2,
+   "carbs": 15.4,
+   "fat": 0.2,
    "unitNote": "1 medium, about 130 g"
   },
   {
@@ -1489,6 +2026,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 100,
+   "protein": 0.6,
+   "carbs": 27,
+   "fat": 0.2,
    "unitNote": "1 medium"
   },
   {
@@ -1498,6 +2038,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 42,
+   "protein": 0.8,
+   "carbs": 10,
+   "fat": 0.4,
    "unitNote": "1 piece"
   },
   {
@@ -1507,6 +2050,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 68,
+   "protein": 2.6,
+   "carbs": 14,
+   "fat": 1,
    "unitNote": "1 medium, about 100 g"
   },
   {
@@ -1516,6 +2062,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 83,
+   "protein": 0.4,
+   "carbs": 20,
+   "fat": 1.1,
    "unitNote": "1 medium, about 100 g"
   },
   {
@@ -1525,6 +2074,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 23,
+   "protein": 0.2,
+   "carbs": 6,
+   "fat": 0,
    "unitNote": "1 date, about 8 g"
   },
   {
@@ -1534,6 +2086,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 45,
+   "protein": 0.8,
+   "carbs": 10,
+   "fat": 0.2,
    "unitNote": "1 medium"
   },
   {
@@ -1543,6 +2098,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 59,
+   "protein": 1.4,
+   "carbs": 14,
+   "fat": 0.4,
    "unitNote": "1 medium"
   },
   {
@@ -1551,7 +2109,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 60
+   "calories": 60,
+   "protein": 0.8,
+   "carbs": 15,
+   "fat": 0.4
   },
   {
    "id": "papaya",
@@ -1559,7 +2120,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 43
+   "calories": 43,
+   "protein": 0.5,
+   "carbs": 11,
+   "fat": 0.3
   },
   {
    "id": "watermelon",
@@ -1567,7 +2131,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 30
+   "calories": 30,
+   "protein": 0.6,
+   "carbs": 7.6,
+   "fat": 0.2
   },
   {
    "id": "grapes",
@@ -1575,7 +2142,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 69
+   "calories": 69,
+   "protein": 0.7,
+   "carbs": 18,
+   "fat": 0.2
   },
   {
    "id": "pineapple",
@@ -1583,7 +2153,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 50
+   "calories": 50,
+   "protein": 0.5,
+   "carbs": 13,
+   "fat": 0.1
   },
   {
    "id": "pomegranate",
@@ -1591,7 +2164,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 83
+   "calories": 83,
+   "protein": 1.7,
+   "carbs": 19,
+   "fat": 1.2
   },
   {
    "id": "strawberries",
@@ -1599,7 +2175,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 32
+   "calories": 32,
+   "protein": 0.7,
+   "carbs": 7.7,
+   "fat": 0.3
   },
   {
    "id": "jackfruit",
@@ -1607,7 +2186,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 95
+   "calories": 95,
+   "protein": 1.7,
+   "carbs": 23,
+   "fat": 0.6
   },
   {
    "id": "litchi",
@@ -1615,7 +2197,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 66
+   "calories": 66,
+   "protein": 0.8,
+   "carbs": 16.5,
+   "fat": 0.4
   },
   {
    "id": "muskmelon",
@@ -1623,7 +2208,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 34
+   "calories": 34,
+   "protein": 0.8,
+   "carbs": 8,
+   "fat": 0.2
   },
   {
    "id": "avocado",
@@ -1631,7 +2219,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 2,
+   "carbs": 8.5,
+   "fat": 14.7
   },
   {
    "id": "custard-apple",
@@ -1639,7 +2230,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 94
+   "calories": 94,
+   "protein": 2.1,
+   "carbs": 24,
+   "fat": 0.3
   },
   {
    "id": "raisins",
@@ -1647,7 +2241,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 299
+   "calories": 299,
+   "protein": 3.1,
+   "carbs": 79,
+   "fat": 0.5
   },
   {
    "id": "dried-figs",
@@ -1655,7 +2252,10 @@
    "category": "Fruits",
    "unit": "g",
    "per": 100,
-   "calories": 249
+   "calories": 249,
+   "protein": 3.3,
+   "carbs": 64,
+   "fat": 0.9
   },
   {
    "id": "milk-whole",
@@ -1663,7 +2263,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 61
+   "calories": 61,
+   "protein": 3.2,
+   "carbs": 4.8,
+   "fat": 3.3
   },
   {
    "id": "milk-toned",
@@ -1671,7 +2274,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 58
+   "calories": 58,
+   "protein": 3.1,
+   "carbs": 4.7,
+   "fat": 3
   },
   {
    "id": "milk-double-toned",
@@ -1679,7 +2285,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 46
+   "calories": 46,
+   "protein": 3.1,
+   "carbs": 4.8,
+   "fat": 1.5
   },
   {
    "id": "milk-skimmed",
@@ -1687,7 +2296,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 35
+   "calories": 35,
+   "protein": 3.4,
+   "carbs": 5,
+   "fat": 0.1
   },
   {
    "id": "buttermilk-chaas",
@@ -1695,7 +2307,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 25
+   "calories": 25,
+   "protein": 1.5,
+   "carbs": 2.5,
+   "fat": 1
   },
   {
    "id": "sweet-lassi",
@@ -1703,7 +2318,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 90
+   "calories": 90,
+   "protein": 3,
+   "carbs": 14,
+   "fat": 2.5
   },
   {
    "id": "salted-lassi",
@@ -1711,7 +2329,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 45
+   "calories": 45,
+   "protein": 2.5,
+   "carbs": 4,
+   "fat": 2
   },
   {
    "id": "badam-milk",
@@ -1719,7 +2340,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 110
+   "calories": 110,
+   "protein": 3.8,
+   "carbs": 14,
+   "fat": 4.5
   },
   {
    "id": "fresh-cream",
@@ -1727,7 +2351,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 340
+   "calories": 340,
+   "protein": 2.1,
+   "carbs": 3,
+   "fat": 36
   },
   {
    "id": "soy-milk-unsweetened",
@@ -1735,7 +2362,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 33
+   "calories": 33,
+   "protein": 2.9,
+   "carbs": 1.2,
+   "fat": 1.8
   },
   {
    "id": "almond-milk-unsweetened",
@@ -1743,7 +2373,10 @@
    "category": "Dairy",
    "unit": "ml",
    "per": 100,
-   "calories": 15
+   "calories": 15,
+   "protein": 0.5,
+   "carbs": 0.3,
+   "fat": 1.2
   },
   {
    "id": "curd-yogurt",
@@ -1751,7 +2384,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 60
+   "calories": 60,
+   "protein": 3.5,
+   "carbs": 4.7,
+   "fat": 3.3
   },
   {
    "id": "greek-yogurt-plain",
@@ -1759,7 +2395,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 97
+   "calories": 97,
+   "protein": 9,
+   "carbs": 3.9,
+   "fat": 5
   },
   {
    "id": "paneer",
@@ -1767,7 +2406,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 265
+   "calories": 265,
+   "protein": 18,
+   "carbs": 3.4,
+   "fat": 20.8
   },
   {
    "id": "cheddar-cheese",
@@ -1775,7 +2417,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 403
+   "calories": 403,
+   "protein": 25,
+   "carbs": 1.3,
+   "fat": 33
   },
   {
    "id": "mozzarella",
@@ -1783,7 +2428,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 280
+   "calories": 280,
+   "protein": 22,
+   "carbs": 2.2,
+   "fat": 22
   },
   {
    "id": "raita",
@@ -1791,7 +2439,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 60
+   "calories": 60,
+   "protein": 3,
+   "carbs": 5,
+   "fat": 3
   },
   {
    "id": "shrikhand",
@@ -1799,7 +2450,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 260
+   "calories": 260,
+   "protein": 6,
+   "carbs": 40,
+   "fat": 8
   },
   {
    "id": "khoa",
@@ -1807,7 +2461,10 @@
    "category": "Dairy",
    "unit": "g",
    "per": 100,
-   "calories": 420
+   "calories": 420,
+   "protein": 18,
+   "carbs": 25,
+   "fat": 28
   },
   {
    "id": "cheese-slice",
@@ -1816,6 +2473,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 60,
+   "protein": 3.5,
+   "carbs": 1.5,
+   "fat": 4.5,
    "unitNote": "1 slice, about 20 g"
   },
   {
@@ -1825,6 +2485,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 115,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 12.8,
    "unitNote": "1 tbsp, about 13 g"
   },
   {
@@ -1834,6 +2497,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 102,
+   "protein": 0.1,
+   "carbs": 0,
+   "fat": 11.5,
    "unitNote": "1 tbsp, about 14 g"
   },
   {
@@ -1843,6 +2509,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 120,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 13.6,
    "unitNote": "1 tbsp, about 14 g"
   },
   {
@@ -1852,6 +2521,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 120,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 13.6,
    "unitNote": "1 tbsp"
   },
   {
@@ -1861,6 +2533,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 94,
+   "protein": 3.6,
+   "carbs": 3.2,
+   "fat": 8,
    "unitNote": "1 tbsp, about 16 g"
   },
   {
@@ -1870,6 +2545,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 94,
+   "protein": 0.1,
+   "carbs": 0.1,
+   "fat": 10.3,
    "unitNote": "1 tbsp"
   },
   {
@@ -1878,7 +2556,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 579
+   "calories": 579,
+   "protein": 21,
+   "carbs": 22,
+   "fat": 50
   },
   {
    "id": "cashews",
@@ -1886,7 +2567,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 553
+   "calories": 553,
+   "protein": 18,
+   "carbs": 30,
+   "fat": 44
   },
   {
    "id": "walnuts",
@@ -1894,7 +2578,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 654
+   "calories": 654,
+   "protein": 15,
+   "carbs": 14,
+   "fat": 65
   },
   {
    "id": "pistachios",
@@ -1902,7 +2589,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 560
+   "calories": 560,
+   "protein": 20,
+   "carbs": 28,
+   "fat": 45
   },
   {
    "id": "peanuts",
@@ -1910,7 +2600,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 567
+   "calories": 567,
+   "protein": 26,
+   "carbs": 16,
+   "fat": 49
   },
   {
    "id": "flax-seeds",
@@ -1918,7 +2611,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 534
+   "calories": 534,
+   "protein": 18,
+   "carbs": 29,
+   "fat": 42
   },
   {
    "id": "chia-seeds",
@@ -1926,7 +2622,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 486
+   "calories": 486,
+   "protein": 17,
+   "carbs": 42,
+   "fat": 31
   },
   {
    "id": "sunflower-seeds",
@@ -1934,7 +2633,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 584
+   "calories": 584,
+   "protein": 21,
+   "carbs": 20,
+   "fat": 51
   },
   {
    "id": "pumpkin-seeds",
@@ -1942,7 +2644,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 559
+   "calories": 559,
+   "protein": 30,
+   "carbs": 11,
+   "fat": 49
   },
   {
    "id": "dry-coconut",
@@ -1950,7 +2655,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 660
+   "calories": 660,
+   "protein": 6.9,
+   "carbs": 24,
+   "fat": 65
   },
   {
    "id": "makhana-fox-nuts",
@@ -1958,7 +2666,10 @@
    "category": "Nuts & seeds",
    "unit": "g",
    "per": 100,
-   "calories": 350
+   "calories": 350,
+   "protein": 9.7,
+   "carbs": 77,
+   "fat": 0.1
   },
   {
    "id": "samosa",
@@ -1967,6 +2678,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 200,
+   "protein": 3.5,
+   "carbs": 22,
+   "fat": 11,
    "unitNote": "1 medium"
   },
   {
@@ -1976,6 +2690,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 290,
+   "protein": 6,
+   "carbs": 38,
+   "fat": 13,
    "unitNote": "1 piece"
   },
   {
@@ -1985,6 +2702,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 36,
+   "protein": 0.7,
+   "carbs": 5,
+   "fat": 1.5,
    "unitNote": "1 puri"
   },
   {
@@ -1994,6 +2714,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 190,
+   "protein": 4,
+   "carbs": 20,
+   "fat": 11,
    "unitNote": "1 piece"
   },
   {
@@ -2003,6 +2726,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 2,
+   "carbs": 16,
+   "fat": 5.5,
    "unitNote": "1 piece"
   },
   {
@@ -2012,6 +2738,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 35,
+   "protein": 1.2,
+   "carbs": 5.5,
+   "fat": 0.9,
    "unitNote": "1 piece"
   },
   {
@@ -2021,6 +2750,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 80,
+   "protein": 1.2,
+   "carbs": 9,
+   "fat": 4.5,
    "unitNote": "1 piece"
   },
   {
@@ -2030,6 +2762,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 23,
+   "protein": 0.4,
+   "carbs": 3.7,
+   "fat": 0.7,
    "unitNote": "1 biscuit"
   },
   {
@@ -2039,6 +2774,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 20,
+   "protein": 0.3,
+   "carbs": 3.3,
+   "fat": 0.6,
    "unitNote": "1 biscuit"
   },
   {
@@ -2048,6 +2786,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 50,
+   "protein": 0.5,
+   "carbs": 7,
+   "fat": 2.2,
    "unitNote": "1 biscuit"
   },
   {
@@ -2057,6 +2798,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 70,
+   "protein": 1,
+   "carbs": 9.5,
+   "fat": 3.2,
    "unitNote": "1 biscuit"
   },
   {
@@ -2066,6 +2810,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 40,
+   "protein": 1,
+   "carbs": 7,
+   "fat": 1,
    "unitNote": "1 piece"
   },
   {
@@ -2075,6 +2822,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 35,
+   "protein": 1,
+   "carbs": 5.5,
+   "fat": 1,
    "unitNote": "1 piece"
   },
   {
@@ -2084,6 +2834,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 45,
+   "protein": 3,
+   "carbs": 5,
+   "fat": 1.5,
    "unitNote": "1 piece"
   },
   {
@@ -2093,6 +2846,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 100,
+   "protein": 2.5,
+   "carbs": 12,
+   "fat": 4.5,
    "unitNote": "1 piece"
   },
   {
@@ -2102,6 +2858,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 35,
+   "protein": 2.5,
+   "carbs": 6,
+   "fat": 0.3,
    "unitNote": "1 piece"
   },
   {
@@ -2111,6 +2870,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 60,
+   "protein": 2.5,
+   "carbs": 6,
+   "fat": 3.5,
    "unitNote": "1 piece"
   },
   {
@@ -2120,6 +2882,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 80,
+   "protein": 1,
+   "carbs": 13,
+   "fat": 3,
    "unitNote": "1 piece"
   },
   {
@@ -2129,6 +2894,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 1.5,
+   "carbs": 22,
+   "fat": 6.5,
    "unitNote": "1 piece"
   },
   {
@@ -2138,6 +2906,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 110,
+   "protein": 4,
+   "carbs": 11,
+   "fat": 6,
    "unitNote": "1 piece"
   },
   {
@@ -2147,6 +2918,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 140,
+   "protein": 2.5,
+   "carbs": 17,
+   "fat": 7,
    "unitNote": "1 piece"
   },
   {
@@ -2156,6 +2930,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 2.5,
+   "carbs": 15,
+   "fat": 5.5,
    "unitNote": "1 piece"
   },
   {
@@ -2165,6 +2942,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 250,
+   "protein": 4,
+   "carbs": 26,
+   "fat": 14,
    "unitNote": "1 piece"
   },
   {
@@ -2174,6 +2954,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 290,
+   "protein": 8,
+   "carbs": 25,
+   "fat": 17,
    "unitNote": "1 piece"
   },
   {
@@ -2183,6 +2966,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 200,
+   "protein": 15,
+   "carbs": 22,
+   "fat": 7,
    "unitNote": "1 bar, about 50 g"
   },
   {
@@ -2191,7 +2977,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 300
+   "calories": 300,
+   "protein": 8,
+   "carbs": 30,
+   "fat": 17
   },
   {
    "id": "bhel-puri",
@@ -2199,7 +2988,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 4.5,
+   "carbs": 30,
+   "fat": 5
   },
   {
    "id": "dhokla",
@@ -2207,7 +2999,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 160
+   "calories": 160,
+   "protein": 6,
+   "carbs": 23,
+   "fat": 4.5
   },
   {
    "id": "khandvi",
@@ -2215,7 +3010,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 190
+   "calories": 190,
+   "protein": 7,
+   "carbs": 20,
+   "fat": 8.5
   },
   {
    "id": "sev",
@@ -2223,7 +3021,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 550
+   "calories": 550,
+   "protein": 14,
+   "carbs": 45,
+   "fat": 32
   },
   {
    "id": "namkeen-mixture",
@@ -2231,7 +3032,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 550
+   "calories": 550,
+   "protein": 12,
+   "carbs": 45,
+   "fat": 35
   },
   {
    "id": "banana-chips",
@@ -2239,7 +3043,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 520
+   "calories": 520,
+   "protein": 2.3,
+   "carbs": 58,
+   "fat": 32
   },
   {
    "id": "murukku",
@@ -2247,7 +3054,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 520
+   "calories": 520,
+   "protein": 8,
+   "carbs": 55,
+   "fat": 30
   },
   {
    "id": "popcorn-plain",
@@ -2255,7 +3065,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 387
+   "calories": 387,
+   "protein": 13,
+   "carbs": 78,
+   "fat": 4.5
   },
   {
    "id": "potato-chips",
@@ -2263,7 +3076,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 536
+   "calories": 536,
+   "protein": 7,
+   "carbs": 53,
+   "fat": 35
   },
   {
    "id": "pav-bhaji-bhaji-only",
@@ -2271,7 +3087,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 3,
+   "carbs": 16,
+   "fat": 7.5
   },
   {
    "id": "misal",
@@ -2279,7 +3098,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 7,
+   "carbs": 16,
+   "fat": 6.5
   },
   {
    "id": "sundal",
@@ -2287,7 +3109,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 130
+   "calories": 130,
+   "protein": 7,
+   "carbs": 18,
+   "fat": 3
   },
   {
    "id": "cake",
@@ -2295,7 +3120,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 360
+   "calories": 360,
+   "protein": 5,
+   "carbs": 52,
+   "fat": 15
   },
   {
    "id": "sprouts-chaat",
@@ -2303,7 +3131,10 @@
    "category": "Snacks",
    "unit": "g",
    "per": 100,
-   "calories": 90
+   "calories": 90,
+   "protein": 5,
+   "carbs": 15,
+   "fat": 1.5
   },
   {
    "id": "gulab-jamun",
@@ -2312,6 +3143,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 150,
+   "protein": 2,
+   "carbs": 22,
+   "fat": 6,
    "unitNote": "1 piece"
   },
   {
@@ -2321,6 +3155,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 2.5,
+   "carbs": 25,
+   "fat": 1.5,
    "unitNote": "1 piece"
   },
   {
@@ -2330,6 +3167,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 180,
+   "protein": 3.5,
+   "carbs": 20,
+   "fat": 10,
    "unitNote": "1 piece"
   },
   {
@@ -2339,6 +3179,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 170,
+   "protein": 2.5,
+   "carbs": 22,
+   "fat": 8.5,
    "unitNote": "1 piece"
   },
   {
@@ -2348,6 +3191,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 60,
+   "protein": 1.3,
+   "carbs": 7,
+   "fat": 3,
    "unitNote": "1 piece"
   },
   {
@@ -2357,6 +3203,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 140,
+   "protein": 3,
+   "carbs": 18,
+   "fat": 6.5,
    "unitNote": "1 piece"
   },
   {
@@ -2366,6 +3215,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 180,
+   "protein": 6,
+   "carbs": 22,
+   "fat": 8,
    "unitNote": "1 piece"
   },
   {
@@ -2375,6 +3227,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 200,
+   "protein": 2,
+   "carbs": 18,
+   "fat": 14,
    "unitNote": "1 piece"
   },
   {
@@ -2384,6 +3239,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 100,
+   "protein": 2.5,
+   "carbs": 14,
+   "fat": 4,
    "unitNote": "1 piece"
   },
   {
@@ -2393,6 +3251,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 90,
+   "protein": 4,
+   "carbs": 12,
+   "fat": 3,
    "unitNote": "1 piece"
   },
   {
@@ -2402,6 +3263,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 120,
+   "protein": 1.5,
+   "carbs": 18,
+   "fat": 5,
    "unitNote": "1 piece"
   },
   {
@@ -2410,7 +3274,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 450
+   "calories": 450,
+   "protein": 3,
+   "carbs": 72,
+   "fat": 17
   },
   {
    "id": "gajar-halwa",
@@ -2418,7 +3285,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 200
+   "calories": 200,
+   "protein": 4,
+   "carbs": 25,
+   "fat": 10
   },
   {
    "id": "suji-halwa",
@@ -2426,7 +3296,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 290
+   "calories": 290,
+   "protein": 3.5,
+   "carbs": 40,
+   "fat": 13
   },
   {
    "id": "kheer",
@@ -2434,7 +3307,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 140
+   "calories": 140,
+   "protein": 4,
+   "carbs": 20,
+   "fat": 5
   },
   {
    "id": "payasam",
@@ -2442,7 +3318,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 3.5,
+   "carbs": 22,
+   "fat": 5.5
   },
   {
    "id": "ice-cream",
@@ -2450,7 +3329,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 207
+   "calories": 207,
+   "protein": 3.5,
+   "carbs": 24,
+   "fat": 11
   },
   {
    "id": "milk-chocolate",
@@ -2458,7 +3340,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 535
+   "calories": 535,
+   "protein": 7.7,
+   "carbs": 59,
+   "fat": 30
   },
   {
    "id": "dark-chocolate",
@@ -2466,7 +3351,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 600
+   "calories": 600,
+   "protein": 7.8,
+   "carbs": 46,
+   "fat": 43
   },
   {
    "id": "jaggery",
@@ -2474,7 +3362,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 383
+   "calories": 383,
+   "protein": 0.4,
+   "carbs": 98,
+   "fat": 0.1
   },
   {
    "id": "sugar",
@@ -2482,7 +3373,10 @@
    "category": "Sweets",
    "unit": "g",
    "per": 100,
-   "calories": 387
+   "calories": 387,
+   "protein": 0,
+   "carbs": 100,
+   "fat": 0
   },
   {
    "id": "honey",
@@ -2491,6 +3385,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 64,
+   "protein": 0.1,
+   "carbs": 17,
+   "fat": 0,
    "unitNote": "1 tbsp, about 21 g"
   },
   {
@@ -2500,6 +3397,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 48,
+   "protein": 0,
+   "carbs": 12.5,
+   "fat": 0,
    "unitNote": "1 tbsp, about 12 g"
   },
   {
@@ -2509,6 +3409,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 80,
+   "protein": 1.5,
+   "carbs": 12,
+   "fat": 1.5,
    "unitNote": "1 cup, about 150 ml"
   },
   {
@@ -2518,6 +3421,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 40,
+   "protein": 1.5,
+   "carbs": 2.5,
+   "fat": 1.5,
    "unitNote": "1 cup, about 150 ml"
   },
   {
@@ -2527,6 +3433,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 2,
+   "protein": 0,
+   "carbs": 0.3,
+   "fat": 0,
    "unitNote": "1 cup"
   },
   {
@@ -2536,6 +3445,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 2,
+   "protein": 0.3,
+   "carbs": 0,
+   "fat": 0,
    "unitNote": "1 cup"
   },
   {
@@ -2545,6 +3457,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 80,
+   "protein": 1.5,
+   "carbs": 12,
+   "fat": 1.5,
    "unitNote": "1 cup, about 150 ml"
   },
   {
@@ -2554,6 +3469,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 90,
+   "protein": 2.5,
+   "carbs": 12,
+   "fat": 3,
    "unitNote": "1 tumbler, about 150 ml"
   },
   {
@@ -2563,6 +3481,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 180,
+   "protein": 5,
+   "carbs": 25,
+   "fat": 6,
    "unitNote": "1 glass, about 250 ml"
   },
   {
@@ -2572,6 +3493,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 190,
+   "protein": 7,
+   "carbs": 26,
+   "fat": 6,
    "unitNote": "1 cup, about 250 ml"
   },
   {
@@ -2581,6 +3505,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 120,
+   "protein": 24,
+   "carbs": 3,
+   "fat": 1.5,
    "unitNote": "1 scoop, about 30 g"
   },
   {
@@ -2590,6 +3517,9 @@
    "unit": "cup",
    "per": 1,
    "calories": 270,
+   "protein": 32,
+   "carbs": 15,
+   "fat": 9,
    "unitNote": "1 scoop with 250 ml toned milk"
   },
   {
@@ -2598,7 +3528,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 42
+   "calories": 42,
+   "protein": 0,
+   "carbs": 10.6,
+   "fat": 0
   },
   {
    "id": "orange-juice",
@@ -2606,7 +3539,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 45
+   "calories": 45,
+   "protein": 0.7,
+   "carbs": 10.4,
+   "fat": 0.2
   },
   {
    "id": "apple-juice",
@@ -2614,7 +3550,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 46
+   "calories": 46,
+   "protein": 0.1,
+   "carbs": 11.3,
+   "fat": 0.1
   },
   {
    "id": "sugarcane-juice",
@@ -2622,7 +3561,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 73
+   "calories": 73,
+   "protein": 0.2,
+   "carbs": 18,
+   "fat": 0.1
   },
   {
    "id": "coconut-water",
@@ -2630,7 +3572,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 19
+   "calories": 19,
+   "protein": 0.7,
+   "carbs": 3.7,
+   "fat": 0.2
   },
   {
    "id": "nimbu-pani-with-sugar",
@@ -2638,7 +3583,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 40
+   "calories": 40,
+   "protein": 0.1,
+   "carbs": 10,
+   "fat": 0
   },
   {
    "id": "mango-shake",
@@ -2646,7 +3594,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 110
+   "calories": 110,
+   "protein": 2.8,
+   "carbs": 18,
+   "fat": 3
   },
   {
    "id": "banana-shake",
@@ -2654,7 +3605,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 100
+   "calories": 100,
+   "protein": 3,
+   "carbs": 16,
+   "fat": 2.8
   },
   {
    "id": "beer",
@@ -2662,7 +3616,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 43
+   "calories": 43,
+   "protein": 0.5,
+   "carbs": 3.6,
+   "fat": 0
   },
   {
    "id": "wine",
@@ -2670,7 +3627,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 83
+   "calories": 83,
+   "protein": 0.1,
+   "carbs": 2.6,
+   "fat": 0
   },
   {
    "id": "whisky-rum-vodka",
@@ -2678,7 +3638,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 231
+   "calories": 231,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0
   },
   {
    "id": "energy-drink",
@@ -2686,7 +3649,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 45
+   "calories": 45,
+   "protein": 0,
+   "carbs": 11,
+   "fat": 0
   },
   {
    "id": "sports-drink",
@@ -2694,7 +3660,10 @@
    "category": "Beverages",
    "unit": "ml",
    "per": 100,
-   "calories": 26
+   "calories": 26,
+   "protein": 0,
+   "carbs": 6.4,
+   "fat": 0
   },
   {
    "id": "pizza-slice",
@@ -2703,6 +3672,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 285,
+   "protein": 12,
+   "carbs": 36,
+   "fat": 10,
    "unitNote": "1 slice of a medium pizza"
   },
   {
@@ -2712,6 +3684,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 300,
+   "protein": 9,
+   "carbs": 40,
+   "fat": 12,
    "unitNote": "1 burger"
   },
   {
@@ -2721,6 +3696,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 400,
+   "protein": 20,
+   "carbs": 40,
+   "fat": 18,
    "unitNote": "1 burger"
   },
   {
@@ -2730,6 +3708,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 250,
+   "protein": 7,
+   "carbs": 35,
+   "fat": 9,
    "unitNote": "1 sandwich"
   },
   {
@@ -2739,6 +3720,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 350,
+   "protein": 13,
+   "carbs": 30,
+   "fat": 20,
    "unitNote": "1 sandwich"
   },
   {
@@ -2748,6 +3732,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 450,
+   "protein": 25,
+   "carbs": 45,
+   "fat": 19,
    "unitNote": "1 roll"
   },
   {
@@ -2757,6 +3744,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 350,
+   "protein": 10,
+   "carbs": 42,
+   "fat": 16,
    "unitNote": "1 roll"
   },
   {
@@ -2766,6 +3756,9 @@
    "unit": "piece",
    "per": 1,
    "calories": 290,
+   "protein": 10,
+   "carbs": 24,
+   "fat": 17,
    "unitNote": "1 piece"
   },
   {
@@ -2774,7 +3767,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 312
+   "calories": 312,
+   "protein": 3.4,
+   "carbs": 41,
+   "fat": 15
   },
   {
    "id": "veg-manchurian",
@@ -2782,7 +3778,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 3.5,
+   "carbs": 18,
+   "fat": 10.5
   },
   {
    "id": "gobi-manchurian",
@@ -2790,7 +3789,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 200
+   "calories": 200,
+   "protein": 3.5,
+   "carbs": 20,
+   "fat": 11.5
   },
   {
    "id": "white-sauce-pasta",
@@ -2798,7 +3800,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 5.5,
+   "carbs": 22,
+   "fat": 7.5
   },
   {
    "id": "red-sauce-pasta",
@@ -2806,7 +3811,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 150
+   "calories": 150,
+   "protein": 5,
+   "carbs": 24,
+   "fat": 4
   },
   {
    "id": "chicken-fried-rice",
@@ -2814,7 +3822,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 7,
+   "carbs": 24,
+   "fat": 6
   },
   {
    "id": "schezwan-noodles",
@@ -2822,7 +3833,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 180
+   "calories": 180,
+   "protein": 4,
+   "carbs": 25,
+   "fat": 6.5
   },
   {
    "id": "paneer-chilli",
@@ -2830,7 +3844,10 @@
    "category": "Fast food",
    "unit": "g",
    "per": 100,
-   "calories": 250
+   "calories": 250,
+   "protein": 10,
+   "carbs": 12,
+   "fat": 18
   },
   {
    "id": "tomato-ketchup",
@@ -2839,6 +3856,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 20,
+   "protein": 0.2,
+   "carbs": 5,
+   "fat": 0,
    "unitNote": "1 tbsp"
   },
   {
@@ -2848,6 +3868,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 30,
+   "protein": 0.3,
+   "carbs": 1.5,
+   "fat": 2.7,
    "unitNote": "1 tbsp"
   },
   {
@@ -2857,6 +3880,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 40,
+   "protein": 0.6,
+   "carbs": 2,
+   "fat": 3.5,
    "unitNote": "1 tbsp"
   },
   {
@@ -2866,6 +3892,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 10,
+   "protein": 0.4,
+   "carbs": 1.5,
+   "fat": 0.3,
    "unitNote": "1 tbsp"
   },
   {
@@ -2875,6 +3904,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 35,
+   "protein": 0.2,
+   "carbs": 8.5,
+   "fat": 0,
    "unitNote": "1 tbsp"
   },
   {
@@ -2884,6 +3916,9 @@
    "unit": "tbsp",
    "per": 1,
    "calories": 70,
+   "protein": 0.1,
+   "carbs": 2.5,
+   "fat": 6.8,
    "unitNote": "1 tbsp"
   }
  ]

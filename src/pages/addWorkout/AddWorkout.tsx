@@ -1,7 +1,8 @@
 // Add exercise page (opened from Workouts): search the exercise list (bundled + the person's own) by
 // name, nickname or muscle group (chips filter by muscle), pick one, then fill ExerciseForm (sets for strength, minutes for cardio).
-// "Add set" starts the rest timer. A missing exercise can be created from here (edit-exercise).
-import React, { useCallback, useState } from 'react';
+// "Add set" starts the rest timer (with its alarm); while an exercise is open the ongoing workout notification
+// shows it. A missing exercise can be created from here (edit-exercise).
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -22,6 +23,8 @@ import { muscleGroups, searchExercises } from '../../datastore/ExerciseData';
 import MuscleFilter from '../../components/muscleFilter/MuscleFilter';
 import { defaultRestTimer } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
+import { hideWorkoutLive, showWorkoutLive } from '../../device/WorkoutLive';
+import useRestTimer from '../../hooks/useRestTimer';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
 import { Exercise, NewWorkout, RestTimerSettings } from '../../types/Models';
@@ -42,10 +45,9 @@ export default function AddWorkout() {
   // muscle group chip picked above the list ('' = all)
   const [muscle, setMuscle] = useState('');
   const [exercise, setExercise] = useState<Exercise | null>(null);
-  // when the rest timer ends (ms since 1970), or null when no rest is running
-  const [restEndAt, setRestEndAt] = useState<number | null>(null);
   // the person's rest timer choices (Settings › Rest timer)
   const [restTimer, setRestTimer] = useState<RestTimerSettings>(defaultRestTimer);
+  const { restEndAt, startRest, changeRest } = useRestTimer(restTimer, exercise ? exercise.name : null);
   const date = params.date ? params.date : todayKey();
 
   const loadExercises = () => {
@@ -73,13 +75,22 @@ export default function AddWorkout() {
   // Reloads when coming back from creating or editing an exercise.
   useFocusEffect(useCallback(() => { loadExercises(); }, [exercise ? exercise.id : '']));
 
-  const startRest = () => {
-    if (restTimer.enabled) {
-      setRestEndAt(Date.now() + restTimer.defaultSeconds * 1000);
+  // While an exercise is open, the ongoing notification shows it and the rest countdown.
+  useEffect(() => {
+    if (exercise) {
+      showWorkoutLive({
+        title: restEndAt ? TextCopy.live.rest + '  ·  ' + exercise.name : TextCopy.live.now + ': ' + exercise.name,
+        text: TextCopy.live.workout,
+        restEndAt: restEndAt,
+        done: 0,
+        total: 0,
+      });
     } else {
-      // the person switched the rest timer off
+      hideWorkoutLive();
     }
-  };
+  }, [exercise ? exercise.id : '', restEndAt]);
+
+  useEffect(() => () => hideWorkoutLive(), []);
 
   const save = (workout: NewWorkout) => {
     addWorkoutRequest(workout)
@@ -111,7 +122,7 @@ export default function AddWorkout() {
             <AppButton title={TextCopy.common.cancel} variant="ghost" onPress={() => setExercise(null)} />
           </Animated.View>
         </ScrollView>
-        <RestTimer endAt={restEndAt} presets={restTimer.presets} onChange={setRestEndAt} />
+        <RestTimer endAt={restEndAt} presets={restTimer.presets} onChange={changeRest} />
       </View>
     );
   } else {

@@ -3,10 +3,10 @@
 // launcher can show. So there is no state, no hooks and no animation here; it is redrawn from data
 // each time (see renderTodayWidget.tsx).
 // The layout adapts to the size the person resized it to:
-// - strip (1 row tall, any width): one line, "820 kcal  ·  780 kcal left"
+// - strip (1 row tall, any width): one line, "820 kcal  ·  62 g protein  ·  780 kcal left"
 // - mini  (1 column wide): the number only
 // - tiny  (about 2x1): calories and the goal line only
-// - small (about 2x2 / 3x1): adds the progress bar
+// - small (about 2x2 / 3x1): adds protein and the progress bar
 // - full  (4x2 and up): adds meals / workout minutes and the "Add meal" button
 import React from 'react';
 import { FlexWidget, TextWidget } from 'react-native-android-widget';
@@ -19,6 +19,7 @@ export type WidgetSize = 'mini' | 'strip' | 'tiny' | 'small' | 'full';
 type Props = {
   size: WidgetSize;
   calories: number;
+  protein: number;
   meals: number;
   workoutMin: number;
   goalText: string;
@@ -28,8 +29,9 @@ type Props = {
 
 const glass = (value: string): ColorProp => value as ColorProp;
 
-export default function TodayWidget({ size, calories, meals, workoutMin, goalText, goodStatus, progress }: Props) {
+export default function TodayWidget({ size, calories, protein, meals, workoutMin, goalText, goodStatus, progress }: Props) {
   const statusColor = glass(goodStatus ? widgetGlass.good : widgetGlass.warn);
+  const proteinText = Math.round(protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort;
   if (size === 'mini' || size === 'strip') {
     return (
       <FlexWidget
@@ -49,6 +51,13 @@ export default function TodayWidget({ size, calories, meals, workoutMin, goalTex
       >
         <TextWidget text={String(Math.round(calories))} style={{ fontSize: 18, fontWeight: '800', color: glass(widgetGlass.text) }} />
         <TextWidget text={' ' + TextCopy.common.kcal} style={{ fontSize: 12, fontWeight: '600', color: glass(widgetGlass.textMuted) }} />
+        {size === 'strip' ? (
+          <TextWidget
+            text={'   ·   ' + proteinText}
+            maxLines={1}
+            style={{ fontSize: 13, fontWeight: '700', color: glass(widgetGlass.protein) }}
+          />
+        ) : null}
         {size === 'strip' ? (
           <TextWidget
             text={'   ·   ' + goalText}
@@ -92,6 +101,9 @@ export default function TodayWidget({ size, calories, meals, workoutMin, goalTex
           style={{ fontSize: size === 'tiny' ? 22 : 32, fontWeight: '800', color: glass(widgetGlass.text) }}
         />
         <TextWidget text={' ' + TextCopy.common.kcal} style={{ fontSize: size === 'tiny' ? 12 : 15, fontWeight: '600', color: glass(widgetGlass.textMuted) }} />
+        {size !== 'tiny' ? (
+          <TextWidget text={'   ' + proteinText} maxLines={1} style={{ fontSize: 15, fontWeight: '700', color: glass(widgetGlass.protein) }} />
+        ) : null}
       </FlexWidget>
       <TextWidget text={goalText} maxLines={1} truncate="END" style={{ fontSize: size === 'tiny' ? 11 : 13, fontWeight: '600', color: statusColor }} />
       {progress !== null && size !== 'tiny' ? (

@@ -29,7 +29,7 @@ export const renderTodayWidget = (info: WidgetInfo): Promise<WidgetRepresentatio
     const today = todayKey();
     Promise.all([getDaySummariesRequest(today, today), getGoalRequest()])
       .then(function (results) {
-        const day = results[0].length > 0 ? results[0][0] : { calories: 0, meals: 0, workoutMin: 0 };
+        const day = results[0].length > 0 ? results[0][0] : { calories: 0, protein: 0, meals: 0, workoutMin: 0 };
         const goal = results[1];
         const status = goal ? goalStatus(goal, day.calories) : null;
         let goalText = TextCopy.widget.noGoal;
@@ -45,6 +45,7 @@ export const renderTodayWidget = (info: WidgetInfo): Promise<WidgetRepresentatio
         const props = {
           size: sizeFor(info),
           calories: day.calories,
+          protein: day.protein,
           meals: day.meals,
           workoutMin: day.workoutMin,
           goalText: goalText,

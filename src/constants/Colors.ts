@@ -15,6 +15,9 @@ export type Palette = {
   onPrimary: string;
   accent: string;
   accentSoft: string;
+  // protein (text-safe on surfaces) and its soft fill
+  protein: string;
+  proteinSoft: string;
   error: string;
   errorSoft: string;
   success: string;
@@ -48,6 +51,8 @@ export const lightColors: Palette = {
   onPrimary: '#FFFFFF',
   accent: '#FF6B4A',
   accentSoft: '#FFE8E2',
+  protein: '#C2410C',
+  proteinSoft: '#FFEDD5',
   error: '#E5484D',
   errorSoft: '#FDECEC',
   success: '#0E9F6E',
@@ -81,6 +86,8 @@ export const darkColors: Palette = {
   onPrimary: '#052E20',
   accent: '#FF8A6B',
   accentSoft: '#3D2019',
+  protein: '#FDBA74',
+  proteinSoft: '#3A2414',
   error: '#F87171',
   errorSoft: '#3B1D1F',
   success: '#34D399',
@@ -115,4 +122,5 @@ export const widgetGlass = {
   track: 'rgba(255, 255, 255, 0.22)',
   good: '#6EE7B7',
   warn: '#FFB4A2',
+  protein: '#FDBA74',
 } as const;

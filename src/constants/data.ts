@@ -94,3 +94,12 @@ export const summaryDays = 7;
 
 // Most exercises shown at once in a search or muscle filter.
 export const exerciseSearchLimit = 120;
+
+// Protein target suggestion: grams per kg of the latest weight (only prefills the field).
+export const proteinPerKgSuggestion = 1.6;
+
+// Rest timer alarm: its own notification channel (alarm sound + long buzz) and one scheduled id.
+export const restAlarmChannelId = 'rest-alarm';
+export const restAlarmId = 'rest-alarm';
+// Vibration when the rest ends, in ms: wait, buzz, pause, buzz... (about 2.5 s, like an alarm)
+export const restAlarmVibration = [0, 600, 250, 600, 250, 800];

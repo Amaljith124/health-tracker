@@ -26,7 +26,7 @@ import {
   Exercise,
 } from '../types/Models';
 import { backupVersion, defaultRestTimer, topFoodsCount } from '../constants/data';
-import { mergeFoods } from './FoodData';
+import { bundledFoodList, mergeFoods } from './FoodData';
 import { mergeExercises } from './ExerciseData';
 
 let database: SQLite.SQLiteDatabase | null = null;
@@ -161,12 +161,39 @@ const migrationToV5 = `
   PRAGMA user_version = 5;
 `;
 
+// Fills protein, carbs and fat on entries saved before macros existed, from the bundled food they came
+// from (amount / per x grams, like calories). Foods the person edited or created are left empty.
+// Also run after restoring an older backup.
+const macroBackfill = (): string =>
+  bundledFoodList
+    .map(
+      (food) =>
+        "UPDATE meal_entries SET protein = ROUND(amount * " + food.protein + " / " + food.per + ", 1), carbs = ROUND(amount * " + food.carbs +
+        " / " + food.per + ", 1), fat = ROUND(amount * " + food.fat + " / " + food.per + ", 1) WHERE food_id = '" + food.id +
+        "' AND protein IS NULL AND food_id NOT IN (SELECT id FROM custom_foods);",
+    )
+    .join('\n');
+
+// Version 6: macros (protein, carbs, fat in grams) on every entry and on the person's own foods. Empty
+// (NULL) means unknown: an own food saved without them, or an entry of such a food.
+const migrationToV6 = (): string => `
+  ALTER TABLE meal_entries ADD COLUMN protein REAL;
+  ALTER TABLE meal_entries ADD COLUMN carbs REAL;
+  ALTER TABLE meal_entries ADD COLUMN fat REAL;
+  ALTER TABLE custom_foods ADD COLUMN protein REAL;
+  ALTER TABLE custom_foods ADD COLUMN carbs REAL;
+  ALTER TABLE custom_foods ADD COLUMN fat REAL;
+  ${macroBackfill()}
+  PRAGMA user_version = 6;
+`;
+
 // Every migration with the version it brings the database to, oldest first.
 const migrations = [
   { version: 2, source: migrationToV2 },
   { version: 3, source: migrationToV3 },
   { version: 4, source: migrationToV4 },
   { version: 5, source: migrationToV5 },
+  { version: 6, source: migrationToV6() },
 ];
 
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;
@@ -315,9 +342,9 @@ const all = <T>(source: string, params: SQLite.SQLiteBindValue[]): Promise<T[]> 
 };
 
 const mealColumns =
-  'id, meal_id AS mealId, date, food_id AS foodId, food_name AS foodName, amount, unit, calories, created_at AS createdAt';
+  'id, meal_id AS mealId, date, food_id AS foodId, food_name AS foodName, amount, unit, calories, protein, carbs, fat, created_at AS createdAt';
 const mealRowColumns = 'id, date, time, name, created_at AS createdAt';
-const customFoodColumns = 'id, name, category, unit, per, calories, unit_note AS unitNote, hidden';
+const customFoodColumns = 'id, name, category, unit, per, calories, protein, carbs, fat, unit_note AS unitNote, hidden';
 const workoutColumns =
   'id, date, exercise_id AS exerciseId, name, kind, muscles, duration_min AS durationMin, set_list AS setList, sets, reps, weight_kg AS weightKg, ' +
   'distance_km AS distanceKm, calories_burned AS caloriesBurned, bodyweight, notes, created_at AS createdAt';
@@ -367,7 +394,12 @@ export const getMealsForDayRequest = (date: string): Promise<Meal[]> => {
             resolve(
               meals.map((meal) => {
                 const mealEntries = entries.filter((entry) => entry.mealId === meal.id);
-                return { ...meal, entries: mealEntries, calories: mealEntries.reduce((sum, entry) => sum + entry.calories, 0) };
+                return {
+                  ...meal,
+                  entries: mealEntries,
+                  calories: mealEntries.reduce((sum, entry) => sum + entry.calories, 0),
+                  protein: mealEntries.reduce((sum, entry) => sum + (entry.protein ? entry.protein : 0), 0),
+                };
               }),
             );
           })
@@ -434,8 +466,8 @@ export const deleteMealRequest = (id: number): Promise<string> => {
 export const addMealEntryRequest = (entry: NewMealEntry): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO meal_entries (meal_id, date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [entry.mealId, entry.date, '', entry.foodId, entry.foodName, entry.amount, entry.unit, entry.calories, new Date().toISOString()],
+      'INSERT INTO meal_entries (meal_id, date, meal_type, food_id, food_name, amount, unit, calories, protein, carbs, fat, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [entry.mealId, entry.date, '', entry.foodId, entry.foodName, entry.amount, entry.unit, entry.calories, entry.protein, entry.carbs, entry.fat, new Date().toISOString()],
     )
       .then(function () {
         resolve('Food added');
@@ -479,10 +511,10 @@ export const getCustomFoodsRequest = (): Promise<CustomFood[]> => {
 export const saveCustomFoodRequest = (food: Food, hidden: boolean): Promise<string> => {
   return new Promise(function (resolve, reject) {
     run(
-      'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ' +
+      'INSERT INTO custom_foods (id, name, category, unit, per, calories, protein, carbs, fat, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ' +
         'ON CONFLICT(id) DO UPDATE SET name = excluded.name, category = excluded.category, unit = excluded.unit, per = excluded.per, ' +
-        'calories = excluded.calories, unit_note = excluded.unit_note, hidden = excluded.hidden',
-      [food.id, food.name, food.category, food.unit, food.per, food.calories, food.unitNote ? food.unitNote : '', hidden ? 1 : 0],
+        'calories = excluded.calories, protein = excluded.protein, carbs = excluded.carbs, fat = excluded.fat, unit_note = excluded.unit_note, hidden = excluded.hidden',
+      [food.id, food.name, food.category, food.unit, food.per, food.calories, food.protein, food.carbs, food.fat, food.unitNote ? food.unitNote : '', hidden ? 1 : 0],
     )
       .then(function () {
         resolve(hidden ? 'Food removed' : 'Food saved');
@@ -508,6 +540,9 @@ export const deleteCustomFoodRequest = (id: string): Promise<string> => {
   });
 };
 
+// A macro from an imported file: a number, or null when the file has none (older exports).
+const macroOrNull = (value: number | null | undefined): number | null => (typeof value === 'number' ? value : null);
+
 // Saves every food of an imported food list as the person's own (adds new, replaces same id).
 export const importFoodsRequest = (foods: Food[]): Promise<string> => {
   return new Promise(function (resolve, reject) {
@@ -516,10 +551,10 @@ export const importFoodsRequest = (foods: Food[]): Promise<string> => {
         db.withTransactionAsync(async () => {
           for (const food of foods) {
             await db.runAsync(
-              'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, 0) ' +
+              'INSERT INTO custom_foods (id, name, category, unit, per, calories, protein, carbs, fat, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0) ' +
                 'ON CONFLICT(id) DO UPDATE SET name = excluded.name, category = excluded.category, unit = excluded.unit, per = excluded.per, ' +
-                'calories = excluded.calories, unit_note = excluded.unit_note, hidden = 0',
-              [food.id, food.name, food.category, food.unit, food.per, food.calories, food.unitNote ? food.unitNote : ''],
+                'calories = excluded.calories, protein = excluded.protein, carbs = excluded.carbs, fat = excluded.fat, unit_note = excluded.unit_note, hidden = 0',
+              [food.id, food.name, food.category, food.unit, food.per, food.calories, macroOrNull(food.protein), macroOrNull(food.carbs), macroOrNull(food.fat), food.unitNote ? food.unitNote : ''],
             );
           }
         })
@@ -543,7 +578,7 @@ export const importFoodsRequest = (foods: Food[]): Promise<string> => {
 // The summary being built for a date, created empty the first time the date is seen.
 const summaryFor = (byDate: Record<string, DaySummary>, date: string): DaySummary => {
   if (!byDate[date]) {
-    byDate[date] = { date: date, calories: 0, meals: 0, workoutMin: 0, weightKg: null, muscles: [] };
+    byDate[date] = { date: date, calories: 0, protein: 0, meals: 0, workoutMin: 0, weightKg: null, muscles: [] };
   } else {
     // already started for this date
   }
@@ -554,7 +589,10 @@ const summaryFor = (byDate: Record<string, DaySummary>, date: string): DaySummar
 export const getDaySummariesRequest = (from: string, to: string): Promise<DaySummary[]> => {
   return new Promise(function (resolve, reject) {
     Promise.all([
-      all<{ date: string; calories: number }>('SELECT date, SUM(calories) AS calories FROM meal_entries WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
+      all<{ date: string; calories: number; protein: number | null }>(
+        'SELECT date, SUM(calories) AS calories, SUM(protein) AS protein FROM meal_entries WHERE date BETWEEN ? AND ? GROUP BY date',
+        [from, to],
+      ),
       all<{ date: string; meals: number }>('SELECT date, COUNT(*) AS meals FROM meals WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
       all<{ date: string; minutes: number }>('SELECT date, SUM(duration_min) AS minutes FROM workouts WHERE date BETWEEN ? AND ? GROUP BY date', [from, to]),
       all<{ date: string; weightKg: number }>('SELECT date, weight_kg AS weightKg FROM weights WHERE date BETWEEN ? AND ?', [from, to]),
@@ -562,7 +600,11 @@ export const getDaySummariesRequest = (from: string, to: string): Promise<DaySum
     ])
       .then(function (results) {
         const byDate: Record<string, DaySummary> = {};
-        results[0].forEach((row) => { summaryFor(byDate, row.date).calories = row.calories; });
+        results[0].forEach((row) => {
+          const summary = summaryFor(byDate, row.date);
+          summary.calories = row.calories;
+          summary.protein = row.protein ? row.protein : 0;
+        });
         results[1].forEach((row) => { summaryFor(byDate, row.date).meals = row.meals; });
         results[2].forEach((row) => { summaryFor(byDate, row.date).workoutMin = row.minutes; });
         results[3].forEach((row) => { summaryFor(byDate, row.date).weightKg = row.weightKg; });
@@ -1052,8 +1094,9 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
             }
             for (const m of backup.meals) {
               await db.runAsync(
-                'INSERT INTO meal_entries (id, meal_id, date, meal_type, food_id, food_name, amount, unit, calories, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                [m.id, m.mealId ? m.mealId : null, m.date, m.mealType ? m.mealType : '', m.foodId, m.foodName, m.amount, m.unit, m.calories, m.createdAt],
+                'INSERT INTO meal_entries (id, meal_id, date, meal_type, food_id, food_name, amount, unit, calories, protein, carbs, fat, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [m.id, m.mealId ? m.mealId : null, m.date, m.mealType ? m.mealType : '', m.foodId, m.foodName, m.amount, m.unit, m.calories,
+                  macroOrNull(m.protein), macroOrNull(m.carbs), macroOrNull(m.fat), m.createdAt],
               );
             }
             if (mealList.length === 0 && backup.meals.length > 0) {
@@ -1066,10 +1109,12 @@ export const importAllDataRequest = (backup: BackupData): Promise<string> => {
             const customFoods = backup.customFoods ? backup.customFoods : [];
             for (const f of customFoods) {
               await db.runAsync(
-                'INSERT INTO custom_foods (id, name, category, unit, per, calories, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-                [f.id, f.name, f.category, f.unit, f.per, f.calories, f.unitNote ? f.unitNote : '', f.hidden],
+                'INSERT INTO custom_foods (id, name, category, unit, per, calories, protein, carbs, fat, unit_note, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [f.id, f.name, f.category, f.unit, f.per, f.calories, macroOrNull(f.protein), macroOrNull(f.carbs), macroOrNull(f.fat), f.unitNote ? f.unitNote : '', f.hidden],
               );
             }
+            // entries from a backup made before macros existed get them from the bundled foods
+            await db.execAsync(macroBackfill());
             const customExercises = backup.customExercises ? backup.customExercises : [];
             for (const e of customExercises) {
               await db.runAsync('INSERT INTO custom_exercises (id, name, kind, muscles, met, bodyweight, hidden) VALUES (?, ?, ?, ?, ?, ?, ?)', [
@@ -1196,6 +1241,38 @@ export const saveGoalRequest = (goal: CalorieGoal | null): Promise<string> => {
       .catch(function (err) {
         console.error('[Datastore.saveGoalRequest] failed', err);
         reject({ message: 'Could not save your goal' });
+      });
+  });
+};
+
+// The person's daily protein target in grams, or null when none is set.
+export const getProteinTargetRequest = (): Promise<number | null> => {
+  return new Promise(function (resolve, reject) {
+    getSettingsRequest()
+      .then(function (settings) {
+        if (settings.proteinTarget && Number(settings.proteinTarget) > 0) {
+          resolve(Number(settings.proteinTarget));
+        } else {
+          resolve(null);
+        }
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getProteinTargetRequest] failed', err);
+        reject({ message: 'Could not load your protein target' });
+      });
+  });
+};
+
+// Saves the protein target (null removes it).
+export const saveProteinTargetRequest = (grams: number | null): Promise<string> => {
+  return new Promise(function (resolve, reject) {
+    saveSettingRequest('proteinTarget', grams ? String(grams) : '')
+      .then(function () {
+        resolve(grams ? 'Protein target saved' : 'Protein target removed');
+      })
+      .catch(function (err) {
+        console.error('[Datastore.saveProteinTargetRequest] failed', grams, err);
+        reject({ message: 'Could not save your protein target' });
       });
   });
 };

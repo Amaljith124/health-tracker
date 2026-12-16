@@ -10,6 +10,10 @@ export type Food = {
   unit: string;
   per: number;
   calories: number;
+  // grams in `per` units; null = unknown (an own food saved without them)
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
   unitNote?: string;
 };
 
@@ -22,6 +26,10 @@ export type MealEntry = {
   amount: number;
   unit: string;
   calories: number;
+  // grams eaten, worked out when saved like calories; null = the food had no macros
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
   createdAt: string;
 };
 
@@ -36,14 +44,16 @@ export type Meal = {
   createdAt: string;
   entries: MealEntry[];
   calories: number;
+  protein: number;
 };
 
-export type MealRow = Omit<Meal, 'entries' | 'calories'>;
+export type MealRow = Omit<Meal, 'entries' | 'calories' | 'protein'>;
 
 // One day as shown on the calendar.
 export type DaySummary = {
   date: string;
   calories: number;
+  protein: number;
   meals: number;
   workoutMin: number;
   weightKg: number | null;
