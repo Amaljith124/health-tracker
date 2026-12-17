@@ -18,7 +18,8 @@ import expo.modules.kotlin.modules.ModuleDefinition
 // routine. It asks Android 16+ to promote it to a Live Update, which is what shows it in the status bar
 // chip, on the lock screen and on the always-on display. Older Android shows a normal notification.
 // A second, separate notification ("today") shows the day's calories, goal and protein the same way,
-// for the person who wants their home screen widget's numbers on the always-on display too.
+// for the person who wants their home screen widget's numbers on the always-on display too. The workout
+// notification has priority: today's summary steps aside while a workout runs.
 class WorkoutLiveModule : Module() {
   private val context: Context
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -122,7 +123,15 @@ class WorkoutLiveModule : Module() {
     return builder
   }
 
+  // The workout (rest timer) has priority on the lock screen and always-on display: while it is up, today's
+  // summary is not posted. JS posts it again once the workout notification is gone (WorkoutLive.hideWorkoutLive).
   private fun showToday(title: String, text: String, percent: Int, channelName: String) {
+    if (manager.activeNotifications.any { it.id == NOTIFICATION_ID }) {
+      manager.cancel(TODAY_NOTIFICATION_ID)
+      return
+    } else {
+      // no workout running: the summary may show
+    }
     ensureChannel(TODAY_CHANNEL_ID, OLD_TODAY_CHANNEL_ID, channelName)
     val builder = baseBuilder(TODAY_CHANNEL_ID, title, text).setShowWhen(false)
     if (percent >= 0) {
@@ -160,6 +169,8 @@ class WorkoutLiveModule : Module() {
     }
 
     manager.notify(NOTIFICATION_ID, builder.build())
+    // rest timer first: take today's summary off the lock screen while the workout runs
+    manager.cancel(TODAY_NOTIFICATION_ID)
   }
 
   companion object {

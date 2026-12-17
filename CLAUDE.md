@@ -119,6 +119,8 @@ everything → `contexts, constants, utils, styles, types`.
   checks its own switch. The page's "Phone check" card reads `device/LiveStatus.ts` (notifications, Live updates
   allowed, today posted/promoted). Ongoing channels are IMPORTANCE_DEFAULT with no sound: LOW counts as silent and
   Pixel hides silent notifications on the lock screen / AOD. `refreshTodayWidget()` also refreshes the "today" Live Update (`refreshTodayLive`).
+  The workout notification has priority: native `show()` cancels today's summary and `showToday()` skips while it is
+  up; `hideWorkoutLive()` posts the summary again.
 - Never log tokens.
 
 ## 4. Workflows

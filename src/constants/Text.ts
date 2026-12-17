@@ -183,7 +183,7 @@ const Text = {
     workout: 'Workout in progress',
     workoutHint: 'Rest countdown, current and next exercise, progress through a template.',
     today: "Today's calories and protein",
-    todayHint: 'Your home screen widget numbers: calories eaten, goal left and protein, always on.',
+    todayHint: 'Your home screen widget numbers: calories eaten, goal left and protein. Steps aside while a workout runs, so the rest timer comes first.',
     restAlarm: 'Alarm when a rest ends',
     restAlarmHint: 'Sound and a long vibration, also with the screen off. The phone still vibrates in the app when this is off.',
     on: 'On',
