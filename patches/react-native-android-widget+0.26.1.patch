@@ -1,8 +1,8 @@
 diff --git a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
-index 425e0e0..aaa8d63 100644
+index 425e0e0..0d15330 100644
 --- a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
 +++ b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
-@@ -22,13 +22,8 @@ public final class RNWidgetSizing {
+@@ -22,16 +22,16 @@ public final class RNWidgetSizing {
      private RNWidgetSizing() {}
  
      static Point getSize(Context context, int id) {
@@ -16,9 +16,50 @@ index 425e0e0..aaa8d63 100644
 +        // health-tracker patch: sizes measured from tap bounds are ignored. Some launcher taps
 +        // (Pixel) report the bounds wrongly and the widget got stuck in its 1-row layout until resized.
          AppWidgetManager manager = AppWidgetManager.getInstance(context);
-         Point size = selectSize(manager.getAppWidgetOptions(id),
-             context.getResources().getConfiguration().orientation, Build.VERSION.SDK_INT >= 31);
-@@ -105,6 +100,7 @@ public final class RNWidgetSizing {
+-        Point size = selectSize(manager.getAppWidgetOptions(id),
+-            context.getResources().getConfiguration().orientation, Build.VERSION.SDK_INT >= 31);
++        Configuration config = context.getResources().getConfiguration();
++        Bundle options = manager.getAppWidgetOptions(id);
++        Point size = selectSize(options, config.orientation, Build.VERSION.SDK_INT >= 31);
++        // health-tracker patch: a size wider or taller than the screen cannot be the one on screen
++        // (Pixel reported a wide, short size for a 4x3 widget, so the picture was drawn as a thin
++        // strip and shrunk into the middle of the box). Use the largest listed size that fits.
++        size = fitScreen(options, size, config.screenWidthDp, config.screenHeightDp, Build.VERSION.SDK_INT >= 31);
+         if (size.x <= 0 || size.y <= 0) {
+             AppWidgetProviderInfo info = manager.getAppWidgetInfo(id);
+             if (info != null) {
+@@ -88,6 +88,30 @@ public final class RNWidgetSizing {
+                 : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT));
+     }
+ 
++    static Point fitScreen(Bundle options, Point size, int screenWidth, int screenHeight, boolean supportsSizes) {
++        if (screenWidth <= 0 || screenHeight <= 0 || (size.x <= screenWidth && size.y <= screenHeight)) return size;
++        Point best = null;
++        if (supportsSizes) {
++            ArrayList<SizeF> sizes = options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
++            if (sizes != null) {
++                for (SizeF candidate : sizes) {
++                    if (candidate == null || !valid(candidate.getWidth()) || !valid(candidate.getHeight())) continue;
++                    int w = Math.round(candidate.getWidth());
++                    int h = Math.round(candidate.getHeight());
++                    if (w > screenWidth || h > screenHeight) continue;
++                    if (best == null || (long) w * h > (long) best.x * best.y) best = new Point(Math.max(1, w), Math.max(1, h));
++                }
++            }
++        }
++        if (best != null) return best;
++        int minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
++        int maxHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
++        if (minWidth > 0 && maxHeight > 0) {
++            return new Point(Math.min(minWidth, screenWidth), Math.min(maxHeight, screenHeight));
++        }
++        return new Point(Math.min(size.x, screenWidth), Math.min(size.y, screenHeight));
++    }
++
+     private static boolean valid(float value) {
+         return value > 0 && !Float.isInfinite(value) && !Float.isNaN(value);
+     }
+@@ -105,6 +129,7 @@ public final class RNWidgetSizing {
      }
  
      static boolean correct(Context context, int id, Intent intent) {
