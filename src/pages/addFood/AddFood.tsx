@@ -2,7 +2,7 @@
 // food, type the amount eaten and see the calories and macros before saving. Calories = amount / per x
 // calories, and the same for protein, carbs and fat (utils/Calories.ts). A food that is missing can be created from here; it is saved to the person's
 // food list and appears in this search from then on.
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -66,6 +66,9 @@ export default function AddFood() {
   // Reloads when coming back from creating a food, so the new food is in the list straight away.
   useFocusEffect(useCallback(() => { loadFoods(); }, []));
 
+  // About 13,500 foods: search only when the text or the list changes, not on every render.
+  const results = useMemo(() => searchFoods(foods, query), [foods, query]);
+
   const pickFood = (picked: Food) => {
     setFood(picked);
     setAmountText(String(picked.per === 100 ? 100 : 1));
@@ -126,7 +129,6 @@ export default function AddFood() {
       </View>
     );
   } else {
-    const results = searchFoods(foods, query);
     return (
       <View style={[pageStyles.screen, styles.listScreen]}>
         <TextField label={TextCopy.addFood.title} value={query} onChangeText={setQuery} placeholder={TextCopy.addFood.search} autoFocus />

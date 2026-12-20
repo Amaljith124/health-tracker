@@ -1,7 +1,7 @@
 // Food list page (from Settings): every food the app knows, with the person's own foods and edits
 // marked. Tap a food to edit it, add new ones, and export / import the whole list as a JSON file in the
 // same format as the bundled foods.json. The list is also part of the Google Drive backup.
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -89,9 +89,10 @@ export default function Foods() {
 
   useFocusEffect(useCallback(() => { loadFoods(); }, []));
 
-  const foods = mergeFoods(custom);
-  const customIds = custom.map((food) => food.id);
-  const results = query.trim() ? searchFoods(foods, query) : foods;
+  // The full list is large (about 13,500 foods): merge only when the person's own foods change.
+  const foods = useMemo(() => mergeFoods(custom), [custom]);
+  const customIds = useMemo(() => new Set(custom.map((food) => food.id)), [custom]);
+  const results = useMemo(() => (query.trim() ? searchFoods(foods, query) : foods), [foods, query]);
 
   return (
     <View style={[pageStyles.screen, styles.screen]}>
@@ -114,7 +115,7 @@ export default function Foods() {
         initialNumToRender={20}
         ListEmptyComponent={loaded ? <EmptyState message={TextCopy.addFood.noResults} /> : undefined}
         renderItem={({ item }) => {
-          const isCustom = customIds.includes(item.id);
+          const isCustom = customIds.has(item.id);
           const badge = isCustom ? (isBundledFood(item.id) ? TextCopy.foods.edited : TextCopy.foods.mine) : '';
           return (
             <PressableScale style={styles.row} onPress={() => router.push({ pathname: '/edit-food', params: { id: item.id } })}>
