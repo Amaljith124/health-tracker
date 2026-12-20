@@ -2,7 +2,7 @@
   "expo": {
     "name": "Health Tracker",
     "slug": "health-tracker",
-    "version": "1.8.4",
+    "version": "1.9.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -18,7 +18,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.amaljith.healthtracker",
-      "versionCode": 19,
+      "versionCode": 20,
       "permissions": [
         "android.permission.USE_EXACT_ALARM",
         "android.permission.VIBRATE"
