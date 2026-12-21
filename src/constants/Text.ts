@@ -82,6 +82,7 @@ const Text = {
     estimate: '≈',
     bodyweightLabel: 'Bodyweight',
     bw: 'bw',
+    dropArrow: '→',
     volume: 'volume',
   },
   addWorkout: {
@@ -94,6 +95,9 @@ const Text = {
     sets: 'Sets',
     reps: 'Reps',
     addSet: 'Add set',
+    addDrop: 'Drop',
+    addDropLabel: 'Add a drop to set',
+    dropHint: 'Drop adds more reps at a lower weight inside the same set (drop set). Keep the same weight for a rest-pause set.',
     setsTitle: 'Sets',
     weight: 'Weight (optional)',
     bodyweightPlaceholder: 'Bodyweight',

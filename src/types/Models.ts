@@ -83,10 +83,16 @@ export type Exercise = {
 // Stored like custom foods: same id as a bundled exercise overrides it; hidden = 1 removes it.
 export type CustomExercise = Exercise & { hidden: number };
 
-// One set of a strength exercise. weightKg 0 = bodyweight.
-export type WorkoutSet = {
+// Reps at one weight. weightKg 0 = bodyweight.
+export type SetPart = {
   reps: number;
   weightKg: number;
+};
+
+// One set of a strength exercise. drops = more reps at other (usually lower) weights without rest in the
+// same set: a drop set, or a rest-pause set at the same weight. Missing or empty = a normal set.
+export type WorkoutSet = SetPart & {
+  drops?: SetPart[];
 };
 
 // One logged exercise. setList holds every set (strength only; empty for cardio and older entries).

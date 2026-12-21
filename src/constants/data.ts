@@ -72,6 +72,10 @@ export const defaultReminders = [
 
 export const dashboardDays = 30;
 export const foodSearchLimit = 60;
+
+// A new drop in a drop set starts at this share of the weight before it, rounded to dropWeightStep kg.
+export const dropWeightFactor = 0.8;
+export const dropWeightStep = 2.5;
 export const topFoodsCount = 5;
 export const toastDurationMs = 3000;
 export const backupFileName = 'health-tracker-backup.json';

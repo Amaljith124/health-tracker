@@ -21,9 +21,15 @@ exerciseFile.exercises.forEach((item) => {
   aliasesById[item.id] = item.aliases;
 });
 
-// Name and nicknames in lower case, for matching typed words.
-const searchText = (item: Exercise): string =>
-  (item.name + ' ' + (aliasesById[item.id] ? aliasesById[item.id].join(' ') : '')).toLowerCase();
+// Name and nicknames in lower case, for matching typed words. Hyphens count as spaces, and a copy with no
+// spaces is added so "pushups" finds "Push-ups".
+const searchText = (item: Exercise): string => {
+  const text = (item.name + ' ' + (aliasesById[item.id] ? aliasesById[item.id].join(' ') : '')).toLowerCase().replace(/-/g, ' ');
+  return text + ' ' + text.replace(/\s+/g, '');
+};
+
+// A typed word without its plural "s" ("curls" finds "Curl"); short words stay as typed.
+const searchWord = (word: string): string => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word);
 
 export const exerciseSourceNote: string = exerciseFile.about;
 
@@ -48,7 +54,7 @@ export const mergeExercises = (custom: CustomExercise[]): Exercise[] => {
 // Matches every typed word against the name, its nicknames or a muscle group ("pec dec" finds Pec deck,
 // "quads" finds squats). muscle = '' searches all; otherwise only exercises that work that muscle group.
 export const searchExercises = (exercises: Exercise[], query: string, muscle: string): Exercise[] => {
-  const words = query.toLowerCase().trim().split(/\s+/).filter((word) => word.length > 0);
+  const words = query.toLowerCase().replace(/-/g, ' ').trim().split(/\s+/).filter((word) => word.length > 0).map(searchWord);
   const inGroup = muscle ? exercises.filter((item) => item.muscles.includes(muscle)) : exercises;
   if (words.length === 0) {
     return inGroup.slice(0, exerciseSearchLimit);

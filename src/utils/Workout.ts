@@ -1,24 +1,31 @@
 // Small pure helpers for showing a logged exercise.
 import TextCopy from '../constants/Text';
-import { Workout } from '../types/Models';
+import { SetPart, Workout, WorkoutSet } from '../types/Models';
 
-// Total weight moved: sum of reps x weight over the sets (0 for bodyweight).
+// The parts of a set in order: the set itself, then its drops (a drop set or rest-pause set).
+export const setParts = (set: WorkoutSet): SetPart[] => [{ reps: set.reps, weightKg: set.weightKg }, ...(set.drops ? set.drops : [])];
+
+// Total weight moved: sum of reps x weight over the sets and their drops (0 for bodyweight).
 export const workoutVolume = (workout: Workout): number =>
-  workout.setList.reduce((sum, set) => sum + set.reps * set.weightKg, 0);
+  workout.setList.reduce((sum, set) => sum + setParts(set).reduce((part, item) => part + item.reps * item.weightKg, 0), 0);
 
-// "10×40, 8×50, 6×60 kg · volume 1160 kg" for strength (a bodyweight set among weighted ones shows "bw";
+// "12×40→10×30→8×20" for a drop set, "10×40" for a normal set (bodyweight parts show "bw").
+const describeSet = (set: WorkoutSet): string =>
+  setParts(set).map((part) => part.reps + '×' + (part.weightKg > 0 ? part.weightKg : TextCopy.workouts.bw)).join(TextCopy.workouts.dropArrow);
+
+// "10×40, 8×50, 12×40→10×30 kg · volume 1160 kg" for strength (a drop set joins its parts with arrows) (a bodyweight set among weighted ones shows "bw";
 // no weights shows "10, 8, 6 reps", plus "· Bodyweight" for bodyweight exercises),
 // "4.2 km" for cardio. Entries from before per-set logging fall back to "3 × 10 reps · 40 kg".
 export const describeWorkout = (workout: Workout): string => {
   const parts: string[] = [];
   if (workout.setList.length > 0) {
     const volume = workoutVolume(workout);
-    const anyWeight = workout.setList.some((set) => set.weightKg > 0);
+    const anyWeight = workout.setList.some((set) => setParts(set).some((part) => part.weightKg > 0));
     if (anyWeight) {
-      parts.push(workout.setList.map((set) => set.reps + '×' + (set.weightKg > 0 ? set.weightKg : TextCopy.workouts.bw)).join(', ') + ' ' + TextCopy.common.kg);
+      parts.push(workout.setList.map(describeSet).join(', ') + ' ' + TextCopy.common.kg);
     } else {
-      // bodyweight only: "10, 8, 6 reps · bodyweight"
-      parts.push(workout.setList.map((set) => set.reps).join(', ') + ' ' + TextCopy.workouts.reps);
+      // bodyweight only: "10, 8→5, 6 reps · bodyweight"
+      parts.push(workout.setList.map((set) => setParts(set).map((part) => part.reps).join(TextCopy.workouts.dropArrow)).join(', ') + ' ' + TextCopy.workouts.reps);
       if (workout.bodyweight) {
         parts.push(TextCopy.workouts.bodyweightLabel);
       } else {
