@@ -1,6 +1,8 @@
 // The form for logging one exercise, shared by Add exercise and a running template:
 // - strength: one row per set (reps + optional weight; empty = 0 kg, shown as "Bodyweight" only for
-//   bodyweight exercises). "Add set" copies the last set and tells the page a set is done (rest timer).
+//   bodyweight exercises). "Add set" copies the last set (with its drops) and tells the page a set is
+//   done (rest timer). "Drop" adds more reps at a lower weight inside a set (drop set / rest-pause): no
+//   rest timer, since there is no rest inside a set.
 // - cardio / other: minutes, plus optional distance for cardio.
 // Calories burned are an estimate (utils/Calories.ts). The component builds the entry; the page saves it.
 // Once saved it collapses to a "Saved" row (with Undo when the page offers it) and keeps what was typed.
@@ -17,14 +19,30 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import { calculateBurned, estimateStrengthMinutes, parseAmount } from '../../utils/Calories';
-import { fallbackWeightKg } from '../../constants/data';
+import { dropWeightFactor, dropWeightStep, fallbackWeightKg } from '../../constants/data';
 import TextCopy from '../../constants/Text';
-import { Exercise, NewWorkout } from '../../types/Models';
+import { Exercise, NewWorkout, WorkoutSet } from '../../types/Models';
+import { setParts } from '../../utils/Workout';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './exerciseFormStyles';
 
-// The set rows as typed (text until saved).
-type SetText = { reps: string; weight: string };
+// The set rows as typed (text until saved); drops are the extra parts of a drop set.
+type PartText = { reps: string; weight: string };
+type SetText = PartText & { drops: PartText[] };
+
+const toPart = (row: PartText) => ({ reps: parseAmount(row.reps), weightKg: parseAmount(row.weight) });
+const partValid = (row: PartText): boolean => parseAmount(row.reps) > 0 && parseAmount(row.weight) >= 0;
+
+// A new drop: the reps of the part before it, at about 80% of its weight (empty stays empty: bodyweight).
+const nextDrop = (before: PartText): PartText => {
+  const weight = parseAmount(before.weight);
+  if (weight > 0) {
+    const lower = Math.max(dropWeightStep, Math.round((weight * dropWeightFactor) / dropWeightStep) * dropWeightStep);
+    return { reps: before.reps, weight: String(lower) };
+  } else {
+    return { reps: before.reps, weight: before.weight };
+  }
+};
 
 type Props = {
   exercise: Exercise;
@@ -46,26 +64,41 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
   const styles = useThemedStyles(makeStyles);
-  const [setRows, setSetRows] = useState<SetText[]>([{ reps: '10', weight: '' }]);
+  const [setRows, setSetRows] = useState<SetText[]>([{ reps: '10', weight: '', drops: [] }]);
   const [durationText, setDurationText] = useState('');
   const [distanceText, setDistanceText] = useState('');
   const [notes, setNotes] = useState('');
 
   const isStrength = exercise.kind === 'strength';
-  const setList = setRows.map((row) => ({ reps: parseAmount(row.reps), weightKg: parseAmount(row.weight) }));
-  const setsValid = setRows.every((row) => parseAmount(row.reps) > 0 && parseAmount(row.weight) >= 0);
+  const setList: WorkoutSet[] = setRows.map((row) =>
+    row.drops.length > 0 ? { ...toPart(row), drops: row.drops.map(toPart) } : toPart(row),
+  );
+  const setsValid = setRows.every((row) => partValid(row) && row.drops.every(partValid));
   const typedMinutes = parseAmount(durationText);
   const minutes = isStrength && !(typedMinutes > 0) ? estimateStrengthMinutes(setRows.length) : typedMinutes > 0 ? typedMinutes : 0;
   const weightForBurn = bodyWeight ? bodyWeight : fallbackWeightKg;
   const burned = minutes > 0 ? calculateBurned(exercise.met, weightForBurn, minutes) : 0;
 
   const changeSet = (index: number, reps: string, weight: string) => {
-    setSetRows(setRows.map((row, i) => (i === index ? { reps: reps, weight: weight } : row)));
+    setSetRows(setRows.map((row, i) => (i === index ? { ...row, reps: reps, weight: weight } : row)));
   };
 
-  // A new set starts as a copy of the last one; adding it means the last set is done.
+  const changeDrop = (index: number, dropIndex: number, reps: string, weight: string) => {
+    setSetRows(setRows.map((row, i) => (i === index ? { ...row, drops: row.drops.map((drop, d) => (d === dropIndex ? { reps: reps, weight: weight } : drop)) } : row)));
+  };
+
+  const addDrop = (index: number) => {
+    setSetRows(setRows.map((row, i) => (i === index ? { ...row, drops: [...row.drops, nextDrop(row.drops.length > 0 ? row.drops[row.drops.length - 1] : row)] } : row)));
+  };
+
+  const removeDrop = (index: number, dropIndex: number) => {
+    setSetRows(setRows.map((row, i) => (i === index ? { ...row, drops: row.drops.filter((drop, d) => d !== dropIndex) } : row)));
+  };
+
+  // A new set starts as a copy of the last one (drops included); adding it means the last set is done.
   const addSet = () => {
-    setSetRows([...setRows, { ...setRows[setRows.length - 1] }]);
+    const last = setRows[setRows.length - 1];
+    setSetRows([...setRows, { ...last, drops: last.drops.map((drop) => ({ ...drop })) }]);
     if (onSetDone) {
       onSetDone();
     } else {
@@ -93,8 +126,8 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
         durationMin: minutes,
         setList: isStrength ? setList : [],
         sets: isStrength ? setRows.length : null,
-        reps: isStrength ? setList.reduce((sum, set) => sum + set.reps, 0) : null,
-        weightKg: isStrength ? Math.max(...setList.map((set) => set.weightKg)) : null,
+        reps: isStrength ? setList.reduce((sum, set) => sum + setParts(set).reduce((part, item) => part + item.reps, 0), 0) : null,
+        weightKg: isStrength ? Math.max(...setList.map((set) => Math.max(...setParts(set).map((part) => part.weightKg)))) : null,
         distanceKm: exercise.kind === 'cardio' && distanceKm > 0 ? distanceKm : null,
         caloriesBurned: burned,
         bodyweight: exercise.bodyweight,
@@ -151,19 +184,41 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
         {isStrength ? (
           <View>
             {setRows.map((row, index) => (
-              <SetRow
-                key={index}
-                index={index}
-                repsText={row.reps}
-                weightText={row.weight}
-                bodyweight={exercise.bodyweight}
-                onChange={(reps, weight) => changeSet(index, reps, weight)}
-                onRemove={setRows.length > 1 ? () => removeSet(index) : undefined}
-              />
+              <View key={index}>
+                <SetRow
+                  index={index}
+                  repsText={row.reps}
+                  weightText={row.weight}
+                  bodyweight={exercise.bodyweight}
+                  onChange={(reps, weight) => changeSet(index, reps, weight)}
+                  onRemove={setRows.length > 1 ? () => removeSet(index) : undefined}
+                />
+                {row.drops.map((drop, dropIndex) => (
+                  <SetRow
+                    key={dropIndex}
+                    index={dropIndex}
+                    drop
+                    repsText={drop.reps}
+                    weightText={drop.weight}
+                    bodyweight={exercise.bodyweight}
+                    onChange={(reps, weight) => changeDrop(index, dropIndex, reps, weight)}
+                    onRemove={() => removeDrop(index, dropIndex)}
+                  />
+                ))}
+                <PressableScale
+                  style={styles.dropButton}
+                  onPress={() => addDrop(index)}
+                  hitSlop={8}
+                  accessibilityLabel={TextCopy.addWorkout.addDropLabel + ' ' + (index + 1)}
+                >
+                  <Ionicons name="return-down-forward" size={16} color={colors.primary} />
+                  <Text style={styles.dropButtonText}>{TextCopy.addWorkout.addDrop}</Text>
+                </PressableScale>
+              </View>
             ))}
             <AppButton title={TextCopy.addWorkout.addSet} icon="add" variant="secondary" onPress={addSet} />
             <Text style={[pageStyles.muted, styles.fieldHint]}>
-              {TextCopy.addWorkout.weightHint}
+              {TextCopy.addWorkout.weightHint + ' ' + TextCopy.addWorkout.dropHint}
               {exercise.bodyweight ? ' ' + TextCopy.addWorkout.bodyweightHint : ''}
             </Text>
             <TextField label={TextCopy.addWorkout.durationOptional} value={durationText} onChangeText={setDurationText} keyboardType="number-pad" suffix={TextCopy.common.min} />

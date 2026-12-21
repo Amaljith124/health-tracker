@@ -99,6 +99,12 @@ everything → `contexts, constants, utils, styles, types`.
   one row per set in `set_list` (JSON: reps + weight each, weight optional, empty = 0 kg, shown as "Bodyweight" only for exercises with `bodyweight: true`; sets/reps/weight_kg
   columns summarise it as count, total reps, heaviest), minutes optional (else 2 per set); cardio = minutes +
   optional distance. Exercise list = `exercises.json` + `custom_exercises`, same override/hidden rules as foods.
+- Drop sets: a `set_list` entry may carry `drops: [{ reps, weightKg }]` (more reps at another weight inside the same
+  set; rest-pause = same weight). Missing = a normal set, the default. `setParts` (utils/Workout.ts) lists a set's
+  parts; volume, total reps and heaviest weight include the drops; history shows "12×40→10×30". The form's "Drop"
+  button prefills 80% of the weight (`dropWeightFactor`, rounded to `dropWeightStep`) and does not start the rest timer.
+- Exercise search (`searchExercises`) treats hyphens as spaces, also matches names with the spaces removed, and drops a
+  plural "s" from typed words.
 - Logging form = `components/exerciseForm` (shared by add-workout and run-template; the page saves). "Add set" and
   saving in a template start `RestTimer` (page owns `restEndAt`) when it is on. The person's choices live in settings
   `restTimer` (`{ enabled, presets, defaultSeconds }`, `getRestTimerRequest`, defaults in data.ts), edited on the

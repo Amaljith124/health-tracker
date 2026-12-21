@@ -14,5 +14,7 @@ export default (colors: Palette) =>
     doneText: { fontSize: fontSize.body, fontWeight: '700', color: colors.success },
     undo: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, borderRadius: radius.pill, backgroundColor: colors.primarySoft, paddingHorizontal: spacing.md, minHeight: 36 },
     undoText: { fontSize: fontSize.small, fontWeight: '700', color: colors.primary },
+    dropButton: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.xs, marginLeft: 36, marginBottom: spacing.sm, minHeight: 32, paddingHorizontal: spacing.sm },
+    dropButtonText: { fontSize: fontSize.small, fontWeight: '700', color: colors.primary },
     hint: { fontSize: fontSize.small, color: colors.textMuted, marginTop: spacing.sm, textAlign: 'center' },
   });

@@ -1,4 +1,5 @@
-// One set of a strength exercise: set number, reps, weight (optional) and a remove icon.
+// One set of a strength exercise: set number, reps, weight (optional) and a remove icon. A drop (more
+// reps at another weight inside the same set) shows an arrow instead of the number, indented.
 // The empty weight box hints "Bodyweight" only for bodyweight exercises.
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
@@ -16,16 +17,23 @@ type Props = {
   repsText: string;
   weightText: string;
   bodyweight: boolean;
+  drop?: boolean;
   onChange: (repsText: string, weightText: string) => void;
   onRemove?: () => void;
 };
 
-export default function SetRow({ index, repsText, weightText, bodyweight, onChange, onRemove }: Props) {
+export default function SetRow({ index, repsText, weightText, bodyweight, drop = false, onChange, onRemove }: Props) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (
-    <Animated.View entering={FadeIn.duration(motion.fast)} style={styles.row}>
-      <Text style={styles.number}>{index + 1}</Text>
+    <Animated.View entering={FadeIn.duration(motion.fast)} style={[styles.row, drop ? styles.dropRow : null]}>
+      {drop ? (
+        <View style={styles.number}>
+          <Ionicons name="return-down-forward" size={18} color={colors.textMuted} />
+        </View>
+      ) : (
+        <Text style={styles.number}>{index + 1}</Text>
+      )}
       <View style={styles.field}>
         <TextField label={TextCopy.addWorkout.reps} value={repsText} onChangeText={(text) => onChange(text, weightText)} keyboardType="number-pad" />
       </View>
