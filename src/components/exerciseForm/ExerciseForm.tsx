@@ -7,11 +7,13 @@
 // Calories burned are an estimate (utils/Calories.ts). The component builds the entry; the page saves it.
 // Once saved it collapses to a "Saved" row (with Undo when the page offers it) and keeps what was typed.
 // In a running template the header also offers Swap and Remove (for that session only).
+// When the page passes the exercise's personal records they show under the header while it is open.
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Card from '../card/Card';
 import SetRow from '../setRow/SetRow';
+import PersonalRecord from '../personalRecord/PersonalRecord';
 import TextField from '../textField/TextField';
 import AppButton from '../appButton/AppButton';
 import PressableScale from '../pressableScale/PressableScale';
@@ -21,7 +23,7 @@ import useThemedStyles from '../../hooks/useThemedStyles';
 import { calculateBurned, estimateStrengthMinutes, parseAmount } from '../../utils/Calories';
 import { dropWeightFactor, dropWeightStep, fallbackWeightKg } from '../../constants/data';
 import TextCopy from '../../constants/Text';
-import { Exercise, NewWorkout, WorkoutSet } from '../../types/Models';
+import { Exercise, NewWorkout, PersonalRecord as RecordData, WorkoutSet } from '../../types/Models';
 import { setParts } from '../../utils/Workout';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './exerciseFormStyles';
@@ -50,6 +52,8 @@ type Props = {
   date: string;
   saveLabel: string;
   saved?: boolean;
+  // the exercise's personal records; undefined while they load (nothing shown)
+  record?: RecordData;
   onEdit?: () => void;
   onSave: (workout: NewWorkout) => void;
   onUndo?: () => void;
@@ -59,7 +63,7 @@ type Props = {
   onRemove?: () => void;
 };
 
-export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, onEdit, onSave, onUndo, onSetDone, onSwap, onRemove }: Props) {
+export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, saved = false, record, onEdit, onSave, onUndo, onSetDone, onSwap, onRemove }: Props) {
   const notify = useNotification();
   const { colors } = useTheme();
   const pageStyles = useThemedStyles(makePageStyles);
@@ -180,6 +184,7 @@ export default function ExerciseForm({ exercise, bodyWeight, date, saveLabel, sa
     return (
       <Card>
         {header}
+        {record ? <PersonalRecord record={record} kind={exercise.kind} bodyweight={exercise.bodyweight} /> : null}
         <View style={pageStyles.spacer} />
         {isStrength ? (
           <View>

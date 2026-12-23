@@ -117,6 +117,21 @@ export type Workout = {
   createdAt: string;
 };
 
+// One record and the day it was set.
+export type RecordValue = { value: number; date: string };
+
+// An exercise's personal records over every logged entry (utils/Records.ts). Each is null until logged.
+// heaviest = heaviest weight in any set or drop, with the most reps done at that weight; volume = most
+// weight moved in one session; reps = most reps in one set part (bodyweight exercises); distance and
+// minutes = the longest cardio / timed session.
+export type PersonalRecord = {
+  heaviest: (RecordValue & { reps: number }) | null;
+  volume: RecordValue | null;
+  reps: RecordValue | null;
+  distance: RecordValue | null;
+  minutes: RecordValue | null;
+};
+
 // A saved routine ("Push Day"): its exercises in order, started from Workouts in one tap.
 export type WorkoutTemplate = {
   id: number;

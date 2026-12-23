@@ -103,6 +103,11 @@ everything → `contexts, constants, utils, styles, types`.
   set; rest-pause = same weight). Missing = a normal set, the default. `setParts` (utils/Workout.ts) lists a set's
   parts; volume, total reps and heaviest weight include the drops; history shows "12×40→10×30". The form's "Drop"
   button prefills 80% of the weight (`dropWeightFactor`, rounded to `dropWeightStep`) and does not start the rest timer.
+- Personal records: `utils/Records.ts` works them out from every logged entry of an exercise (`getPersonalRecordsRequest`,
+  nothing stored): heaviest weight (any set or drop, most reps at it), best session volume, most reps in a set
+  (bodyweight), longest distance and longest time (cardio/other). `ExerciseForm` shows them (`PersonalRecord`) when the
+  page passes `record`; Add exercise and a running template do, and a save that beats one says "New personal record"
+  (a first log is not announced). A running template reloads them after an undo.
 - Exercise search (`searchExercises`) treats hyphens as spaces, also matches names with the spaces removed, and drops a
   plural "s" from typed words.
 - Logging form = `components/exerciseForm` (shared by add-workout and run-template; the page saves). "Add set" and

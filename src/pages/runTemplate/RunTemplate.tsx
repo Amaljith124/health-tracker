@@ -6,6 +6,7 @@
 // removed, or one can be added at the end, e.g. when a machine is taken.
 // While the page is open an ongoing notification shows the rest countdown, the current and next
 // exercise and progress (lock screen and always-on display), and the rest end rings an alarm.
+// Each exercise shows its personal records; beating one on save says so. Undo reloads the records.
 import React, { useEffect, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -19,13 +20,14 @@ import Card from '../../components/card/Card';
 import { useNotification } from '../../contexts/NotificationContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
 import useRestTimer from '../../hooks/useRestTimer';
-import { addWorkoutRequest, deleteWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getRestTimerRequest, getTemplateRequest } from '../../datastore/Datastore';
+import { addWorkoutRequest, deleteWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getPersonalRecordsRequest, getRestTimerRequest, getTemplateRequest } from '../../datastore/Datastore';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import { hideWorkoutLive, showWorkoutLive } from '../../device/WorkoutLive';
 import { defaultRestTimer } from '../../constants/data';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
-import { Exercise, NewWorkout, RestTimerSettings, WorkoutTemplate } from '../../types/Models';
+import { Exercise, NewWorkout, PersonalRecord, RestTimerSettings, WorkoutTemplate } from '../../types/Models';
+import { beatenRecords, describeBeaten, emptyRecord } from '../../utils/Records';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './runTemplateStyles';
 
@@ -51,6 +53,8 @@ export default function RunTemplate() {
   // the person's rest timer choices (Settings › Rest timer)
   const [restTimer, setRestTimer] = useState<RestTimerSettings>(defaultRestTimer);
   const [picker, setPicker] = useState<PickerMode | null>(null);
+  // personal records per exercise id, from entries logged before (null until loaded)
+  const [records, setRecords] = useState<Record<string, PersonalRecord> | null>(null);
 
   const routine = sessionIds.map((exerciseId) => exercises.find((item) => item.id === exerciseId)).filter((item): item is Exercise => item !== undefined);
   const pending = routine.filter((item) => savedEntries[item.id] === undefined);
@@ -60,7 +64,7 @@ export default function RunTemplate() {
   const { restEndAt, startRest, changeRest } = useRestTimer(restTimer, current ? current.name : null);
 
   useEffect(() => {
-    Promise.all([getTemplateRequest(id), getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest()])
+    Promise.all([getTemplateRequest(id), getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest(), getPersonalRecordsRequest()])
       .then((results) => {
         setLoaded(true);
         setTemplate(results[0]);
@@ -68,6 +72,7 @@ export default function RunTemplate() {
         setExercises(results[1]);
         setBodyWeight(results[2]);
         setRestTimer(results[3]);
+        setRecords(results[4]);
       })
       .catch((error) => {
         console.error('[RunTemplate.load] load failed', id, error);
@@ -108,10 +113,28 @@ export default function RunTemplate() {
         refreshTodayWidget();
         setSavedEntries((entries) => ({ ...entries, [workout.exerciseId]: entryId }));
         startRest();
-        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
+        const record = records && records[workout.exerciseId] ? records[workout.exerciseId] : emptyRecord;
+        const beaten = beatenRecords(record, workout);
+        if (beaten.length > 0) {
+          notify({ type: 'SUCCESS', message: workout.name + ': ' + describeBeaten(record, workout, beaten), title: TextCopy.records.newTitle });
+        } else {
+          notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
+        }
       })
       .catch((error) => {
         console.error('[RunTemplate.save] add workout failed', id, workout.exerciseId, error);
+        notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+      });
+  };
+
+  // Records again from the database (after an undo the deleted entry no longer counts).
+  const loadRecords = () => {
+    getPersonalRecordsRequest()
+      .then((result) => {
+        setRecords(result);
+      })
+      .catch((error) => {
+        console.error('[RunTemplate.loadRecords] get records failed', id, error);
         notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
       });
   };
@@ -128,6 +151,7 @@ export default function RunTemplate() {
           return nextEntries;
         });
         notify({ type: 'INFO', message: TextCopy.workouts.undoneMessage, title: TextCopy.workouts.undone });
+        loadRecords();
       })
       .catch((error) => {
         console.error('[RunTemplate.undo] delete entry failed', id, exerciseId, entryId, error);
@@ -179,6 +203,7 @@ export default function RunTemplate() {
                 date={date}
                 saveLabel={TextCopy.addWorkout.saveExercise}
                 saved={savedEntries[exercise.id] !== undefined}
+                record={records ? (records[exercise.id] ? records[exercise.id] : emptyRecord) : undefined}
                 onSave={save}
                 onUndo={() => undo(exercise.id)}
                 onSetDone={startRest}
