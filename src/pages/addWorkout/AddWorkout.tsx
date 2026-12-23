@@ -1,7 +1,8 @@
 // Add exercise page (opened from Workouts): search the exercise list (bundled + the person's own) by
 // name, nickname or muscle group (chips filter by muscle), pick one, then fill ExerciseForm (sets for strength, minutes for cardio).
 // "Add set" starts the rest timer (with its alarm); while an exercise is open the ongoing workout notification
-// shows it. A missing exercise can be created from here (edit-exercise).
+// shows it. A missing exercise can be created from here (edit-exercise). The form shows the exercise's
+// personal records; beating one on save says so in the success message.
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -18,7 +19,7 @@ import RestTimer from '../../components/restTimer/RestTimer';
 import { useNotification } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useThemedStyles from '../../hooks/useThemedStyles';
-import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getRestTimerRequest } from '../../datastore/Datastore';
+import { addWorkoutRequest, getExercisesRequest, getLatestWeightRequest, getPersonalRecordsRequest, getRestTimerRequest } from '../../datastore/Datastore';
 import { muscleGroups, searchExercises } from '../../datastore/ExerciseData';
 import MuscleFilter from '../../components/muscleFilter/MuscleFilter';
 import { defaultRestTimer } from '../../constants/data';
@@ -27,7 +28,8 @@ import { hideWorkoutLive, showWorkoutLive } from '../../device/WorkoutLive';
 import useRestTimer from '../../hooks/useRestTimer';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
-import { Exercise, NewWorkout, RestTimerSettings } from '../../types/Models';
+import { Exercise, NewWorkout, PersonalRecord, RestTimerSettings } from '../../types/Models';
+import { beatenRecords, describeBeaten, emptyRecord } from '../../utils/Records';
 import makePageStyles from '../../styles/pageStyles';
 import makeStyles from './addWorkoutStyles';
 
@@ -47,16 +49,19 @@ export default function AddWorkout() {
   const [exercise, setExercise] = useState<Exercise | null>(null);
   // the person's rest timer choices (Settings › Rest timer)
   const [restTimer, setRestTimer] = useState<RestTimerSettings>(defaultRestTimer);
+  // personal records per exercise id (null until loaded)
+  const [records, setRecords] = useState<Record<string, PersonalRecord> | null>(null);
   const { restEndAt, startRest, changeRest } = useRestTimer(restTimer, exercise ? exercise.name : null);
   const date = params.date ? params.date : todayKey();
 
   const loadExercises = () => {
-    Promise.all([getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest()])
+    Promise.all([getExercisesRequest(), getLatestWeightRequest(), getRestTimerRequest(), getPersonalRecordsRequest()])
       .then((results) => {
         setLoaded(true);
         setExercises(results[0]);
         setBodyWeight(results[1]);
         setRestTimer(results[2]);
+        setRecords(results[3]);
         if (exercise) {
           // came back from editing the picked exercise: show its new values
           const updated = results[0].find((item) => item.id === exercise.id);
@@ -96,7 +101,13 @@ export default function AddWorkout() {
     addWorkoutRequest(workout)
       .then(() => {
         refreshTodayWidget();
-        notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
+        const record = records && records[workout.exerciseId] ? records[workout.exerciseId] : emptyRecord;
+        const beaten = beatenRecords(record, workout);
+        if (beaten.length > 0) {
+          notify({ type: 'SUCCESS', message: workout.name + ': ' + describeBeaten(record, workout, beaten), title: TextCopy.records.newTitle });
+        } else {
+          notify({ type: 'SUCCESS', message: workout.name + ', ' + workout.durationMin + ' ' + TextCopy.common.min, title: TextCopy.workouts.added });
+        }
         router.back();
       })
       .catch((error) => {
@@ -115,6 +126,7 @@ export default function AddWorkout() {
               bodyWeight={bodyWeight}
               date={date}
               saveLabel={TextCopy.common.save}
+              record={records ? (records[exercise.id] ? records[exercise.id] : emptyRecord) : undefined}
               onEdit={() => router.push({ pathname: '/edit-exercise', params: { id: exercise.id } })}
               onSave={save}
               onSetDone={startRest}

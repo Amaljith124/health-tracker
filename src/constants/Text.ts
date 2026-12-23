@@ -117,6 +117,17 @@ const Text = {
     invalidDuration: 'Enter a duration greater than 0',
     editExercise: 'Edit exercise',
   },
+  records: {
+    title: 'Personal record',
+    none: 'No record yet: what you log today sets the first one.',
+    heaviest: 'Heaviest',
+    volume: 'Best session',
+    reps: 'Most reps',
+    distance: 'Longest distance',
+    minutes: 'Longest session',
+    newTitle: 'New personal record',
+    times: '×',
+  },
   muscleFilter: {
     all: 'All',
   },

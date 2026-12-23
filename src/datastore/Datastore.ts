@@ -25,7 +25,9 @@ import {
   Workout,
   WorkoutTemplate,
   Exercise,
+  PersonalRecord,
 } from '../types/Models';
+import { recordsByExercise } from '../utils/Records';
 import { backupVersion, defaultAodSettings, defaultRestTimer, topFoodsCount } from '../constants/data';
 import { bundledFoodList, mergeFoods } from './FoodData';
 import { mergeExercises } from './ExerciseData';
@@ -686,6 +688,20 @@ export const deleteWorkoutRequest = (id: number): Promise<string> => {
       .catch(function (err) {
         console.error('[Datastore.deleteWorkoutRequest] failed', id, err);
         reject({ message: 'Could not delete the exercise' });
+      });
+  });
+};
+
+// Personal records per exercise id, over every logged entry (utils/Records.ts works them out).
+export const getPersonalRecordsRequest = (): Promise<Record<string, PersonalRecord>> => {
+  return new Promise(function (resolve, reject) {
+    all<WorkoutRow>('SELECT ' + workoutColumns + ' FROM workouts ORDER BY date, id', [])
+      .then(function (rows) {
+        resolve(recordsByExercise(rows.map(toWorkout)));
+      })
+      .catch(function (err) {
+        console.error('[Datastore.getPersonalRecordsRequest] failed', err);
+        reject({ message: 'Could not load personal records' });
       });
   });
 };
