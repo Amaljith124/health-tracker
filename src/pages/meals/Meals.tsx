@@ -24,7 +24,7 @@ import useThemedStyles from '../../hooks/useThemedStyles';
 import { deleteMealEntryRequest, getGoalRequest, getMealsForDayRequest, getProteinTargetRequest } from '../../datastore/Datastore';
 import { formatGrams } from '../../utils/Calories';
 import { goalStatus } from '../../utils/Goal';
-import { unitLabels } from '../../constants/data';
+import { quickFoodId, unitLabels } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { timeToDisplay, todayKey } from '../../utils/Date';
@@ -170,7 +170,7 @@ export default function Meals() {
                 key={entry.id}
                 title={entry.foodName}
                 detail={
-                  entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit) +
+                  (entry.foodId === quickFoodId ? TextCopy.quickAdd.detail : entry.amount + ' ' + (unitLabels[entry.unit] ? unitLabels[entry.unit] : entry.unit)) +
                   (entry.protein !== null ? '  ·  ' + formatGrams(entry.protein) + ' ' + TextCopy.macros.g + ' ' + TextCopy.macros.proteinShort : '')
                 }
                 value={Math.round(entry.calories) + ' ' + TextCopy.common.kcal}

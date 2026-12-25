@@ -90,6 +90,9 @@ everything → `contexts, constants, utils, styles, types`.
 - Meals are free-form: a `meals` row (date, time HH:MM, optional name) owns its `meal_entries`. Any number per day.
 - Food list = bundled `foods.json` + `custom_foods` rows (same id overrides a bundled food, `hidden = 1` removes it).
   Merge rules live in `datastore/FoodData.ts`.
+- Quick add (Add food › "Quick add calories", `QuickAddForm`): a one-off item with a name and guessed calories
+  (protein optional) saved as a meal entry with `foodId = quickFoodId`, amount 1, unit `quickUnit`, carbs/fat null.
+  It is never added to the food list; Meals shows it as "Quick add". It counts in totals, widget and backup like any entry.
 - Animations use react-native-reanimated (entering/layout animations, `PressableScale`); keep them short (`motion` in theme.ts).
 - Widget code uses react-native-android-widget primitives (FlexWidget/TextWidget), not RN views: no hooks,
   state or animation. After any change to today's meals/workouts or the goal, call `refreshTodayWidget()`.
