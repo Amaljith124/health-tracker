@@ -53,6 +53,11 @@ export const fallbackWeightKg = 70;
 // Days counted in the "muscles this week" map.
 export const muscleWeekDays = 7;
 
+// Food id of a quick-add entry (a name and calories typed in, no food in the list). Never a food id: bundled
+// ids have no "quick" and the person's own start with "my-".
+export const quickFoodId = 'quick';
+export const quickUnit = 'quick';
+
 export const unitLabels: Record<string, string> = {
   g: 'g',
   ml: 'ml',

@@ -62,6 +62,18 @@ const Text = {
     added: 'Food added',
     per: 'per',
   },
+  quickAdd: {
+    row: 'Quick add calories',
+    rowHint: 'A one-off snack? Just a name and a guess, not saved to the food list.',
+    title: 'Quick add',
+    hint: 'Counts in today\'s calories like any food. It is not added to your food list.',
+    name: 'Name (optional)',
+    defaultName: 'Quick snack',
+    calories: 'Calories (your guess)',
+    protein: 'Protein (optional)',
+    invalidCalories: 'Enter the calories, more than 0',
+    detail: 'Quick add',
+  },
   workouts: {
     heroLabel: 'Active minutes',
     exercises: 'exercises',

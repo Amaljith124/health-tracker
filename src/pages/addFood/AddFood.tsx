@@ -1,7 +1,8 @@
 // Add food page (opened from a meal): search the food list (bundled + the person's own foods), pick a
 // food, type the amount eaten and see the calories and macros before saving. Calories = amount / per x
 // calories, and the same for protein, carbs and fat (utils/Calories.ts). A food that is missing can be created from here; it is saved to the person's
-// food list and appears in this search from then on.
+// food list and appears in this search from then on. "Quick add calories" logs a one-off item with just a
+// name and a guessed calorie number (QuickAddForm), without adding it to the food list.
 import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -21,7 +22,8 @@ import { addMealEntryRequest, getFoodsRequest } from '../../datastore/Datastore'
 import { searchFoods } from '../../datastore/FoodData';
 import { calculateCalories, calculateMacro, formatGrams, parseAmount } from '../../utils/Calories';
 import MacroRow from '../../components/macroRow/MacroRow';
-import { unitLabels } from '../../constants/data';
+import QuickAddForm from '../../components/quickAddForm/QuickAddForm';
+import { quickFoodId, quickUnit, unitLabels } from '../../constants/data';
 import { refreshTodayWidget } from '../../device/HomeWidget';
 import TextCopy from '../../constants/Text';
 import { todayKey } from '../../utils/Date';
@@ -41,6 +43,8 @@ export default function AddFood() {
   const [query, setQuery] = useState('');
   const [food, setFood] = useState<Food | null>(null);
   const [amountText, setAmountText] = useState('');
+  // true while the quick-add form is open
+  const [quick, setQuick] = useState(false);
   const date = params.date ? params.date : todayKey();
   const mealId = Number(params.mealId);
 
@@ -97,7 +101,27 @@ export default function AddFood() {
     }
   };
 
-  if (food) {
+  // A one-off item: amount 1 of nothing in the food list, with the typed calories (and protein if given).
+  const saveQuick = (name: string, quickCalories: number, quickProtein: number | null) => {
+    addMealEntryRequest({ mealId: mealId, date: date, foodId: quickFoodId, foodName: name, amount: 1, unit: quickUnit, calories: quickCalories, protein: quickProtein, carbs: null, fat: null })
+      .then((message) => {
+        refreshTodayWidget();
+        notify({ type: 'SUCCESS', message: name + ', ' + quickCalories + ' ' + TextCopy.common.kcal, title: message });
+        router.back();
+      })
+      .catch((error) => {
+        console.error('[AddFood.saveQuick] add quick entry failed', mealId, error);
+        notify({ type: 'ERROR', message: error.message ? error.message : error, title: error.title ? error.title : TextCopy.common.errorTitle });
+      });
+  };
+
+  if (quick) {
+    return (
+      <View style={[pageStyles.screen, pageStyles.content]}>
+        <QuickAddForm initialName={query.trim()} onSave={saveQuick} onCancel={() => setQuick(false)} />
+      </View>
+    );
+  } else if (food) {
     const unit = unitLabels[food.unit] ? unitLabels[food.unit] : food.unit;
     return (
       <View style={[pageStyles.screen, pageStyles.content]}>
@@ -139,15 +163,24 @@ export default function AddFood() {
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={loaded ? <EmptyState message={TextCopy.addFood.noResults} /> : undefined}
           ListHeaderComponent={loaded ? (
-            <PressableScale style={styles.createRow} onPress={() => router.push({ pathname: '/edit-food', params: { name: query.trim() } })}>
-              <Ionicons name="add-circle-outline" size={24} color={colors.primary} />
-              <View style={pageStyles.flex}>
-                <Text style={styles.createTitle}>
-                  {query.trim() ? TextCopy.addFood.createNamed + ' "' + query.trim() + '"' : TextCopy.addFood.createFood}
-                </Text>
-                <Text style={pageStyles.muted}>{TextCopy.addFood.createHint}</Text>
-              </View>
-            </PressableScale>
+            <View>
+              <PressableScale style={styles.createRow} onPress={() => setQuick(true)}>
+                <Ionicons name="flash-outline" size={24} color={colors.primary} />
+                <View style={pageStyles.flex}>
+                  <Text style={styles.createTitle}>{TextCopy.quickAdd.row}</Text>
+                  <Text style={pageStyles.muted}>{TextCopy.quickAdd.rowHint}</Text>
+                </View>
+              </PressableScale>
+              <PressableScale style={styles.createRow} onPress={() => router.push({ pathname: '/edit-food', params: { name: query.trim() } })}>
+                <Ionicons name="add-circle-outline" size={24} color={colors.primary} />
+                <View style={pageStyles.flex}>
+                  <Text style={styles.createTitle}>
+                    {query.trim() ? TextCopy.addFood.createNamed + ' "' + query.trim() + '"' : TextCopy.addFood.createFood}
+                  </Text>
+                  <Text style={pageStyles.muted}>{TextCopy.addFood.createHint}</Text>
+                </View>
+              </PressableScale>
+            </View>
           ) : undefined}
           renderItem={({ item }) => (
             <View>
