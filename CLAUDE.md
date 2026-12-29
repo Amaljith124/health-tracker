@@ -57,7 +57,9 @@ src/
 Outside `src/`: `modules/workout-live/` is a local Expo native module (Kotlin, autolinked) that posts the
 ongoing workout notification as an Android 16 Live Update; `patches/` holds patch-package fixes applied on
 `npm install` (react-native-android-widget: never take the widget size from tap bounds, and never use a size
-larger than the screen; always the portrait size, since a redraw while the phone was sideways drew a thin strip).
+larger than the screen; always the portrait size, since a redraw while the phone was sideways drew a thin strip;
+taps open the app directly with an activity PendingIntent, since the library's broadcast dropped taps when the
+launcher's size options had changed since the last draw).
 
 Dependency direction: `app → pages → components`; `pages → datastore / webservices / session / device`;
 everything → `contexts, constants, utils, styles, types`.
