@@ -1,6 +1,7 @@
 // Root of the app (the index.js + App.js of the web projects): providers outermost first, then
 // every route. Route files only render a page from src/pages; no logic lives in src/app.
 import React, { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -85,6 +86,18 @@ export default function RootLayout() {
           })
           .catch((hideError) => console.error('[RootLayout] hide splash after failure failed', hideError));
       });
+  }, []);
+
+  // Coming back to an app that was still open does not run the effect above, so redraw the widget here too.
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        refreshTodayWidget();
+      } else {
+        // going to the background: the widget is already up to date
+      }
+    });
+    return () => subscription.remove();
   }, []);
 
   return (
