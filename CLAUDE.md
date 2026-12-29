@@ -59,7 +59,9 @@ ongoing workout notification as an Android 16 Live Update; `patches/` holds patc
 `npm install` (react-native-android-widget: never take the widget size from tap bounds, and never use a size
 larger than the screen; always the portrait size, since a redraw while the phone was sideways drew a thin strip;
 taps open the app directly with an activity PendingIntent, since the library's broadcast dropped taps when the
-launcher's size options had changed since the last draw).
+launcher's size options had changed since the last draw;
+each draw also prepares tomorrow's widget (`nextDay` from `renderTodayWidget`) and an exact alarm shows it at midnight
+in native code, since Android may put off the 30-minute update, which needs WorkManager and JS, for hours).
 
 Dependency direction: `app → pages → components`; `pages → datastore / webservices / session / device`;
 everything → `contexts, constants, utils, styles, types`.

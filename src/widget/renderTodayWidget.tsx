@@ -1,12 +1,17 @@
 // Builds the widget from the database: today's totals and the calorie goal, laid out for the size the
 // widget currently has (Android reports it in dp). Used both by the widget task handler (when
 // Android asks for an update) and by the app after it changes data (device/HomeWidget.ts).
+// Tomorrow's widget is drawn along with it (`nextDay`): native code keeps it and shows it at midnight, so
+// the numbers start over on time even when Android does not run the app then (patches/, RNWidget.java).
 import React from 'react';
-import type { WidgetInfo, WidgetRepresentation } from 'react-native-android-widget';
+import type { WidgetInfo } from 'react-native-android-widget';
 import TodayWidget, { WidgetSize } from './TodayWidget';
 import { getDaySummariesRequest, getGoalRequest } from '../datastore/Datastore';
 import { goalLine, goalStatus } from '../utils/Goal';
-import { todayKey } from '../utils/Date';
+import { CalorieGoal, DaySummary } from '../types/Models';
+import { addDays, todayKey } from '../utils/Date';
+
+type TodayWidgets = { light: React.JSX.Element; dark: null; nextDay: React.JSX.Element };
 
 // dp thresholds: a home screen cell is roughly 70-90 dp.
 const sizeFor = (info: WidgetInfo): WidgetSize => {
@@ -23,26 +28,36 @@ const sizeFor = (info: WidgetInfo): WidgetSize => {
   }
 };
 
-export const renderTodayWidget = (info: WidgetInfo): Promise<WidgetRepresentation> => {
+// One day's widget; `day` is undefined when nothing is logged on it.
+const widgetFor = (info: WidgetInfo, day: DaySummary | undefined, goal: CalorieGoal | null): React.JSX.Element => {
+  const calories = day ? day.calories : 0;
+  const status = goal ? goalStatus(goal, calories) : null;
+  return (
+    <TodayWidget
+      size={sizeFor(info)}
+      calories={calories}
+      protein={day ? day.protein : 0}
+      meals={day ? day.meals : 0}
+      workoutMin={day ? day.workoutMin : 0}
+      goalText={goalLine(goal, calories)}
+      goodStatus={status ? status.good : true}
+      progress={status ? status.progress : null}
+    />
+  );
+};
+
+export const renderTodayWidget = (info: WidgetInfo): Promise<TodayWidgets> => {
   return new Promise(function (resolve, reject) {
     const today = todayKey();
-    Promise.all([getDaySummariesRequest(today, today), getGoalRequest()])
+    const tomorrow = addDays(today, 1);
+    Promise.all([getDaySummariesRequest(today, tomorrow), getGoalRequest()])
       .then(function (results) {
-        const day = results[0].length > 0 ? results[0][0] : { calories: 0, protein: 0, meals: 0, workoutMin: 0 };
         const goal = results[1];
-        const status = goal ? goalStatus(goal, day.calories) : null;
-        const goalText = goalLine(goal, day.calories);
-        const props = {
-          size: sizeFor(info),
-          calories: day.calories,
-          protein: day.protein,
-          meals: day.meals,
-          workoutMin: day.workoutMin,
-          goalText: goalText,
-          goodStatus: status ? status.good : true,
-          progress: status ? status.progress : null,
-        };
-        resolve(<TodayWidget {...props} />);
+        resolve({
+          light: widgetFor(info, results[0].find((day) => day.date === today), goal),
+          dark: null,
+          nextDay: widgetFor(info, results[0].find((day) => day.date === tomorrow), goal),
+        });
       })
       .catch(function (err) {
         console.error('[renderTodayWidget] load data failed', err);
