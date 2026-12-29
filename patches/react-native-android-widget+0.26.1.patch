@@ -1,5 +1,48 @@
+diff --git a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidget.java b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidget.java
+index df7e6a6..5f37115 100644
+--- a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidget.java
++++ b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidget.java
+@@ -209,7 +209,38 @@ public class RNWidget {
+         widgetView.addView(R.id.rn_widget_clickable_container, clickableRemoteView);
+     }
+ 
++    // health-tracker patch: the activity that an OPEN_APP / OPEN_URI tap opens, or null for other actions.
++    private Intent activityIntent(ClickableView clickableView) {
++        if (clickableView == null) return null;
++        if ("OPEN_APP".equals(clickableView.getClickAction())) {
++            return appContext.getPackageManager().getLaunchIntentForPackage(appContext.getPackageName());
++        }
++        if ("OPEN_URI".equals(clickableView.getClickAction())) {
++            Bundle data = Arguments.toBundle(clickableView.getClickActionData());
++            String uri = data == null ? null : data.getString("uri");
++            if (uri == null) return null;
++            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
++            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++            Intent ownIntent = new Intent(intent).setPackage(appContext.getPackageName());
++            return ownIntent.resolveActivity(appContext.getPackageManager()) != null ? ownIntent : intent;
++        }
++        return null;
++    }
++
+     private void registerClickTask(int id, int clickableIndex, ClickableView clickableView, RemoteViews widgetView, Integer button, Rect padding) {
++        // health-tracker patch: Android opens the app itself. The original sent a broadcast to
++        // RNWidgetProvider, which silently dropped every tap once the launcher reported slightly different
++        // size options than at the last draw (hasOutdatedSize), until the widget was redrawn or resized.
++        Intent activityIntent = activityIntent(clickableView);
++        if (activityIntent != null) {
++            widgetView.setOnClickPendingIntent(button, PendingIntent.getActivity(
++                appContext,
++                0,
++                activityIntent,
++                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
++            ));
++            return;
++        }
+         Intent intent = new Intent(appContext.getPackageName() + ".WIDGET_CLICK");
+         intent.setComponent(new ComponentName(appContext, RNWidgetUtil.getWidgetProviderClassName(appContext, widgetName)));
+         // PendingIntent matching ignores extras, so use stable data to distinguish each clickable
 diff --git a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
-index 425e0e0..dfa5d8a 100644
+index 425e0e0..1716123 100644
 --- a/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
 +++ b/node_modules/react-native-android-widget/android/src/main/java/com/reactnativeandroidwidget/RNWidgetSizing.java
 @@ -22,16 +22,20 @@ public final class RNWidgetSizing {
